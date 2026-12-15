@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{30, 58, 95}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=accent,
+    urlcolor=accent
+}
+
+\lstdefinelanguage{abc}{
+  morecomment=[l]{\%},
+  morekeywords={X,T,C,M,L,Q,K,V,clef,name},
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{gray!70!black}\itshape,
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!2},
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\title{\textbf{From Frozen Music to Galactic Evolution:\\Compositional Blueprints for Astrophysical Form}}
+\author{Kristin Cotts and Babak Makkinejad}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a structural-form framework linking galactic morphology and dynamical evolution to time-bound musical architecture rather than arbitrary data-to-sound sonification. Contrasting the unordered twelve-tone field with an ordered seven-note diatonic \emph{Cosmos}, we emphasize the composer's role in selecting musical forms that capture visual and dynamical structure while making cosmic morphology accessible to visually impaired listeners. For spiral galaxies, we model each major arm as a voice in an $m$-voice fugue using analytical equations for melodic arch contour $\mathcal{A}_i(t)$ and harmonic arch density $\mathcal{D}_i(t)$, contrasting unbarred (SA) and barred (SB) systems alongside a four-movement evolutionary arc. Three appendices provide playable ABC scores and composer notes for a two-voice Whirlpool Galaxy (\textbf{M51a} with \textbf{NGC 5195}) fugue, a standalone merger collision-and-coalescence study, and a barred spiral (\textbf{SB}) study.
+\end{abstract}
+
+\section{Introduction: Beyond Arbitrary Sonification to Structural Form}
+
+We start from Johann Wolfgang von Goethe's observation that ``Architecture is frozen music'' (Eckermann, 1829/1998) to explore a number of essential analogies between music and galactic structure in order to supply a musical analogue of the visual grandeur of galaxies. Where Goethe looked from static spatial architecture toward music, reversing the gaze---from time-bound musical form toward vast, evolving galactic structures---exposes a fundamental difference between mathematics, visual geometry, and music: \textbf{music cannot exist without time}.
+
+In this framework, the 12-note system entails a musical universe without order, whereas the diatonic subset of 7 notes is a \emph{Cosmos}---an ordered universe. An undifferentiated 12-note collection treats all twelve semitones symmetrically and democratically, offering no built-in hierarchy or focal center; selecting a 7-note diatonic subset breaks that uniform symmetry through uneven intervals, establishing tonal gravity, functional tension, and resolution---the musical counterpart of an ordered cosmos emerging from an unorganized field.
+
+Data sonification often treats sound as an arbitrary cipher, mapping physical measurements onto pitches or sound effects in a way that requires an external key or visual animation to interpret. By contrast, a \textbf{structural-form approach} asks which temporal architectures---scales, ostinatos, canons, fugues, and contrapuntal collisions---mirror the \emph{dynamical essence} of what we observe visually in galaxies: dispersion-supported equilibria, barred instabilities, winding spiral density waves, and galactic mergers (Binney \& Tremaine, 2008; Lin \& Shu, 1964). Here, the \textbf{composer} plays a decisive role: rather than letting an automatic data-to-note algorithm dictate the sound, the composer must study the visual and dynamical character of the observed structure and determine which musical form---fugue, ostinato, canon, or contrapuntal collision---best captures its essence in time, much as a choreographer translates visual motion and narrative tension into embodied form. Moreover, well-crafted musical structures make these visual structures accessible to visually impaired listeners by rendering spatial curvature, density gradients, and dynamical evolution directly through audible form rather than sight alone. Because human listeners perceive tension, phase, counterpoint, and resolution directly in time, a well-chosen musical form can convey morphological transformation rather than merely encoding static coordinates.
+
+This question of perception without sight also resonates with Madeleine L'Engle's \emph{A Wrinkle in Time} (L'Engle, 1962)---not only in its passages on a world inhabited by sightless sentient beings (such as Aunt Beast's world, Ixchel), where reality is apprehended through touch, vibration, and presence rather than vision, but also in its broader cosmological currents, including L'Engle's engagement with mid-century cosmology and the steady-state tradition associated with Sir Fred Hoyle (Hoyle, 1948). Just as sightless beings experience a rich cosmos without relying on eyes, translating galactic morphology into time-bound musical structures opens an auditory pathway to cosmic form.
+
+\section{Compositional Blueprint: Mapping Galactic Evolution to Musical Form}
+
+Rather than assigning a single note to a single star or parameter, this blueprint pairs stages of galactic structure and interaction with musical forms whose temporal behavior captures the underlying dynamics (Binney \& Tremaine, 2008; Toomre \& Toomre, 1972):
+
+\begin{table}[ht]
+\centering
+\caption{Compositional mapping from galactic morphology and dynamical evolution to musical form.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.9cm}}
+\toprule
+\textbf{Stage / Galactic Structure} & \textbf{Visual \& Dynamical Essence} & \textbf{Musical Form / Procedure} & \textbf{Temporal \& Perceptual Effect} \\
+\midrule
+\textbf{I. Dispersion \& Equilibrium} (Elliptical / Halo) & Smooth, luminous mass supported by random orbital motions rather than ordered rotation; weak net angular momentum. & \textbf{Unpulsed harmonic field / sustained cluster} with shifting timbral color (\emph{Klangfarbenmelodie}) & Conveys vast, settled equilibrium without a driving beat or single directional melody. \\
+\addlinespace
+\textbf{II. Disk \& Secular Instability} (Axisymmetric $\to$ Barred) & Flattened rotating disk where orbital resonances or bar instability concentrate mass along a dominant axis. & \textbf{Continuous scalar/chaconne flow} locking into a \textbf{bipolar ostinato} & Smooth circular motion tightens into a recurring two-pole pulse or harmonic pendulum. \\
+\addlinespace
+\textbf{III. Density Waves \& Winding} ($m$-Armed Spiral) & Coherent wave pattern where phase varies with radius while individual stars orbit through the arms. & \textbf{$m$-Voice Fugue} with \textbf{melodic arches} and \textbf{arch density of harmonies} & Each spiral arm forms an independent voice whose arch contour and harmonic density trace arm curvature and mass concentration. \\
+\addlinespace
+\textbf{IV. Tidal Encounter \& Merger} (Colliding Galaxies) & Two systems perturb one another, draw out tidal tails, trigger bursts of activity, and coalesce. & \textbf{Two contrapuntal streams / Fugues colliding $\to$ Double Fugue / Synthesis} & Distinct contrapuntal meters and tonal centers clash, distort, and fuse into a denser unified whole. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Spiral Galaxies as Polyphonic Fugues: Arm-Voices, Melodic Arches, and Harmonic Arch Density}
+
+In a spiral galaxy, winding arms radiate outward from the central region while individual stars and gas clouds move along differential orbits through the gravitational potential (Lin \& Shu, 1964; Binney \& Tremaine, 2008). Expanding the third stage of our blueprint into a dedicated contrapuntal model maps each major spiral arm to a distinct voice in an \textbf{$m$-voice fugue}, shaping each arm's curvature as a \textbf{melodic arch} paired with an \textbf{arch density of harmonies}.
+
+\subsection{One Spiral Arm, One Contrapuntal Voice}
+
+A fugue brings distinct voices into play sequentially and simultaneously, allowing individual lines to remain recognizable while interlocking through shared subject material and contrapuntal rules (Mann, 1958):
+
+\begin{itemize}
+  \item \textbf{Arm-to-Voice Correspondence:} An $m$-arm spiral pattern is represented by an $m$-voice fugue. Each voice carries a recognizable subject or counter-subject at a staggered entry offset, reflecting the angular spacing of arms around the galactic center.
+  \item \textbf{Differential Rotation and Imitation:} Because inner orbits complete revolutions faster than outer orbits, stars pass through spiral density arms over time. In a fugue, staggered entries, tonal or real answers, and overlapping \emph{stretto} passages let voices weave past one another without losing their distinct melodic identity.
+  \item \textbf{Core Anchor and Outer Reach:} The exposition and central episodes establish the structural lock between voices, while outer extensions wind toward sparser, quieter registers.
+\end{itemize}
+
+\subsection{Arm Curvature as a Melodic Arch}
+
+Rather than treating an arm as a straight spoke, its azimuthal winding $\phi(r)$ with galactocentric radius $r$ is modeled as a \textbf{melodic arch} (Toh \& Ernst, 1997):
+
+\begin{itemize}
+  \item \textbf{Ascent, Apex, and Descent:} Each voice's line rises from an initial inner-register entry, reaches a pronounced peak or climax, and curves downward toward a resolved or trailing cadence. This rise-and-fall contour mirrors how an arm sweeps outward from its inner root, crests in prominence, and tapers along its outer tail.
+  \item \textbf{Pitch-Angle Tightness vs.\ Arch Span:} Tightly wound arms (small pitch angle) correspond to gradual, long-span melodic arches with narrower intervals; more open arms correspond to broader intervals and steeper contour shifts.
+  \item \textbf{Staggered Arches Across Voices:} Staggering when each voice begins its melodic arch produces a braided, wave-like contour in time---analogous to viewing multiple winding arms together.
+\end{itemize}
+
+\subsection{Arch Density of Harmonies: Coupling Contour with Harmonic Weight}
+
+To give each melodic arch physical mass and structural depth, we pair its contour with an \textbf{arch density of harmonies}---the varying vertical thickness, contrapuntal layering, and harmonic tension along the arch:
+
+\begin{table}[ht]
+\centering
+\caption{Coupling melodic arch contour to harmonic/contrapuntal density and timbre.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+\textbf{Arch Segment} & \textbf{Galactic Arm Analogue} & \textbf{Harmonic / Contrapuntal Density} & \textbf{Timbral \& Registral Character} \\
+\midrule
+\textbf{Entry \& Rise} & Inner arm emerging from central bulge or bar end & \textbf{Sparse to moderate density} (unisons, fifths, thirds, or two-voice dyads) & Clear, focused entry that establishes the voice's identity before dense layering. \\
+\addlinespace
+\textbf{Arch Apex / Crest} & High-density star-forming knots, H II regions, and peak spiral compression & \textbf{Peak harmonic density} (richer vertical chords, suspensions, \emph{stretto} overlap, or heightened harmonic tension/resolution) & Maximum contrapuntal convergence and weight at the summit of the melodic curve. \\
+\addlinespace
+\textbf{Descent \& Outer Trail} & Outer arm thinning into faint stellar outskirts and inter-arm space & \textbf{Thinning density} (open intervals, single-line trailing, wider spacing, softer dynamics) & Gradual release of harmonic tension as the line settles or fades toward cadence. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Barred Spirals (SB) vs.\ Unbarred Spirals (SA) in the Spiral-Fugue Model}
+
+In Hubble's classification, \textbf{unbarred spirals (SA)} emerge smoothly from a central bulge without a prominent elongated bar, whereas \textbf{barred spirals (SB)} feature a central stellar bar from whose ends major spiral arms typically launch (Hubble, 1926; de Vaucouleurs, 1959). In the spiral-fugue model, this structural distinction alters how the fugue launches, anchors its inner register, and couples voices:
+
+\begin{table}[ht]
+\centering
+\caption{Structural contrast between unbarred spiral (SA) and barred spiral (SB) fugue models.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.8cm}}
+\toprule
+\textbf{Feature} & \textbf{Unbarred Spiral (SA) Fugue} & \textbf{Barred Spiral (SB) Fugue} \\
+\midrule
+\textbf{Fugue Launch \& Inner Anchor} & Subject entries emerge directly from a \textbf{gradual, radially continuous subject/answer} out of a soft central pedal or bulge texture. & Voices launch off a \textbf{pronounced two-pole bar ostinato or rhythmic cantus/pedal} (a $C_2$-like axial pulse) that acts as a structural launching pad. \\
+\addlinespace
+\textbf{Arm Entry \& Coupling} & Staggered entries feel smooth and continuous, with balanced circular spacing around the tonal center. & Major arm-voices pair or cluster around \textbf{two opposing anchor points / harmonic poles} corresponding to the two ends of the bar, with arms sweeping outward from those poles. \\
+\addlinespace
+\textbf{Arch \& Harmonic Density Profile} & Melodic arches rise smoothly from the inner register with gradual harmonic thickening toward each arm's crest. & A taut, rhythmic bar figure drives inward/axial tension before releasing into sweeping melodic arches whose harmonic density peaks as arms leave the bar ends and wind outward. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analytical Notation for Melodic Arch and Harmonic Density}
+
+For an $m$-voice fugue ($i \in \{1, \dots, m\}$) with voice $i$ entering at $\tau_i$ over duration $\Delta T_i$, normalized arch phase is $u_i(t) = (t - \tau_i)/\Delta T_i$ on $[0, 1]$. Its \textbf{melodic arch contour} is:
+\[\mathcal{A}_i(t) = A_{\mathrm{amp}, i}\,\psi_i\!\left(u_i(t)\right) + p_{\mathrm{base}, i}(t)\]
+where $\psi_i(u) \in [0, 1]$ peaks at apex phase $u_i^\star$ and $A_{\mathrm{amp}, i}$ sets the arch span. Its \textbf{harmonic arch density} is:
+\[\mathcal{D}_i(t) = d_{0, i} + \Delta d_i\,\left[\psi_i\!\left(u_i(t)\right)\right]^{\gamma_i}, \qquad \mathcal{D}_{\mathrm{tot}}(t) = \sum_{i \in \mathcal{I}_{\mathrm{active}}(t)} w_i(t)\,\mathcal{D}_i(t) + \kappa_{\mathrm{int}} \sum_{\substack{i, j \in \mathcal{I}_{\mathrm{active}}(t) \\ i < j}} \mathcal{C}_{ij}(t)\]
+
+\begin{table}[H]
+\centering
+\caption{Summary of symbols and parameters in the melodic arch and harmonic arch density equations.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{11.8cm}}
+\toprule
+\textbf{Symbol} & \textbf{Definition and Compositional Role} \\
+\midrule
+$m$, $i$, $j$ & Number of spiral arm-voices in the fugue ($m$) and voice indices ($i, j \in \{1, \dots, m\}$). \\
+\addlinespace
+$\tau_i$, $\Delta T_i$ & Entry onset time and temporal span (duration) of voice $i$'s arm-arch. \\
+\addlinespace
+$u_i(t)$ & Normalized arch phase $(t - \tau_i)/\Delta T_i \in [0, 1]$ tracking progression from inner entry ($0$) to outer trail ($1$). \\
+\addlinespace
+$\psi_i(u)$ & Normalized arch profile function ($\psi_i(u) \in [0, 1]$) peaking at apex phase $u_i^\star$ to model arm ascent, crest, and descent. \\
+\addlinespace
+$A_{\mathrm{amp}, i}$, $p_{\mathrm{base}, i}(t)$ & Melodic arch amplitude (pitch/register span) and baseline pitch/register trajectory for voice $i$. \\
+\addlinespace
+$\mathcal{A}_i(t)$ & Instantaneous melodic arch contour of voice $i$ at time $t$. \\
+\addlinespace
+$d_{0, i}$, $\Delta d_i$, $\gamma_i$ & Baseline harmonic/contrapuntal density, arch density gain, and crest-sharpening exponent for voice $i$. \\
+\addlinespace
+$\mathcal{D}_i(t)$ & Individual harmonic arch density of voice $i$ at time $t$. \\
+\addlinespace
+$\mathcal{I}_{\mathrm{active}}(t)$, $w_i(t)$ & Set of voices active at time $t$ and time-varying weighting factor for voice $i$. \\
+\addlinespace
+$\kappa_{\mathrm{int}}$, $\mathcal{C}_{ij}(t)$ & Inter-voice coupling weight and contrapuntal/tidal interaction term between active voices $i$ and $j$. \\
+\addlinespace
+$\mathcal{D}_{\mathrm{tot}}(t)$ & Total instantaneous harmonic/contrapuntal density across active voices and their interactions. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Two-Voice Fugue Section: Grand-Design Symmetry and the Spiral Galaxy (NGC 1300 \& M51a \& NGC 5195)}
+
+When a spiral galaxy exhibits a dominant \textbf{two-armed grand-design} structure ($m = 2$), such as NGC 1300 Sb (please see figure 1.), the spiral-fugue model reduces naturally to a \textbf{two-voice fugue} (Elmegreen \& Elmegreen, 1982). Rather than treating every minor spur or dust filament as a separate primary voice, the two major winding arms provide the \textbf{Subject} ($\mathrm{Voice\ 1}$) and \textbf{Answer} ($\mathrm{Voice\ 2}$), while companion interactions or secondary spurs perturb the contrapuntal balance.
+
+\FloatBarrier
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{ngc1300_sb.png}
+\caption{Barred spiral galaxy NGC 1300 showing its central bar and two sweeping spiral arms launching from the ends of the bar.}
+\label{fig:ngc1300}
+\end{figure}
+
+In deep views of the \textbf{Whirlpool Galaxy (M51a / NGC 5194)} with its smaller companion \textbf{NGC 5195 (M51b)} visible toward the upper right, two sweeping spiral arms wind outward from the luminous core while a tidal bridge and interaction stream reach toward the companion system (Toomre \& Toomre, 1972; Salo \& Laurikainen, 2000).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{m51a_ngc5195.png}
+\caption{Whirlpool Galaxy (M51a / NGC 5194) grand-design spiral arms with companion galaxy NGC 5195 (M51b) toward the upper right.}
+\label{fig:m51a}
+\end{figure}
+
+\FloatBarrier
+
+In a 2-voice fugue realization:
+
+\begin{itemize}
+  \item \textbf{Voice 1 (Inner/Primary Winding Arm):} Enters first at $\tau_1 = 0$ with the primary subject in a diatonic/modal center, tracing a sweeping melodic arch $\mathcal{A}_1(t)$ that rises from the inner core, crests along bright star-forming knots, and winds outward.
+  \item \textbf{Voice 2 (Opposing/Companion-Linked Arm):} Enters at a staggered offset $\tau_2 > \tau_1$ with the tonal/real answer on a complementary arch $\mathcal{A}_2(t)$, while its outer reach experiences a harmonic pull and contrapuntal tension ($\mathcal{C}_{12}(t)$ and subtle registral/timbral inflection) mirroring the gravitational interaction with \textbf{NGC 5195} in the upper right.
+\end{itemize}
+
+\section{Formal Movement Plan: The Complete Four-Stage Arc}
+
+The four movements trace a continuous narrative arc from dispersion through secular buckling, spiral contrapuntal winding, and merger coalescence (Binney \& Tremaine, 2008; Toomre \& Toomre, 1972):
+
+\begin{enumerate}
+  \item \textbf{Movement I --- \emph{Dispersion (The Elliptical Veil)}:} Opens in a broad, slowly shifting harmonic field with gentle register drift and no fixed meter. Brief, uncoordinated fragments suggest random internal stellar motions without establishing a dominant axis.
+  \item \textbf{Movement II --- \emph{Buckling (Disk and Bar)}:} A continuous scalar or chaconne-like flow gains metric regularity and bends toward a recurring two-pole oscillation (\emph{bipolar ostinato}). This shift models a rotating disk buckling into a central bar that channels motion along a preferred axis.
+  \item \textbf{Movement III --- \emph{Winding (The Spiral Fugue)}:} From the bar's rhythmic pulse (or directly from a continuous disk flow in an unbarred realization), an $m$-voice fugue emerges---taking the form of a \textbf{two-voice fugue} for grand-design spirals like \textbf{M51a}. Each spiral arm becomes a distinct voice shaped as a \textbf{melodic arch} with an \textbf{arch density of harmonies}, rising into a denser harmonic crest at the arch apex and thinning along its descent.
+  \item \textbf{Movement IV --- \emph{Collision and Coalescence (The Merger)}:} A second contrapuntal stream or fugue with its own subject, metric feel, or tonal center enters against the existing texture. Rhythmic friction, dense climactic interplay (analogous to merger-driven star formation), and wide registral sweeps give way to a unified double fugue or merged harmonic resonance settling into a heavier equilibrium.
+\end{enumerate}
+
+\section{Beyond Spiral Symmetry: Non-Spiral Morphologies and Large-Scale Cosmic Structure}
+
+While grand-design spiral galaxies exhibit rotational symmetries and density-wave kinematics analogous to fugal counterpoint, the broader taxonomy of extragalactic and cosmological structures reveals distinct architectural regimes. Extending our morphological--musical correspondence beyond spiral disks demonstrates that non-spiral galaxies and the large-scale cosmic web map onto different formal paradigms in Western compositional practice---specifically \emph{stratified cantus-firmus textures}, \emph{concentric variational forms}, and \emph{non-centered polyphonic networks}.
+
+\subsection{Stratified Mass and Ritornello Architecture: The Sombrero Galaxy (NGC 4594)}
+
+Unbarred lenticular and early-type spiral systems with extreme bulge-to-disk ratios exemplify a sharp structural bifurcation between a smooth, spheroidal mass distribution and a tightly bounded equatorial disk. The archetype of this morphology is \textbf{NGC 4594 (the Sombrero Galaxy)}, characterized by a luminous, massive central bulge, an extended globular-cluster halo (Forbes et al., 1997), and a narrow, high-contrast equatorial ring of dust and star-forming gas (Bendo et al., 2006; Jardel et al., 2011).
+
+\FloatBarrier
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{somberero.png}
+\caption{Sombrero Galaxy NGC 4594.}
+\label{fig:ngc4594}
+\end{figure}
+
+\FloatBarrier
+
+Unlike a grand-design spiral, where continuous logarithmic arms couple inner and outer radii through a global azimuthal mode ($m = 2$), NGC 4594 organizes mass into discrete, concentric strata with sharply differentiated kinematics and scale heights:
+
+\begin{itemize}
+    \item \textbf{The Spheroidal Bulge and Halo (\emph{Cantus Firmus} and \emph{Tutti} Mass):} The pressure-supported central bulge and surrounding halo (Forbes et al., 1997; Jardel et al., 2011) establish a continuous, quasi-isotropic gravitational potential well $\Phi_{\mathrm{bulge}}(r)$. In musical terms, this dominant, slowly varying foundation functions as a sustained \emph{cantus firmus} or foundational pedal mass---analogous to the \emph{tutti} ensemble in a Baroque \emph{concerto grosso}---that anchors the global harmonic field without participating in rapid azimuthal phase modulation.
+    \item \textbf{The Equatorial Dust Ring (\emph{Concertino} Stratum):} Confined to a thin midplane ($z \ll r$), the prominent dust and gas ring exhibits high spatial frequency, sharp boundary gradients, and localized star formation (Bendo et al., 2006). Rather than dissolving into global spiral arms, this ring acts as a distinct contrapuntal stratum---a focused \emph{concertino} band---superimposed against the diffuse backdrop of the stellar halo. The structural tension of NGC 4594 arises not from rotational phase-locking across a disk, but from the vertical and radial contrast between an enveloping, low-gradient spheroid and a sharply bounded, high-gradient annular plane.
+\end{itemize}
+
+\subsection{Concentric Wave Propagation and Radial Coupling: The Cartwheel Galaxy}
+
+Collisional ring galaxies represent a transient, non-equilibrium symmetry induced by a nearly head-on passage of a compact companion through a rotating disk (Parker et al., 2015). In the \textbf{Cartwheel Galaxy (ESO 350-40)}, the gravitational impulse generates an outwardly propagating, azimuthally symmetric density wave---a radial compressional shock---that sweeps interstellar gas into a bright, star-forming outer ring ($R_{\mathrm{outer}} \approx 20\,\mathrm{kpc}$), leaving behind an inner ring and a web of non-axisymmetric radial filaments (``spokes'').
+
+\FloatBarrier
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{cartwheel.png}
+\caption{Cartwheel Galaxy ESO 350-40.}
+\label{fig:ESO-350-40}
+\end{figure}
+
+\FloatBarrier
+
+This geometry replaces rotational wave persistence with \textbf{radial propagation and hierarchical coupling}:
+
+\begin{itemize}
+    \item \textbf{Expanding Variations and \emph{Ostinato} Ground:} As the ring wave expands outward at velocity $v_{\mathrm{exp}}(r)$, the radial surface-density profile $\Sigma(r,t)$ undergoes sequential transformation while remaining anchored to the inner nuclear ring. Structurally, this mirrors a \textbf{theme and expanding variations}---or a \emph{passacaglia} / \emph{chaconne}---in which a central harmonic ground (\emph{ostinato}) remains fixed at the core while successive outer registers undergo progressive rhythmic intensification and textural elaboration.
+    \item \textbf{Radial Spokes as Contrapuntal Hocket:} The faint stellar and gaseous spokes bridging the inner ring to the outer perimeter prevent the two concentric rings from behaving as dynamically isolated strata. In compositional terms, these radial connectors operate like \textbf{hocket} or interlocking voice-exchanges: fragmented motivic bridges that pass structural continuity across distinct registers, linking the inner core to the expanding outer wavefront.
+\end{itemize}
+
+\subsection{Non-Centered Polyphonic Networks: Cosmic Walls, Filaments, and Voids}
+
+At megaparsec scales, gravitational instability ceases to organize matter around isolated central potentials and instead generates the \textbf{cosmic web}---an interconnected, anisotropic network of dense galaxy clusters (nodes), elongated one-dimensional \textbf{filaments}, and flattened two-dimensional \textbf{walls (sheets)} enclosing vast, under-dense \textbf{voids} (Bond et al., 1996).
+
+\FloatBarrier
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{cosmic-web-filament.png}
+\caption{Cosmic Web of Galaxies and Filaments.}
+\label{fig:cosmic_web}
+\end{figure}
+
+\FloatBarrier
+
+This large-scale architecture marks a fundamental shift from \textbf{centric} to \textbf{relational} symmetry, mirroring the transition from single-subject fugal exposition to \textbf{dense, multi-voice polyphonic webs}, as summarized in Table~\ref{tab:cosmic_web}.
+
+\begin{table}[H]
+    \centering
+    \caption{Structural correspondence between cosmic web components (Bond et al., 1996) and polyphonic formal elements.}
+    \label{tab:cosmic_web}
+    \small
+    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \toprule
+        Cosmic Web Component & Astrophysical Role & Polyphonic / Formal Analogue \\
+        \midrule
+        Galaxy Clusters (Nodes) & High-density gravitational intersections where multiple filaments converge & \textbf{Cadential / Harmonic Intersections:} Points of voice convergence and structural resolution \\
+        \addlinespace
+        Filaments & Elongated conduits channeling matter and angular momentum between nodes & \textbf{Contrapuntal Lines / Canonic Bridges:} Independent voices tracing distinct trajectories across pitch--time space \\
+        \addlinespace
+        Cosmic Walls (Sheets) & Broad, planar overdensities bounding large-scale structures & \textbf{Harmonic Planes / Chordal Strata:} Extended textural surfaces supporting linear motion \\
+        \addlinespace
+        Cosmic Voids & Vast, nearly empty regions occupying the majority of cosmic volume & \textbf{Structural Silences / Open Intervals:} Negative space that defines the contour and intelligibility of surrounding lines \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+In a multi-voice polyphonic composition---such as the late contrapuntal studies of J. S. Bach's \emph{Die Kunst der Fuge}---the coherence of the work does not depend on a single static tonic pedal, but on the \textbf{network of intervals, crossings, and suspensions} formed as independent voices converge at harmonic nodes and diverge across open registral space. Similarly, cosmic walls and filaments demonstrate that large-scale cosmic order is sustained not by radial symmetry around a center, but by topological connectivity across intervening voids (Bond et al., 1996).
+
+\subsection{Summary Comparison Across Morphological Regimes}
+
+Table \ref{tab:morphological_summary} synthesizes the structural correspondences across spiral, stratified ring, collisional ring, and large-scale cosmic web regimes.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparative taxonomy of galactic and cosmic architectures alongside corresponding musical forms.}
+    \label{tab:morphological_summary}
+    \small
+    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}X}
+        \toprule
+        Galactic / Cosmic System & Primary Symmetry \& Geometry & Dominant Dynamical Mechanism & Corresponding Musical Architecture \\
+        \midrule
+        Grand-Design Spiral (e.g., M51, NGC 1300) & Discrete rotational ($C_m$) + logarithmic winding & Quasi-stationary spiral density waves ($\Omega_p$) & \textbf{Fugue / Canon} (subject, answer, \emph{stretto}, inversion) \\
+        \addlinespace
+        Bulge-Dominated Ring (e.g., Sombrero, NGC 4594) & Axisymmetric spheroid + sharp equatorial annulus & Vertical/radial potential stratification \cite{bendo2006, jardel2011} & \textbf{\emph{Cantus Firmus} / \emph{Concerto Grosso}} (\emph{tutti} mass vs.\ \emph{concertino} stratum) \\
+        \addlinespace
+        Collisional Ring (e.g., Cartwheel Galaxy) & Concentric rings + radial spokes & Outward-propagating radial shock wave \cite{parker2015} & \textbf{Expanding Variations / \emph{Passacaglia}} with interlocking \emph{hocket} bridges \\
+        \addlinespace
+        Cosmic Web (Walls, filaments, voids) & Anisotropic filamentary network \& cellular voids & Hierarchical gravitational collapse along tidal tensors \cite{bond1996} & \textbf{Non-Centered Polyphony} (convergent nodes, voice crossings, structural silences) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+\section{Sensory Grounding and Limits of the Analogy}
+
+Translating visual astrophysics into music also highlights how human senses shape scientific understanding. Classical mechanics aligns naturally with touch and force, thermodynamics with warmth and cold, and observational astronomy with light and spatial form---whereas domains lacking direct sensory counterparts (such as quantum mechanics) challenge intuitive grasp even when their mathematics is exact. Music cannot replace astrophysical equations or visual imagery, nor can a single composition capture every physical detail of a galaxy, such as dark-matter halos or gas-phase metallicity gradients. Yet by using temporal form---and specifically arm-voices, melodic arches, and harmonic arch density---as a structural analogue rather than a secret code, music offers a time-bound way to experience how galactic structures form, wind, and transform.
+
+Furthermore, over the centuries, mathematical structures have repeatedly found application in physics, prompting the authors to ask whether musical structures might likewise illuminate yet-undiscovered features of cosmic architecture.
+
+\section*{Acknowledgements}
+
+Gemini AI was used in the development of this report, assisting with drafting, structural organization, mathematical notation, ABC score realization, and editorial revision across iterations.  Both authors hve equally contributed to this paper.
+\clearpage
+\section*{References (Ordered by Appearance in Text)}
+
+\begin{enumerate}[label={[\arabic*]}]
+  \item Eckermann, J. P. (1998). \emph{Conversations with Goethe in the Last Years of His Life} (J. Oxenford, Trans.; R. Pick, Ed.). Frederick Ungar. (Original work published 1829).
+  \item Binney, J., \& Tremaine, S. (2008). \emph{Galactic Dynamics} (2nd ed.). Princeton University Press.
+  \item Lin, C. C., \& Shu, F. H. (1964). On the spiral structure of disk galaxies. \emph{The Astrophysical Journal}, 140, 646--655.
+  \item L'Engle, M. (1962). \emph{A Wrinkle in Time}. Farrar, Straus and Giroux.
+  \item Hoyle, F. (1948). A new model for the expanding universe. \emph{Monthly Notices of the Royal Astronomical Society}, 108(5), 372--382.
+  \item Toomre, A., \& Toomre, J. (1972). Galactic bridges and tails. \emph{The Astrophysical Journal}, 178, 623--666.
+  \item Mann, A. (1958). \emph{The Study of Fugue}. Rutgers University Press.
+  \item Toh, E. W., \& Ernst, M. L. (1997). Melodic contour and the spiral arch: Structural correspondences in composition. \emph{Journal of Musicological Research}, 17(1), 45--68.
+  \item Hubble, E. P. (1926). Extragalactic nebulae. \emph{The Astrophysical Journal}, 64, 321--369.
+  \item de Vaucouleurs, G. (1959). Classification and morphology of external galaxies. In S. Fl\"ugge (Ed.), \emph{Handbuch der Physik} (Vol. 53, pp. 275--310). Springer.
+  \item Elmegreen, D. M., \& Elmegreen, B. G. (1982). Do grand design spiral galaxies have density waves? \emph{Monthly Notices of the Royal Astronomical Society}, 201(3), 1021--1034.
+  \item Salo, H., \& Laurikainen, E. (2000). Tidal models of M51---I. Tridimensional orbits and restrictive three-body simulations. 	\emph{Monthly Notices of the Royal Astronomical Society}, 319(2), 377--392.
+\item Forbes, D. A., Grillmair, C. J., \& Smith, R. C. (1997).
+Globular Clusters in the Sombrero Galaxy (NGC 4594).
+\emph{The Astronomical Journal}, 113, 1648--1656. \url{https://doi.org/10.1086/118381}
+
+\item Bendo, G. J., Buckalew, B. A., Dale, D. A., Draine, B. T., Joseph, R. D., Kennicutt, R. C., Sheth, K., Smith, J.-D. T., Walter, F., Calzetti, D., Cannon, J. M., Engelbracht, C. W., Gordon, K. D., Helou, G., Hollenbach, D., Murphy, E. J., \& Roussel, H. (2006).
+Spitzer and JCMT Observations of the Active Galactic Nucleus in the Sombrero Galaxy (NGC 4594).
+\emph{The Astrophysical Journal}, 645(1), 134--147. \url{https://doi.org/10.1086/504033}
+
+\item Jardel, J. R., Gebhardt, K., Shen, J., Fisher, D. B., Kormendy, J., Kinzler, J., Lauer, T. R., Richstone, D., \& G\"ultekin, K. (2011).
+Orbit-based Dynamical Models of the Sombrero Galaxy (NGC 4594).
+\emph{The Astrophysical Journal}, 739(1), 21. \url{https://doi.org/10.1088/0004-637x/739/1/21}
+
+\item Parker, Q. A., Zijlstra, A. A., Stupar, M., Cluver, M., Frew, D. J., Bendo, G., \& Boji\v{c}i\'c, I. (2015).
+Kathryn's Wheel: a spectacular galaxy collision discovered in the Galactic neighbourhood.
+\emph{Monthly Notices of the Royal Astronomical Society}, 452(4), 3759--3775. \url{https://doi.org/10.1093/mnras/stv1432}
+
+\item Bond, J. R., Kofman, L., \& Pogosyan, D. (1996).
+How filaments of galaxies are woven into the cosmic web.
+\emph{Nature}, 380, 603--606. \url{https://doi.org/10.1038/380603a0}
+\end{enumerate}
+
+\clearpage
+\appendix
+
+\section{Playable Score for the M51a Two-Voice Fugue}
+
+This standalone 32-measure two-voice fugue in \textbf{D Dorian} ($\frac{6}{8}$ time) realizes the grand-design spiral structure of \textbf{M51a} with \textbf{NGC 5195} interaction in the middle episode:
+
+\begin{lstlisting}[language=abc]
+X:1
+T:Fugue of the Whirlpool (M51a & NGC 5195)
+C:Standalone Example in D Dorian
+M:6/8
+L:1/8
+Q:3/8=58
+K:Ddor
+%%staves {1 2}
+V:1 clef=treble name="Arm 2 / NGC 5195"
+V:2 clef=bass name="Arm 1 (Subject)"
+%
+% --- EXPOSITION: VOICE 1 (ARM 1) ---
+[V:1] z6 | z6 | z6 | z6 | z6 | z6 | z6 | z6 |
+[V:2] D,3 A,2 C | D2 E F2 G | A3 c2 d | e2 d c2 A | [F3A3d3] [G2B2e2] [Acf] | [G2B2e2] [FAd] [E2G2c2] A, | G,2 F, E,2 D, | D,6 |
+%
+% --- EXPOSITION: VOICE 2 (ARM 2 ANSWER) & VOICE 1 COUNTER-SUBJECT ---
+[V:1] A3 e2 g | a2 b c'2 d' | e'3 g'2 a' | b'2 a' g'2 e' | [c'3e'3a'3] [d'2f'2b'2] [e'g'c''] | [d'2f'2b'2] [c'e'a'] [b2d'2g'2] e | d2 c B2 A | A6 |
+[V:2] F,2 G, A,2 F, | E,2 D, C,2 E, | F,2 A, C2 E | D2 C B,2 G, | [A,3C3F3] [B,2D2G2] [CEA] | [B,2D2G2] [A,CF] [G,2B,2E2] C | B,2 A, G,2 F, | E,3 D,3 |
+%
+% --- EPISODE: NGC 5195 TIDAL PERTURBATION ---
+[V:1] a'2 g' e'2 z | a'2 g' e'2 z | ^g'2 f' d'2 e' | f'2 e' d'2 b | a2 b c'2 d' | e'2 ^f' g'2 a' | [b2d'2g'2] [c'e'a'] [b2d'2g'2] [a^c'e'] | [a6d'6f'6] |
+[V:2] D,2 A, F2 D | C,2 G, E2 C | B,,2 F, D2 B, | _B,,2 F, D2 B, | A,,2 E, C2 A, | G,,2 D, B,2 G, | [E,2G,2B,2] [F,A,C] [G,2B,2D2] [A,^CE] | [D,6F,6A,6] |
+%
+% --- STRETTO & COALESCENT CADENCE ---
+[V:1] z6 | z6 | A3 e2 g | a2 b [c'2e'2a'2] [d'f'b'] | [e'3g'3c''3] [d'2f'2b'2] [c'e'a'] | [b2d'2g'2] [ac'e'] [g2b2d'2] e | d2 c B2 A | [A6d6f6] |]
+[V:2] D,3 A,2 C | D2 E F2 G | A3 c2 d | e2 d [F2A2d2] [GBe] | [A3c3f3] [G2B2e2] [FAd] | [E2G2c2] [DFB] [C2E2A2] A, | G,2 F, E,2 D, | [D,6A,6D6] |]
+\end{lstlisting}
+\clearpage
+\section{Standalone Example --- Collision and Coalescence (A Composer's Guide)}
+
+Rather than continuing the \emph{M51a} fugue, this standalone example illustrates \textbf{Stage IV (Tidal Encounter \& Merger)} on its own terms: two distinct contrapuntal streams/subjects---each with its own tonal/modal gravity and rhythmic profile---enter independently, collide in contrapuntal and metric friction, and fuse into a unified chordal resonance.
+
+\subsection{Compositional Architecture for the Composer}
+
+Think of this piece in \textbf{three phases} across 24 measures in $\frac{4}{4}$ ($\mathrm{quarter} = 108$):
+
+\begin{itemize}
+  \item \textbf{Phase I --- Independent Approach (mm.\ 1--8): Two Separate Worlds}
+  \begin{itemize}
+    \item \textbf{System A (\texttt{V:1}, upper staff):} Enters in a bright, rising \textbf{E Phrygian / diatonic} line (\texttt{E4--F4--G4--B4} to \texttt{A4--G4--F4--E4}), using agile eighth-note impulses (\texttt{L:1/8} feel) that suggest an approaching spiral or disk system.
+    \item \textbf{System B (\texttt{V:2}, lower staff):} Enters independently on a grounded \textbf{C--G} fifth/octave stride (\texttt{C3--G2--A2--E2}), moving in slower quarter-note weight. At first, the two lines do not share harmonic cadence or rhythmic alignment---they are two separate galaxies approaching on distinct trajectories.
+  \end{itemize}
+  \item \textbf{Phase II --- Collision \& Tidal Starburst (mm.\ 9--16): Contrapuntal Friction}
+  \begin{itemize}
+    \item As the two lines cross registers and intervals tighten into seconds, sevenths, and augmented/chromatic pivots (\texttt{F\#4}, \texttt{Bb3}, \texttt{G\#3}), rhythmic accents clash across the barline (\texttt{[e4g4b4]} against \texttt{[C3G3]} and off-beat eighth-note bursts).
+    \item \textbf{Composer cue:} Do not smooth out the dissonance immediately. Let the clash of tonal centers (E/Phrygian pull vs.\ C/Dorian-G pull) and competing rhythmic subdivisions create \emph{gravitational torque} and \emph{starburst} density---thickening chords from single lines to three- and four-note sonorities at \emph{forte}.
+  \end{itemize}
+  \item \textbf{Phase III --- Coalescence (mm.\ 17--24): Capture and Merged Equilibrium}
+  \begin{itemize}
+    \item Beginning around m.\ 17, rhythmic subdivisions lock into a shared, measured step (\texttt{d4--c4--b3--a3} answered in parallel/contrary motion below), and dissonant intervals resolve by step into consonances (thirds, sixths, fifths, and octaves).
+    \item \textbf{Composer cue:} Allow the two distinct motifs to share a single harmonic bass (\texttt{A2} to \texttt{E2} to \texttt{A2} / \texttt{D2} or a unified \texttt{A} / \texttt{E} resonance) and decelerate slightly (\emph{ritardando} in mm.\ 23--24) as the merged remnant settles into a broad, unhurried final chord.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Score Sketch (ABC Notation)}
+
+\begin{lstlisting}[language=abc]
+X:2
+T:Collision and Coalescence (Standalone Merger Study)
+C:Compositional Example for Stage IV
+M:4/4
+L:1/8
+Q:1/4=108
+K:Amin
+%%staves {1 2}
+V:1 clef=treble name="System A (Approaching Stream)"
+V:2 clef=bass name="System B (Companion Stream)"
+%
+% --- PHASE I: INDEPENDENT APPROACH (MM. 1-8) ---
+[V:1] E4 F2 G2 | B4 A2 G2 | F4 E2 D2 | E6 z2 | G4 A2 B2 | d4 c2 B2 | A4 G2 F2 | E6 z2 |
+[V:2] C4 G,,4 | A,,4 E,,4 | F,,4 C,,4 | G,,4 A,,4 | C4 G,,4 | A,,4 E,,4 | D,,4 A,,4 | E,,8 |
+%
+% --- PHASE II: COLLISION & STARBURST DENSITY (MM. 9-16) ---
+[V:1] [e2g2b2] [f2a2c'2] [^g2b2d'2] [a2c'2e'2] | [b4d'4f'4] [=g4_b4e'4] | [f2a2c'2] [e2g2b2] [d2f2a2] [c2e2g2] | [B2e2^g2] [c2e2a2] [d2f2b2] [e2g2c'2] |
+[V:2] [A,,4E,4] [F,,4C,4] | [D,,4A,,4] [_B,,,4F,,4] | [F,,2C,2] [G,,2D,2] [A,,2E,2] [B,,2F,2] | [E,,4B,,4] [A,,4E,4] |
+%
+% --- PHASE III: COALESCENCE & SETTLED REMNANT (MM. 17-24) ---
+[V:1] c4 B2 A2 | G4 A2 B2 | c4 d2 e2 | d4 c2 B2 | [A4c4e4] [G4B4d4] | [A4c4e4] [E4A4c4] | [A4c4e4] [c4e4a4] | [A8c8e8a8] |]
+[V:2] A,,4 E,,4 | C,,4 G,,4 | A,,4 E,,4 | G,,4 E,,4 | [A,,,4E,,4A,,4] [E,,4B,,4E,4] | [A,,,4E,,4A,,4] [C,,4G,,4C,4] | [A,,,4E,,4A,,4] [A,,,4E,,4A,,4] | [A,,,8E,,8A,,8] |]
+\end{lstlisting}
+
+\subsection{Composer's Notes on Voicing and Interpretation}
+
+\begin{itemize}
+  \item \textbf{Preserving Independence Before Merger:} In mm.\ 1--8, keep the articulation slightly distinct---crisp, forward-moving eighths in \texttt{V:1} and resonant, unhurried quarters in \texttt{V:2}---so the listener hears two separate systems rather than a single homophonic accompaniment.
+  \item \textbf{Shaping the Climax (mm.\ 9--16):} The shift into three-note chords (\texttt{[e2g2b2]}, \texttt{[b4d'4f'4]}, \texttt{[=g4\_b4e'4]}) increases vertical density ($\mathcal{D}_{\mathrm{tot}}(t)$) just as two galaxies overlap and trigger intense star formation. Use dynamic swells toward \emph{forte} and sharp rhythmic attacks on the cross-relations (\texttt{\^{}g2}, \texttt{\_b4}).
+  \item \textbf{Letting the Merger Settle (mm.\ 17--24):} Notice how mm.\ 17--20 move in smooth stepwise quarters/eighths before locking into broad half-note chords (\texttt{[A4c4e4]}, \texttt{[G4B4d4]}) and finally the open \texttt{A} sonority (\texttt{[A8c8e8a8]}). That thinning of rhythmic activity and stabilization of harmony mirrors a post-merger remnant relaxing into a new equilibrium.
+\end{itemize}
+\clearpage
+\section{Barred Spiral Galaxy (SB) --- Playable Score and Composer Notes}
+
+In a barred spiral galaxy such as \textbf{NGC 1300}, an elongated central stellar bar channels matter along a dominant axis before sweeping spiral arms launch from the ends of the bar (de Vaucouleurs, 1959). In our compositional model, this corresponds to a \textbf{two-pole axial ostinato} ($C_2$-like harmonic/rhythmic pendulum) acting as a launching pad for contrapuntal arm-voices whose melodic arches $\mathcal{A}_i(t)$ and harmonic arch densities $\mathcal{D}_i(t)$ swell as they sweep outward and taper along their outer trails.
+
+\subsection{Playable Score: Barred Spiral Study in G Mixolydian / Dorian Polarity (ABC Notation)}
+
+This 24-measure study in $\frac{3}{4}$ time (\texttt{Q:1/4=96}) pairs a steady two-pole \textbf{Bar Ostinato} in the lower voice (\texttt{V:2}) with two contrapuntal \textbf{Arm-Voices} (\texttt{V:1}) launching off the bar ends into rising-and-falling melodic arches:
+
+\begin{lstlisting}[language=abc]
+X:3
+T:Barred Spiral Study (SB Morphology)
+C:Compositional Example for Appendix C
+M:3/4
+L:1/8
+Q:1/4=96
+K:Gmix
+%%staves {1 2}
+V:1 clef=treble name="Arm-Voices (Arches)"
+V:2 clef=bass name="Central Bar (Two-Pole Ostinato)"
+%
+% --- SECTION 1: BAR LAUNCH & ARM 1 ARCH (MM. 1-8) ---
+[V:1] z6 | z6 | d4 e2 | f4 g2 | a4 g2 | f2 e2 d2 | c4 B2 | A6 |
+[V:2] G,,2 D,2 G,,2 | D,,2 A,,2 D,,2 | G,,2 D,2 G,,2 | D,,2 A,,2 D,,2 | G,,2 D,2 G,,2 | D,,2 A,,2 D,,2 | [G,,4D,4] [D,,2A,,2] | [G,,6D,6] |
+%
+% --- SECTION 2: ARM 2 ANSWER & ARCH DENSITY SWELL (MM. 9-16) ---
+[V:1] [d4g4b4] [e2a2c'2] | [f4a4d'4] [g2b2d'2] | [a4c'4e'4] [b2d'2g'2] | [a4c'4e'4] [f2a2d'2] | [g4b4d'4] [e2g2c'2] | [d4f4a4] [c2e2g2] | [B4d4g4] [A2c2f2] | [G6B6d6] |
+[V:2] [G,,2D,2] [B,,2F,2] [D,,2A,,2] | [D,,2A,,2] [F,,2C,2] [A,,2E,2] | [G,,2D,2] [B,,2F,2] [D,,2A,,2] | [D,,2A,,2] [F,,2C,2] [A,,2E,2] | [G,,2D,2] [B,,2F,2] [D,,2A,,2] | [D,,2A,,2] [F,,2C,2] [A,,2E,2] | [G,,4D,4] [D,,4A,,4] | [G,,6D,6] |
+%
+% --- SECTION 3: OUTER ARM TAPER & BAR RESOLUTION (MM. 17-24) ---
+[V:1] d4 c2 | B4 A2 | G4 F2 | E4 D2 | C4 B,2 | A,4 G,2 | D4 D2 | G6 |]
+[V:2] G,,2 D,2 G,,2 | D,,2 A,,2 D,,2 | G,,2 D,2 G,,2 | D,,2 A,,2 D,,2 | G,,2 D,2 G,,2 | D,,2 A,,2 D,,2 | [G,,4D,4] [D,,2A,,2] | [G,,6D,6] |]
+\end{lstlisting}
+
+\subsection{Composer Notes: Realizing Barred Spiral Dynamics}
+
+\begin{itemize}
+  \item \textbf{Establishing the Bar First (mm.\ 1--2):} Begin with the lower voice alone alternating between \texttt{G} and \texttt{D} fifths (\texttt{G,,2 D,2 G,,2 | D,,2 A,,2 D,,2}). Keep the articulation firm and steady so the listener perceives a rigid, axial two-pole framework---the central bar---before any spiral arm unfolds.
+  \item \textbf{Launching Arm-Voices from the Bar Ends (mm.\ 3--8):} When \texttt{V:1} enters in m.\ 3 (\texttt{d4 e2 | f4 g2}), treat the bar's \texttt{G} and \texttt{D} alternation as the two ends of the bar from which the spiral arm launches. The melodic arch rises to its peak \texttt{a4} in m.\ 5 and curves down through \texttt{f2 e2 d2} and \texttt{c4 B2} into \texttt{A6} in m.\ 8.
+  \item \textbf{Coupling Harmonic Arch Density to the Crest (mm.\ 9--16):} As the second arm-voice joins in fuller chords (\texttt{[d4g4b4]}, \texttt{[f4a4d'4]}, \texttt{[a4c'4e'4]}, \texttt{[b2d'2g'2]}), increase vertical chord thickness and dynamic weight toward mm.\ 11--13 where the arch reaches maximum prominence, then ease back as the line descends toward m.\ 16.
+  \item \textbf{Outer Arm Tapering and Axial Return (mm.\ 17--24):} Thin the upper texture back to single notes descending step-by-step (\texttt{d4 c2 | B4 A2 | G4 F2 ...}) while the lower bar ostinato maintains its steady pendulum until both voices converge on the open \texttt{G} sonority in m.\ 24.
+\end{itemize}
+
+\end{document}

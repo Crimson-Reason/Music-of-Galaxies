@@ -1,0 +1,1204 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13540
+\margl120
+\margr0
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 Distributor\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 Object\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 The Distributor class handles message  distribution between the AppKit objects and specific objects of the RUBATO application . The Distributor class is instantiated once at the start of the application and is only freed on quitting. It works as ApplicationDelegate by implementing 
+\b appDidInit:
+\b0 , 
+\b appAcceptsAnotherFile:
+\b0 , 
+\b app:sender openFile: type:
+\b0  and 
+\b appWillTerminate:
+\b0  methods.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b alertPanel
+\b0 ;\
+id 
+\b infoPanel
+\b0 ;\
+id 
+\b editWindow
+\b0 ;\
+id 
+\b predicateInspector
+\b0 ;\
+id 
+\b predicateBrowser
+\b0 ;\
+id 
+\b predicateManager
+\b0 ;\
+id 
+\b predicateFinder
+\b0 ;\
+id 
+\b makroPalette
+\b0 ;\
+id 
+\b globalFormManager
+\b0 ;\
+id 
+\b globalFormBrowser
+\b0 ;\
+id 
+\b myRubetteList
+\b0 ;\
+id 
+\b activeRubette
+\b0 ;\
+id 
+\b formatBox
+\b0 ;\
+id 
+\b formatRadio
+\b0 ;\
+id 
+\b documentMenuCell
+\b0 ;\
+id 
+\b saveMenuCell
+\b0 ;\
+id 
+\b saveAsMenuCell
+\b0 ;\
+id 
+\b revertToSavedMenuCell
+\b0 ;\
+id 
+\b editMenuCell
+\b0 ;\
+id 
+\b undoMenuCell
+\b0 ;\
+id 
+\b redoMenuCell
+\b0 ;\
+id 
+\b rubettesMenuCell
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 alertPanel	No description.\
+
+\fs16 \
+
+\fs28 infoPanel	The applications infoPanel.\
+
+\fs16 \
+
+\fs28 editWindow	No description.\
+
+\fs16 \
+
+\fs28 predicateInspector	Pointer to an instance of the PredicateInspector class.\
+
+\fs16 \
+
+\fs28 predicateBrowser	The currently active PredicateBrowser instance.\
+
+\fs16 \
+
+\fs28 predicateManager	The currently active PredicateManager instance.\
+
+\fs16 \
+
+\fs28 predicateFinder	Some kind of a find panel.\
+
+\fs16 \
+
+\fs28 makroPalette	No description.\
+
+\fs16 \
+
+\fs28 globalFormManager	A FormManager instance, controlling all Froms. Since Forms are a global phenomeneon, there is only one FormManager instance around at any given time. Every opened file containing forms, adds them in the global FromManager.\
+
+\fs16 \
+
+\fs28 globalFormBrowser	No description.\
+
+\fs16 \
+
+\fs28 myRubetteList	A list object containing all currently loaded Rubettes.\
+
+\fs16 \
+
+\fs28 activeRubette	The currently active Rubette.\
+
+\fs16 \
+
+\fs28 formatBox	No description.\
+
+\fs16 \
+
+\fs28 formatRadio	No description.\
+
+\fs16 \
+
+\fs28 documentMenuCell	No description.\
+
+\fs16 \
+
+\fs28 saveMenuCell	No description.\
+
+\fs16 \
+
+\fs28 saveAsMenuCell	No description.\
+
+\fs16 \
+
+\fs28 revertToSavedMenuCell	No description.\
+
+\fs16 \
+
+\fs28 editMenuCell	No description.\
+
+\fs16 \
+
+\fs28 undoMenuCell	No description.\
+
+\fs16 \
+
+\fs28 redoMenuCell	No description.\
+
+\fs16 \
+
+\fs28 rubettesMenuCell	The trigger menu cell to a submenu where all Rubettes insert their custom menus.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing a new instance	
+\f1 -
+\f0  init\
+
+\fs16 \
+
+\fs28 Creating and freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Managing Rubettes	
+\f1 -
+\f0  activeRubette\
+
+\f1 	-
+\f0  loadRubette:\
+	
+\f1 -
+\f0  rubetteIsLoaded:\
+	
+\f1 -
+\f0  setActiveRubette:\
+	
+\f1 -
+\f0  signInRubette:\
+	
+\f1 -
+\f0  signOutRubette:\
+
+\fs16 \
+
+\fs28 Managing Menus	
+\f1 -
+\f0  menuActive:\
+	
+\f1 -
+\f0  rubettesMenuCell\
+
+\fs16 \
+
+\fs28 Opening and Saving Files	
+\f1 -
+\f0  countEditedWindows\
+
+\fs16 	
+\f1\fs28 -
+\f0  openFile:\
+	
+\f1 -
+\f0  saveAll:\
+
+\fs16 \
+
+\fs28 Accessing Managers and Inspectors\
+	
+\f1 -
+\f0  globalFormManager\
+	
+\f1 -
+\f0  predicateFinder\
+	
+\f1 -
+\f0  predicateInspector\
+	
+\f1 -
+\f0  predicateManager\
+	
+\f1 -
+\f0  setPredicateManager:\
+
+\fs16 \
+
+\fs28 Showing windows	
+\f1 -
+\f0  showAlertPanel:\
+	
+\f1 -
+\f0  showEditWindow:\
+	
+\f1 -
+\f0  showFormBrowser:\
+	
+\f1 -
+\f0  showInfoPanel:\
+	
+\f1 -
+\f0  showMakroPalette:\
+	
+\f1 -
+\f0  showPredicateBrowser:\
+	
+\f1 -
+\f0  showPredicateFinder:\
+	
+\f1 -
+\f0  showPredicateInspector:\
+
+\fs16 \
+
+\fs28 ApplicationDelegate methods	
+\f1 -
+\f0  app:openFile:type:\
+	
+\f1 -
+\f0  appAcceptsAnotherFile:\
+	
+\f1 -
+\f0  appDidInit:\
+	
+\f1 -
+\f0  appWillTerminate:\
+	\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 activeRubette\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b activeRubette
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the active Rubette.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 countEditedWindows\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b countEditedWindows
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the number of windows which have the 
+\b docEdited
+\b0  flag set. It is used in the 
+\b ± appWillTerminate:
+\b0  method to allow the user to save edited files when quitting the application.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\f1 -
+\f0   
+\b free
+\b0  message to 
+\i myRubetteList
+\i0 . Never send a free message to the Distributor. It is invoked by the AppKit after the 
+\b ± appWillTerminate:
+\b0  method has successfully been executed.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 globalFormManager\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b globalFormManager
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the id of the FormManager instance.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes a new allocated Distributor object and allocates and initializes the List object for 
+\i myRubetteList
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 loadRubette:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b loadRubette:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays the NXOpenPanel, where the user can choose a Rubette to be loaded. The method sets the default directory for the NXOpenPanel to ~/Library/Rubettes.\
+The loading mechanism initializes an NXBundle for the Rubette and asks for its principalClass. Since one version of a Rubette should only be loaded once, the loading mechanism invokes 
+\f1 -
+\f0   
+\b rubetteIsLoaded:
+\b0  to determine whether the Rubette in question is already loaded. If so, the method does nothing, else it loads the Rubette. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 menuActive:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b menuActive:
+\b0\i menuCell
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is used by some menuCells to set their enable state. If 
+\i menuCell
+\i0  is not in the correct state, it's state is flipped. Returns 
+\b YES
+\b0  to the caller if the caller must be redrawn after a state change.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 openFile:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b openFile:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Opens the NXOpenPanel to let the user choose a file to be opened. It creates a new PredicateBrowser object via the 
+\f1 -
+\f0   
+\b showPredicateBrowser:
+\b0  method and sends it the 
+\f1 -
+\f0   
+\b loadFile:
+\b0 , 
+\f1 -
+\f0   
+\b loadMidiFile:
+\b0  or 
+\f1 -
+\f0\b   loadScoreFile:
+\b0  message, according to the chosen file type (pred, midi, score). Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 predicateFinder\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b predicateFinder
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the 
+\i predicateFinder
+\i0  instance.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 predicateInspector\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b predicateInspector
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the 
+\i predicateInspector
+\i0  instance.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 predicateManager\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b predicateManager
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the active 
+\i predicateManager
+\i0  instance, corresponding to the frontmost file.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteIsLoaded:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b rubetteIsLoaded:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b YES
+\b0  if  
+\i sender
+\i0  is of the same class as any Rubette in 
+\i myRubetteList
+\i0 . \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubettesMenuCell\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b rubettesMenuCell
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the 
+\i rubettesMenuCell
+\i0  instance.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 saveAll:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b saveAll:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Iterates through the window list and sends each window's delegate a 
+\b ± save
+\b0  message if it respods to it. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker5621 \markername -setActiveRubette;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 setActiveRubette:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setActiveRubette:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  is a member of the RubetteDriver class, sets the currently 
+\i activeRubette
+\i0  to 
+\i sender
+\i0 . Sends 
+\b ± rubetteChanged:
+\b0  to all objects in 
+\i myRubetteList
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setPredicateManager:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setPredicateManager:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  is a member of the PredicateManager class, sets 
+\i predicateManager
+\i0  to 
+\i sender
+\i0 . Sends 
+\b ± setManager:
+\b0  to all objects in 
+\i myRubetteList
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showAlertPanel:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showAlertPanel:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showEditWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showEditWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showFormBrowser:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showFormBrowser:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showInfoPanel:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showInfoPanel:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Shows the application's Info panel. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showMakroPalette:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showMakroPalette:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showPredicateBrowser:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showPredicateBrowser:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instantiates a new PredicateBrowser object, which can then be accessed by calling 
+\b ± predicateManager
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showPredicateFinder:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showPredicateFinder:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Shows the predicateFinder panel. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showPredicateInspector:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showPredicateInspector:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If necessary loads the PredicateInspector object and sends it the 
+\b ± showInspectorPanel:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± showInspectorPanel (PredicateInspector)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 signInRubette:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b signInRubette:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  is a member of the RubetteDriver class and not already available in 
+\i myRubettesList
+\i0  starts the following procedure:\
+
+\fs16 \
+
+\fs28 Adds 
+\i sender
+\i0  to myRubetteList, sets 
+\i sender's
+\i0  input and output to the preceding and succeeding Rubettes in the list, sends 
+\i sender
+\i0  the 
+\b ± setUpMenu
+\b0  message, adds a menu cell for 
+\i sender
+\i0  in the submenu accessed by the 
+\i rubettesMenuCell
+\i0  and sets the menu cells target to the Menu returned by 
+\i sender's
+\i0  
+\b ± rubetteMenu
+\b0  method.\
+
+\fs16 \
+
+\fs28 After the setup of the new Rubettes menu the NXApp is notified to redisplay its main menu. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b signOutRubette
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 signOutRubette:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b signOutRubette:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 if 
+\i sender
+\i0  is available in 
+\i myRubettesList
+\i0  the reverse process of  
+\f1 -
+\f0   
+\b signInRubette:
+\b0  is started. The sender's menu cell is removed from the submenu accessed by the 
+\i rubettesMenuCell
+\i0 . After resetting input and output if 
+\i sender
+\i0  and the preceding and succeeding objects in 
+\i myRubettesList
+\i0 , 
+\i sender
+\i0  is removed from the list. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b signInRubette
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+
+\fs36\fi0\li1360 ApplicationDelegate Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 app:openFile:type:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b app:
+\b0\i sender
+\i0 \
+
+\b\fi0 openFile:
+\b0 (const char*)
+\i filename
+\i0 \
+
+\b type:
+\b0 (const char*)
+\i aType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Same as 
+\f1 -
+\f0\b  openFile:
+\b0  started by a double click on a file's icon in the WorkspaceManager. Returns 
+\b YES
+\b0  if file was opened.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 appAcceptsAnotherFile:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b appAcceptsAnotherFile:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b YES
+\b0 . This means there is no limitation on the number of files to be opened.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 appDidInit:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b appDidInit:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the Save, Save As, Revert To Saved Undo and Redo menu cell's update action. Sets NXApp's auto update to YES.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 appWillTerminate:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b appWillTerminate:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Checks for edited documents and tries to save them and sends the 
+\b ± performClose:
+\b0  message to their windows. Sends the ± 
+\b windowWillClose:
+\b0  message to the  
+\i globalFormManager
+\i0 , 
+\i predicateInspector
+\i0  and 
+\i predicateFinder instances
+\i0 . If the user clicks on the Cancel button when asked whether the edited files should be saved it returns 
+\b nil
+\b0 , else returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+\
+
+}

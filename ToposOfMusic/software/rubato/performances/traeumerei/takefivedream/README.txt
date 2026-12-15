@@ -1,0 +1,1 @@
+takefivedream is a performance of the left hand in Schumann's "Traeumerei", applying to loudness the metrical left hand weight with maximal values of minimal local meter lengths. The tempo follows Schumann's indication. It makes the 5+3 instead of 4 period evident. 

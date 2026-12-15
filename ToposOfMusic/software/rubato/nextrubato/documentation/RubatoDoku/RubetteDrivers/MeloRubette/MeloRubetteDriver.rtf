@@ -1,0 +1,588 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13680
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 MeloRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 MathRubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b myWeightFunctionPanel
+\b0 ;\
+id 
+\b myWeightViewPanel
+\b0 ;\
+id 
+\b myGraphicPrefsPanel
+\b0 ;\
+id 
+\b myMeloWeightText
+\b0 ;\
+id 
+\b myNeighbourhoodField
+\b0 ;\
+id 
+\b myMotifLenField
+\b0 ;\
+id 
+\b myMotifCardField
+\b0 ;\
+id 
+\b mySymmetryPopUp
+\b0 ;\
+id 
+\b myParadigmPopUp
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myWeightFunctionPanel	
+\b id
+\b0  of the Weight Function Panel.\
+
+\fs16 \
+
+\fs28 myWeightViewPanel	
+\b id
+\b0  of the Weight View Panel.\
+
+\fs16 \
+
+\fs28 myGraphicPrefsPanel	
+\b id
+\b0  of the Graphic Prefs Panel.\
+
+\fs16 \
+
+\fs28 myMeloWeightText	
+\b id
+\b0  of the Text object holding the calculated melodic weight textual description.\
+
+\fs16 \
+
+\fs28 myNeighbourhoodField	TextField object holding the neighbourhood setting.\
+
+\fs16 \
+
+\fs28 myMotifLenField	TextField object holding the motif length setting.\
+
+\fs16 \
+
+\fs28 myMotifCardField	TextField object holding the motif cardinality setting.\
+
+\fs16 \
+
+\fs28 mySymmetryPopUp	Pop up menu controls the setting of the used symmetry group.\
+
+\fs16 \
+
+\fs28 myParadigmPopUp	Pop up menu controls the setting of the used melodic paradigm.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  insertCustomMenuCells\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	+ rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	+ nibFileName\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  readCustomData\
+	
+\f1 -
+\f0  writeCustomData\
+
+\fs16 \
+
+\fs28 Managing OTPalette communication\
+	
+\f1 -
+\f0  writeCustomMathStream:\
+
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  hideWindow:\
+	
+\f1 -
+\f0  showWindow:\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 nibFileName\
+
+\f0\b0\fi-760\li3240 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "MeloRubette.nib".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b nibFileName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "Melo".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version of the MeloRubette as string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteVersion (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 customAwakeFromNib\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Restores the last saved window frames of 
+\i myWeightFunctionPanel
+\i0 , 
+\i myWeightViewPanel
+\i0  and 
+\i myGraphicPrefsPanel
+\i0 . Changes 
+\i myWeightFunctionPanel
+\i0 , 
+\i myWeightViewPanel
+\i0  and 
+\i myGraphicPrefsPanel
+\i0  to become the key window only if needed. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\b ± performClose:
+\b0  message to the MeloRubette's custom panels 
+\i myWeightFunctionPanel
+\i0 , 
+\i myWeightViewPanel
+\i0  and 
+\i myGraphicPrefsPanel 
+\i0 and frees them.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hideWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b hideWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method and sends an 
+\b ± orderOut:
+\b0  message to 
+\i myWeightFunctionPanel
+\i0 , 
+\i myWeightViewPanel
+\i0  and 
+\i myGraphicPrefsPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method. It sets up the MeloRubette's custom menu cells and their action methods as follows:\
+
+\fs16 \
+
+\pard\tx6020\tx8860\tx11760\f2\b\fs28\li2480\fc1\cf1 Menu Cell's name	Action method	Key Equivalent	Target\
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªWeight Function¼º	orderFront:	0	myWeightFunctionPanel\
+ªWeight View¼º	orderFront:	0	myWeightViewPanel\
+ªGraphic Preferences¼º	orderFront:	0	myGraphicPrefsPanel
+\fs16\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells (RubetteDriver
+{{\NeXTHelpLink3107 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -insertCustomMenuCells;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± addItem:action:keyEquivalent: (Menu), ± setTarget: (ActionCell)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Gets the MeloRubette's preferences and weight predicates from the manager's rubetteList and copies the values to the corresponding TextField objects. The MeloRubette's weight function value is sent to 
+\i myInputMathProcessor
+\i0  to be available in the Mathematica Kernel's variable MELOWEIGHT  for further processing.\
+
+\fs16 \
+
+\fs28 The MeloRubetteDriver file defines the following string constants for predicate storing and retrieval:\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 MeloRubette's Weight	MELO_WEIGHT	ªMeloWeightº\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 MeloRubette's Preferences	NEIGHBOURH_VALUE	ªNeighbourhoodº\
+	MLENGTH_VALUE	ªMotif lengthº\
+	MCARD_VALUE	ªMotif cardinalityº\
+	SYMMETRY_VALUE	ªSymmetry groupº\
+	GESTALT_VALUE	ªGestalt paradigmº\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b readRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method. Sends a 
+\b ± orderFront:
+\b0  message to 
+\i myWeightFunctionPanel
+\i0 , 
+\i myWeightViewPanel
+\i0  and 
+\i myGraphicPrefsPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hideWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the contents of the TextField object of 
+\i myMeloWeightText
+\i0  to the MeloRubette's melodic weight function predicate and stores the settings in the preferences predicate. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b writeRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomMathStream:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomMathStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes a list of all onset and pitch values of the found predicates to 
+\i stream
+\i0 . The values are written as formatted below:\
+
+\fs16 \
+
+\f3\fs20 	Melody=\{\{E1, H1\}, \{E2, H2\},¼\{En, Hn\}\}\
+
+\f0\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomMathStream: (MathRubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

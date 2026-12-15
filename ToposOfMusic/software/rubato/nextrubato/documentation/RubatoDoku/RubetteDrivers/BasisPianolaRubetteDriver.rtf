@@ -1,0 +1,663 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh11920
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 BasisPianolaRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 MathRubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b myOperatorEditor
+\b0 ;\
+id 
+\b mySplinePrefPanel
+\b0 ;\
+id 
+\b mySplineViewPanel
+\b0 ;\
+id 
+\b mySpaceNamesPanel
+\b0 ;\
+id 
+\b mySplitView
+\b0 ;\
+id 
+\b mySubviews
+\b0 ;\
+id 
+\b myPerfScoreText
+\b0 ;\
+id 
+\b performanceScore
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myOperatorEditor	
+\b id
+\b0  of the Operator Editor Panel.\
+
+\fs16 \
+
+\fs28 mySplinePrefPanel	
+\b id
+\b0  of the Spline Preferences Panel.\
+
+\fs16 \
+
+\fs28 mySplineViewPanel	
+\b id
+\b0  of the Spline View Panel.\
+
+\fs16 \
+
+\fs28 mySpaceNamesPanel	
+\b id
+\b0  of the Space Names Panel.\
+
+\fs16 \
+
+\fs28 mySplitView	
+\b id
+\b0  of the SplitView object in the main window.\
+
+\fs16 \
+
+\fs28 mySubviews	
+\b id
+\b0  of the view holding the subviews to be inserted in 
+\i mySplitView
+\i0 .\
+
+\fs16 \
+
+\fs28 myPerfScoreText	Text object containing the current Performance Score data as text.\
+
+\fs16 \
+
+\fs28 performanceScore	The global performance score predicate.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  insertCustomMenuCells\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	+ rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	+ nibFileName\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  doReadData:\
+	
+\f1 -
+\f0  readCustomData\
+	
+\f1 -
+\f0  writeCustomData\
+	
+\f1 -
+\f0  readWeight:\
+
+\fs16 \
+
+\fs28 Managing OTPalette communication\
+	
+\f1 -
+\f0  writeCustomMathStream:\
+
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  hideWindow:\
+	
+\f1 -
+\f0  showWindow:\
+	
+\f1 -
+\f0  showSpaceNames:\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 nibFileName\
+
+\f0\b0\fi-760\li3240 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "BasisPianolaRubette.nib".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b nibFileName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "BasisPianola".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version of the BasisPianolaRubette as string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteVersion (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 customAwakeFromNib\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Restores the last saved window frames of 
+\i myOperatorEditor
+\i0 , 
+\i mySplinePrefPanel
+\i0 , 
+\i mySplineViewPanel
+\i0 . Changes the 
+\i mySplinePrefPanel
+\i0  to become the key window only if needed. Then adds all the subviews from 
+\i mySubviews
+\i0  to 
+\i mySplitView
+\i0  and sends the 
+\b ± adjustSubviews
+\b0  message to 
+\i mySplitView
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doReadData:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doReadData:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method and sends 
+\b ± sendMathStringToProcessor:
+\b0  message to 
+\b self
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b doReadData: (RubetteDriver), ± sendMathStringToProcessor:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\b ± performClose:
+\b0  message to 
+\i myOperatorEditor
+\i0 , 
+\i mySplinePrefPanel
+\i0 , 
+\i mySplineViewPanel
+\i0 , 
+\i mySpaceNamesPanel
+\i0  and frees them.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hideWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b hideWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method and sends an 
+\b ± orderOut:
+\b0  message to 
+\i myOperatorEditor
+\i0 , 
+\i mySplinePrefPanel
+\i0 , 
+\i mySplineViewPanel
+\i0 , 
+\i mySpaceNamesPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method. It sets up the BasisPianolaRubette's custom menu cells and their action methods as follows:\
+
+\fs16 \
+
+\pard\tx6200\tx8980\tx11760\f2\b\fs28\li2480\fc1\cf1 Menu Cell's name	Action method	Key Equivalent	Target\
+
+\pard\tx6200\tx8860\tx11760\f0\b0\fs16\li2480\fc0\cf0 \
+
+\pard\tx6200\tx9780\tx11760\fs28\li2480\fc1\cf1 ªOperator Editor¼º	orderFront:	0	myOperatorEditor\
+ªSpace Name Presets¼º	showSpaceNames:	0	self\
+ªSpline View Preferences¼º	orderFront:	0	mySplinePrefPanel\
+ªSpline View¼º	orderFront:	0	mySplineViewPanel\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells (RubetteDriver
+{{\NeXTHelpLink3316 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -insertCustomMenuCells;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± addItem:action:keyEquivalent: (Menu), ± setTarget: (ActionCell)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Gets the global performance score predicate from the manager's rubetteList and copies its value to 
+\i myPerfScoreText
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b readRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readWeight:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readWeight:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Tests whether 
+\i sender
+\i0  is a member of the Button class or responds to the messages 
+\b ± selectedCell
+\b0  or 
+\b ± stringValue
+\b0 . If so, it extracts from 
+\i sender
+\i0  the name of the weigth and tries to find a predicate with this name in the manager's rubetteList. If the weight predicate is available, its value is handed over to 
+\i myInputMathProcessor
+\i0  and sent to the Mathematica Kernel. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showSpaceNames:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showSpaceNames:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i mySpaceNamesPanel
+\i0 .  If 
+\i mySpaceNamesPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method. In fact does nothing. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hideWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28  Writes the text of 
+\i myPerfScoreText
+\i0  to the global performance score predicate. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b writeRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomMathStream:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomMathStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28  Writes the value of the global performance score predicate to 
+\i stream
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomMathStream: (MathRubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

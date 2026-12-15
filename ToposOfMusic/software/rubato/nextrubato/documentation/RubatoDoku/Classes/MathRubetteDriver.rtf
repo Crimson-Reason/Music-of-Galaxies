@@ -1,0 +1,758 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh14020
+\margl120
+\margr0
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 MathRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 RubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 The MathRubetteDriver adds functionality used for communication with Mathematica
+\f1 â
+\f0  Kernels.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b myInputMathProcessor
+\b0 ;\
+id 
+\b myMathText
+\b0 ;\
+id 
+\b myErrorField
+\b0 ;\
+id 
+\b mathPipes
+\b0 ;\
+id 
+\b initProcessors
+\b0 ;\
+BOOL 
+\b freeMathText
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myInputMathProcessor	The OTProcessor instance used to send and receive strings from and to the Mathematica kernel.\
+
+\fs16 \
+
+\fs28 myMathText	The Text object which holds the Mathematica formatted input string.\
+
+\fs16 \
+
+\fs28 myErrorField	Text field used for status and error display.\
+
+\fs16 \
+
+\fs28 mathPipes	Pointer to the OTMathPipe instance.\
+
+\fs16 \
+
+\fs28 initProcessors	Text field containig the Number of initProcessors.\
+
+\fs16 \
+
+\fs28 freeMathText	Boolean telling whether 
+\i myMathText
+\i0  has been allocated by MathRubetteDriver and must therefore be deallocated when the MathRubetteDriver object is freed.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Initializing a new instance	
+\f1 -
+\f0  init\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  readRubetteData\
+
+\fs16 \
+
+\fs28 Finding predicates	
+\f1 -
+\f0  initSearch:\
+	
+\f1 -
+\f0  doSearch:\
+	
+\f1 -
+\f0  getMathStringOfFound:\
+
+\fs16 \
+
+\fs28 Managing OTPalette communication\
+	
+\f1 -
+\f0  processor\
+	
+\f1 -
+\f0  sendMathStringToProcessor:\
+	
+\f1 -
+\f0  writeCustomMathStream:\
+	
+\f1 -
+\f0  takeAssignCommandFrom:\
+	
+\f1 -
+\f0  showError:		(OTErrorDelegate)\
+	
+\f1 -
+\f0  statusDidChange:to:		(OTProcessorDelegate)\
+
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  windowDidBecomeKey:		(WindowDelegate)\
+	
+\f1 -
+\f0  windowDidResignKey:		(WindowDelegate)\
+	
+\f1 -
+\f0  windowWillClose:		(WindowDelegate)\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  awakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 awakeFromNib\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b awakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Does the same as 
+\f1 -
+\f0   
+\b awakeFromNib
+\b0  of the superclass RubetteDriver, but includes allocation of 
+\i myMathText
+\i0  if it is not a member of the Text class. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver
+{{\NeXTHelpLink1788 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername -awakeFromNib;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Includes the inherited method and replaces 
+\i myMathText
+\i0  by calling 
+\b ± getMathStringOfFound:
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b doSearch: (RubetteDriver
+{{\NeXTHelpLink1968 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername -doSearch;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± getMathStringOfFound:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets 
+\i mathPipes
+\i0  error delegate to 
+\b nil
+\b0  and frees 
+\i myMathText
+\i0  if it was allocated by the MathRubetteDriver.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver
+{{\NeXTHelpLink2152 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername -free;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 , Object
+{{\NeXTHelpMarker2161 \markername ;}
+¬}{\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0{\NeXTHelpLink2162 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/01_RootClass/Classes/Object.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getMathStringOfFound:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getMathStringOfFound:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  responds to 
+\b ± readText:
+\b0  or 
+\b ± setStringValue:
+\b0 , the method retrives the customized string of the found predicates through the 
+\b ± writeCustomMathStream:
+\b0  method and places it in 
+\i sender
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± writeCustomMathStream:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes an instance. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Includes the inherited method and replaces 
+\i myMathText
+\i0  by calling 
+\b ± getMathStringOfFound:
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b initSearch:(RubetteDriver
+{{\NeXTHelpLink2717 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername -initSearch;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± getMathStringOfFound:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 processor\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b processor
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\i myInputmathProcessor
+\i0 , the MathRubetteDriver's connection to the Mathematica Kernel.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readRubetteData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readRubetteData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Calls the inherited method and resets the current 
+\i myMathText
+\i0  if the manager is not 
+\b nil
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readRubetteData (RubetteDriver
+{{\NeXTHelpLink3065 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername -readRubetteData;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 sendMathStringToProcessor:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b sendMathStringToProcessor:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a copy of the text in 
+\i myMathText
+\i0  to a string buffer, hands it over to 
+\i myInputMathProcessor
+\i0  via the 
+\b ± setCommand:
+\b0  message, and sends the 
+\b ± processCommand:
+\b0  message to 
+\i myInputMathProcessor
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± setCommand:(OTProcessor
+{{\NeXTHelpLink3380 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTProcessor.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± processCommand:(OTProcessor
+{{\NeXTHelpLink3413 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTProcessor.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 takeAssignCommandFrom:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b takeAssignCommandFrom:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends 
+\i myInputMathProcessor
+\i0  the 
+\b ± takeCommandFrom:
+\b0  message with sender as the argument and returns the result.\
+
+\fs16 \
+
+\fs28 Sender should be an instance of OTAssignField, Control, Cell or ScrollView containing a Text object or respond to the 
+\b ± assignement
+\b0 , 
+\b ± stringValue
+\b0 , or 
+\b ± docView
+\b0  and 
+\b ± textLength
+\b0  messages. \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± takeCommandFrom:(OTProcessor
+{{\NeXTHelpLink3818 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTProcessor.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomMathStream:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomMathStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Tells foundPredicates to 
+\b ± writeToMathStream:andTabs:
+\b0  into 
+\i stream
+\i0 . Override this method if only selected data or custom formatting of the text stream is needed. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 WindowDelegate Methods\
+
+\fs16 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 windowDidBecomeKey:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowDidBecomeKey:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the active RubetteDriver, i.e. frontmost Rubette, is not self, sends the 
+\i owner
+\i0  a 
+\b ± setActiveRubette:
+\b0  message and does a 
+\b ± readRubetteData
+\b0 . Sets the 
+\i mathPipes
+\i0  error delegate to 
+\b self
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setActiveRubette: (Distributor
+{{\NeXTHelpLink4402 \markername ;\linkFilename Distributor.rtf;\linkMarkername -setActiveRubette;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), 
+\f1\b0 -
+\f0   
+\b readRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 windowDidResignKey:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowDidResignKey:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the Rubette's data with 
+\f1 -
+\f0   
+\b writeRubetteData. 
+\b0 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 windowWillClose:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowWillClose:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  is a window, it is send a 
+\b ± saveFrameUsingName:
+\b0  message with the 
+\i sender's
+\i0  title as the name. If the  
+\i sender
+\i0  is 
+\i myWindow
+\i0 , then the name of the RubetteDrivers subclass is used instead. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± saveFrameUsingName: (Window
+{{\NeXTHelpLink4873 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/02_ApplicationKit/Classes/Window.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 OTErrorDelegate Methods\
+
+\fs16 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 showError:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showError:
+\b0 (const char *)
+\i errorMessage
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the content of 
+\i myErrorField
+\i0  to 
+\i errorMessage
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showError:(OTMathPipes
+{{\NeXTHelpLink5057 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTMathPipes.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 OTProcessorDelegate Methods\
+
+\fs16 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 statusDidChange:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b statusDidChange:
+\b0\i OTProcessorObject
+\i0 \
+
+\b\fi0 to:
+\b0 (int)
+\i statusValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 In case of 
+\i statusValue
+\i0  beeing MP_SENDING, MP_TIMINGOUT or MP_RECEIVING, the content of  
+\i myErrorField
+\i0  is set to reflect the current state (ªSending command¼º, ªTimeoutº, ªReceiving result¼º).  If  the 
+\i statusValue
+\i0  is MP_DONE, the method decrements initProcessors by one and informs the user of the Rubette beeing initialized( ªInitializingº). This is done on every MP_DONE status until initProcessors reaches zero. Then the user is informed that the calculation has finished (ªOKº) adn new commands may be sent to the kernel. On MP_DIED, the user is informed, and the mathPipes instance is send a 
+\b ± terminateKernel
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b statusDidChange:to: (OTAssignField
+{{\NeXTHelpLink5855 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTAssignField.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 , OTMathPipes
+{{\NeXTHelpLink5869 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTMathPipes.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 , OTProcessor
+{{\NeXTHelpLink5883 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTProcessor.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

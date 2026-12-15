@@ -1,0 +1,1134 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh12580
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 MathMonitorRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 MathRubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 Driver class for a Rubette capable of monitoring the whole communication process between the Mathematica Kernel and the different OTProcessor instances of the loaded Rubettes.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b myMessagePanel
+\b0 ;\
+id 
+\b myMonitorPanel
+\b0 ;\
+id 
+\b myPreferencesPanel
+\b0 ;\
+id 
+\b monitorSv
+\b0 ;\
+id 
+\b monitorSwitch
+\b0 ;\
+id 
+\b monitorPref
+\b0 ;\
+id 
+\b clrMonitorBtn
+\b0 ;\
+id 
+\b messageSv
+\b0 ;\
+id 
+\b messageSwitch
+\b0 ;\
+id 
+\b messagePref
+\b0 ;\
+id 
+\b clrMessageBtn
+\b0 ;\
+id 
+\b fullMessageSwitch
+\b0 ;\
+id 
+\b fullMessagePref
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myMessagePanel	
+\b id
+\b0  of the Panel holding the 
+\i messageSv
+\i0 .\
+
+\fs16 \
+
+\fs28 myMonitorPanel	
+\b id
+\b0  of the Panel holding the 
+\i monitorSv
+\i0 .\
+
+\fs16 \
+
+\fs28 myPreferencesPanel	
+\b id
+\b0  of the preferences Panel object.\
+
+\fs16 \
+
+\fs28 monitorSv	ScrollView object for the display of OTProcessor status messages.\
+
+\fs16 \
+
+\fs28 monitorSwitch	Switch object determines whether the monitor panel is shown or hidden.\
+
+\fs16 \
+
+\fs28 monitorPref	Monitor switch preference predicate.\
+
+\fs16 \
+
+\fs28 clrMonitorBtn	
+\b id
+\b0  of a trigger button to clear all previously recorded messages in monitorSv.\
+
+\fs16 \
+
+\fs28 messageSv	ScrollView object for the display of all kernel messages.\
+
+\fs16 \
+
+\fs28 messageSwitch	Switch object determines whether the message panel is shown or hidden.\
+
+\fs16 \
+
+\fs28 messagePref	Message switch preference predicate.\
+
+\fs16 \
+
+\fs28 clrMessageBtn	
+\b id
+\b0  of a trigger button to clear all previously recorded messages in messageSv.\
+
+\fs16 \
+
+\fs28 fullMessageSwitch	Switch object determines whether the kernel messages are shown in full length or shortened.\
+
+\fs16 \
+
+\fs28 fullMessagePref	Full message switch preference predicate.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Initializing a new instance	
+\f1 -
+\f0  init\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  insertCustomMenuCells\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	+ rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	+ nibFileName\
+
+\fs16 \
+
+\fs28 Managing OTPalette communication\
+	
+\f1 -
+\f0  kernelDidMsg:from:type:		(OTMathPipesDelegate)\
+	
+\f1 -
+\f0  setMyInputMathProcessor:\
+	
+\f1 -
+\f0  statusDidChange:to:		(OTProcessorDelegate)\
+
+\fs16 \
+
+\fs28 Display kernel communication	
+\f1 -
+\f0  addMessage:toSv:\
+	
+\f1 -
+\f0  clearMessageWindow:\
+	
+\f1 -
+\f0  clearMonitorWindow:\
+	
+\f1 -
+\f0  deleteMessagesInSv:\
+
+\fs16 \
+
+\fs28 Managing display preferences	
+\f1 -
+\f0  takeFullMessageStateFrom:\
+	
+\f1 -
+\f0  takeMessageStateFrom:\
+	
+\f1 -
+\f0  takeMonitorStateFrom:\
+
+\fs16 \
+
+\fs28 InterRubette communication	
+\f1 -
+\f0  rubetteChanged:\
+
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  hideWindow:\
+	
+\f1 -
+\f0  showWindow:\
+
+\f1 	-
+\f0  windowDidBecomeKey:		(WindowDelegate)\
+	
+\f1 -
+\f0  windowDidResignKey:		(WindowDelegate)\
+	
+\f1 -
+\f0  windowWillClose:		(WindowDelegate)\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 nibFileName\
+
+\f0\b0\fi-760\li3240 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "MathMonitorRubette.nib".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b nibFileName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "MathMonitor".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version of the MathMonitorRubette as string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteVersion (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 addMessage:toSv:\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b addMessage:
+\b0 (const char *)
+\i message
+\i0 \
+
+\b\fi0 toSv:
+\b0\i  aSv
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Adds 
+\i message
+\i0  to the text contained in the ScrollView 
+\i aSv
+\i0  and scrolls the text to make the last inserted message visible. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b deleteMessagesInSv:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 clearMessageWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b clearMessageWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method.\
+
+\fs16 \
+
+\fs28 Used by a trigger button to clear all previously recorded messages in the message panel's ScrollView. Returns 
+\b ± deleteMessagesInSv:
+\b0  with 
+\i messageSv
+\i0  as argument.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± deleteMessagesInSv:, 
+\f1\b0 -
+\f0   
+\b clearMonitorWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 clearMonitorWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b clearMonitorWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method.\
+
+\fs16 \
+
+\fs28 Used by a trigger button to clear all previously recorded messages in the monitor panel's ScrollView. Returns 
+\b ± deleteMessagesInSv:
+\b0  with 
+\i monitorSv
+\i0  as argument.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± deleteMessagesInSv:, 
+\f1\b0 -
+\f0   
+\b clearMessageWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 customAwakeFromNib\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Restores the last saved window frames of 
+\i myMessagePanel
+\i0 , 
+\i myMonitorPanel
+\i0 . Changes 
+\i myMessagePanel
+\i0 , 
+\i myMonitorPanel
+\i0  and 
+\i myPreferencesPanel
+\i0  to become the key window only if needed. Sets the 
+\i monitorSwitch
+\i0 , 
+\i messageSwitch
+\i0  and 
+\i fullMessageSwitch
+\i0  to reflect the last saved settings. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 deleteMessagesInSv:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b deleteMessagesInSv:
+\b0\i  aSv
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the text in the ScrollView 
+\i aSv
+\i0  to the empty string. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b addMessage:toSv:
+\b0\i  
+\i0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\b ± performClose:
+\b0  message to the FieldRubette's custom panels 
+\i myPreferencesPanel
+\i0 , 
+\i myMonitorPanel, myMessagePanel
+\i0  and frees them. Also frees the preference predicates 
+\i monitorPref
+\i0 , 
+\i messagePref
+\i0  and 
+\i fullMessagePref
+\i0 , which are allocated in the 
+\b ± init
+\b0  method.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hideWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b hideWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method and sends an 
+\b ± orderOut:
+\b0  message to 
+\i myMessagePanel 
+\i0 and 
+\i myMonitorPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method, allocates Predicate objects for 
+\i monitorPref
+\i0 , 
+\i messagePref
+\i0  and 
+\i fullMessagePref
+\i0  and sets their values to the values stored in the default database. This is accopmlished by a function call  to 
+\b NXReadDefault()
+\b0 , with the Rubette's name and the value's name constant as arguments. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b init (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b init (Object), NXReadDefault() (Functions)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method. It sets up the MathMonitorRubette's custom menu cells and their action methods as follows:\
+
+\fs16 \
+
+\pard\tx6020\tx8860\tx11760\f2\b\fs28\li2480\fc1\cf1 Menu Cell's name	Action method	Key Equivalent	Target\
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªPreferences¼º	orderFront	0	myPreferencesPanel\
+ªMessage¼º	orderFront:	0	myMessagePanel\
+ªMonitor¼º	orderFront:	0	myMonitorPanel\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells (RubetteDriver
+{{\NeXTHelpLink5588 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -insertCustomMenuCells;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± addItem:action:keyEquivalent: (Menu), ± setTarget: (ActionCell)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteChanged:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b rubetteChanged:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Concatenates 
+\i sender's
+\i0  name with the string "Rubette is now active." and adds to the 
+\i messageSv
+\i0  by calling 
+\b ± addMessage:toSv:
+\b0 , so the user can see when a change of activation takes place. If sender responds to the 
+\b ± processor
+\b0  message, 
+\b ± setMyInputMathProcessor:
+\b0  is called with the 
+\i sender's
+\i0  processor as the argument.
+\i \
+
+\i0\fs16 \
+
+\i\fs28 Sender
+\i0  is assumed to be a member of the RubetteDriver class.\
+
+\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b rubetteChanged: (RubetteDriver
+{{\NeXTHelpLink6141 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -rubetteChanged;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setMyInputMathProcessor:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setMyInputMathProcessor:
+\b0\i  anObject
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets 
+\i myInputMathProcessor
+\i0  to 
+\i anObject
+\i0  and changes the delegate of 
+\i myInputMathProcessor
+\i0  to 
+\b self
+\b0 . Also sets the delegate of the pipes used by 
+\i myInputMathProcessor
+\i0  to 
+\b self
+\b0 . Returns 
+\b self.
+\b0 \
+
+\fs16 \
+
+\f2\b\fs28 See also:  - setDelegate (
+\f0 OTMathPipes
+{{\NeXTHelpLink6433 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTMathPipes.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 , OTProcessor
+{{\NeXTHelpLink6447 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTProcessor.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method. The panels 
+\i myMessagePanel 
+\i0 or 
+\i myMonitorPanel
+\i0  are shown if their respective preferencesÐ 
+\i messagePref
+\i0  or 
+\i monitorPref
+\i0 Ðreturn YES. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hideWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 takeFullMessageStateFrom:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b takeFullMessageStateFrom:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method for a full message switch.\
+
+\fs16 \
+
+\fs28 If 
+\i sender
+\i0  respods to 
+\b ± intValue
+\b0 , the 
+\i fullMessagePref
+\i0  is set to 
+\i sender's
+\i0  value. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 takeMessageStateFrom:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b takeMessageStateFrom:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method for a message state switch.\
+
+\fs16 \
+
+\fs28 If 
+\i sender
+\i0  respods to 
+\b ± intValue
+\b0 , the 
+\i messagePref
+\i0  is set to 
+\i sender's
+\i0  value. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 takeMonitorStateFrom:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b takeMonitorStateFrom:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method for a monitor state switch.\
+
+\fs16 \
+
+\fs28 If 
+\i sender
+\i0  respods to 
+\b ± intValue
+\b0 , the 
+\i monitorPref
+\i0  is set to 
+\i sender's
+\i0  value. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 OTMathPipesDelegate Methods\
+
+\fs16 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 kernelDidMsg:from:type:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b kernelDidMsg:
+\b0 (const char *)
+\i aMsg
+\i0 \
+
+\b\fi0 from:
+\b0\i  anOTMathPipes
+\i0 \
+
+\b type:
+\b0 (int)
+\i msgType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Catches all communication messages the between Mathematica Kernel and OTProcessor instances. If the message panel is displayed, 
+\i aMsg
+\i0  is added to 
+\i messageSv's
+\i0  text by a call to 
+\b ± addMessage:toSv:
+\b0 . If the 
+\i fullMessagePref
+\i0  returns 
+\b NO
+\b0 , the inserted message is shortened if longer than 80 characters and concluded with an elipsis (¼) before it is added. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b kernelDidMsg:from:type: (OTMathPipes
+{{\NeXTHelpLink7856 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTMathPipes.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 \
+OTProcessorDelegate Methods\
+
+\fs16 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 statusDidChange:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b statusDidChange:
+\b0\i OTProcessorObject
+\i0 \
+
+\b\fi0 to:
+\b0 (int)
+\i statusValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Catches all status change messages of the 
+\i myInputMathProcessor
+\i0  OTProcessor instance. If the monitor panel is displayed, an appropriate message reflecting the 
+\i statusValue
+\i0  is added to 
+\i monitorSv's
+\i0  text by a call to 
+\b ± addMessage:toSv:
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b statusDidChange:to: (OTAssignField
+{{\NeXTHelpLink8266 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTAssignField.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 , OTMathPipes
+{{\NeXTHelpLink8280 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTMathPipes.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 , OTProcessor
+{{\NeXTHelpLink8294 \markername ;\linkFilename /LocalLibrary/Documentation/OTI/MathPalette/Classes/OTProcessor.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 WindowDelegate Methods\
+
+\fs16 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 windowDidBecomeKey:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowDidBecomeKey:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Does nothing. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setActiveRubette: (Distributor), 
+\f1\b0 -
+\f0   
+\b readRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 windowDidResignKey:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowDidResignKey:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Does nothing
+\b . 
+\b0 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 windowWillClose:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowWillClose:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  is a window, it is send a 
+\b ± saveFrameUsingName:
+\b0  message with the 
+\i sender's
+\i0  title as the name. If the  
+\i sender
+\i0  is 
+\i myWindow
+\i0 , then the name of the RubetteDrivers subclass is used instead. If sender is myPreferencesPanel the values of  
+\i monitorPref
+\i0 , 
+\i messagePref
+\i0  and 
+\i fullMessagePref
+\i0  are written to the default database by calling the 
+\b NXWriteDefault()
+\b0  function. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± saveFrameUsingName: (Window), NXWriteDefault() (Functions)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

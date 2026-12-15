@@ -1,0 +1,380 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;}
+\paperw16220
+\paperh13060
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta  Copyright 
+\f1 „
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs84\li100\fc0\cf0 1\
+
+\fs16 \
+\
+\
+
+\f0\b0\i\fs88\li0 The Predicate Calculus\
+
+\fs16 \
+\
+\
+\
+\
+\
+\
+\
+
+{\f2\b\i0\fs48\li100{\NeXTHelpMarker115 \markername Introduction;}
+¨}\f2\b\i0\ulnone\ql\fs48\fi0\li100\gray0\fc0\cf0\up0\dn0 Introduction\
+
+\fs16 \
+\
+
+\f0\b0\fs28\li2100 Translating musical data from a score into a machine readable language is not trivial, independent of whether the translation is done via sophisticated scanning software or by a trained human. This was pointed out in a number of publications, see [COMUS(Computing in Musicology9)], for example. The two main problems araising in the domains of data structure and semantic assignment are:\
+
+\pard\tx2860\tx3240\tx3640\f2\b\fs16\li2100\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\li2480\fc0\cf0 Music notation is a collection of signs of inconsistent formats.\
+
+\pard\tx2480\tx2860\tx3240\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\li2480\fc0\cf0 The signification of  the signs may be uncertain or ambiguous, a priori.\
+
+\pard\f2\b\fs16\li2100\fc0\cf0 \
+
+\f0\b0\fs28 Concretely, this means that:\
+
+\pard\tx2860\tx3240\tx3640\f2\b\fs16\li2100\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\li2480\fc0\cf0 not all sings use the same set of parameters, \
+
+\pard\tx2480\tx2860\tx3240\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\li2480\fc0\cf0 there are signs with kown
+\pard\tx2480\tx2860\tx3240\fi-380\li2480\fc0\cf0 –
+\pard\tx2860\tx3240\tx3640\i\li2480\fc0\cf0 textual
+\pard\tx2480\tx2860\tx3240\i0\fi-380\li2480\fc0\cf0 –
+\pard\tx2860\tx3240\tx3640\li2480\fc0\cf0 and some with unknown
+\pard\tx2480\tx2860\tx3240\fi-380\li2480\fc0\cf0 –
+\pard\tx2860\tx3240\tx3640\i\li2480\fc0\cf0 paratextual
+\pard\tx2480\tx2860\tx3240\i0\fi-380\li2480\fc0\cf0 –
+\pard\tx2860\tx3240\tx3640\li2480\fc0\cf0 signification.\
+
+\pard\f2\b\fs16\li2100\fc0\cf0 \
+
+\f0\b0\fs28 There may be even a mix of textual and pratextual signification within one sign, see [GLP] chapters 2.3 and 3.1 to 3.4 for a full discussion.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 The different formats on one hand and the blurred meaning on the other hand ask for a flexible data structure, expandable at runtime. The structure can be filled anytime with meaning, but must also be operable without meaning. Altogether, we are always confronted with signs having a number of attributes, each of them loaded with meaning or not.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 The model of sign used for our predicates is an adapted and expanded version of the well known structuralist model of Saussure [Ref]. Saussure's signs are unities of 
+\i signifiant
+\f1\i0\fs24 Æ
+\f0\i\fs28 signifi›
+\i0  and the mediating 
+\i signification
+\i0 . As this idea is extended to the point where every data is seen as a sign with attributes, it results in a predicate system as follows. \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\f2\b\li100\fc0\cf0 \
+\
+\
+\
+\
+
+{\fs48{\NeXTHelpMarker1680 \markername Predicate System;}
+¨}\f2\b\i0\ulnone\ql\fs48\fi0\li100\gray0\fc0\cf0\up0\dn0 Structure of the Predicate System\
+
+\fs16 \
+\
+
+\f0\b0\fs28\li2100 Besides from the 
+\b simple predicates
+\b0 , like names and associated numeric values, there exist more complex composed ones, the 
+\b compound predicates
+\b0 . The precise definition of predicates will be given below. Let us first give the intuitive definitions:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28\fc1\cf1 Simple and Compound Predicates: Intuitive Definitions\
+
+\fs16\fc0\cf0 \
+
+\pard\tx2860\tx3240\tx3640\f0\b0\i\fs28\li2480\fc0\cf0 (Intuitive) Simple predicates are those, which refer to a single value which represents number, text, sound or picture information. \
+
+\f2\b\i0\fs16\li2100 \
+
+\f0\b0\i\fs28\li2480 (Intuitive) Compound predicates are those which refer to one or more more general "values". These values may one of the following:\
+
+\f2\b\i0\fs16\li2100 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\i\li2480\fc0\cf0 the reference to any other predicate:\
+
+\f2\i0\fs20 Ex.: Synonyms: "Slur"
+\f1\fs24 Æ
+\f2\fs20 "Bogen"\
+
+\b\fs16\li2100 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\i\li2480\fc0\cf0 choice of one from a given list of possible predicates:\
+
+\f2\i0\fs20 Ex.: Choice: "Accidental"
+\f1\fs24 Æ
+\f2\fs20 "Sharp" or "Flat"\
+
+\b\fs16\li2100 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\i\li2480\fc0\cf0 a fixed list of predicates:\
+
+\f2\i0\fs20 Ex.: Parameter: "Note"
+\f1\fs24 Æ
+\f2\fs20 \{"Onset", "Pitch", "Loudness", "Duration"\}\
+
+\b\fs16\li2100 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\fi-380\li2480\fc0\cf0 ∑	
+\pard\tx2860\tx3240\tx3640\i\li2480\fc0\cf0 a list variable length composed of equal predicates:\
+
+\f2\i0\fs20 Ex.: Set: "SlurLegato"
+\f1\fs24 Æ
+\f2\fs20 \{"Note1", "Note2",...,"Notek"\}\
+
+\b\fs16\li2100 \
+
+\pard\f0\b0\fs28\li2100\fc0\cf0 For a mathematical description of the compund predicate types of choice, parameter and set, we can use the terms 
+\i coproduct (=disjoint union), (cartesian) product
+\i0  and 
+\i powerset
+\i0  from category theory resp. set theory, see [GLP] for references.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 To be able to use such signs on a mathematical level, apart from the traditional references to signifier (name) and signified (value), one needs information about the form resp. type of signification.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 The 
+\b signification
+\b0  tells whether or not the value is a reference to another predicate. If it is a reference, it tells the kind of compound predicate at hand. Otherwise, it tells what kind of value–numbers, text, pictures–is to be expected for retrieval.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 The 
+\b form
+\b0  is needed to describe the operations which are allowed or forbidden on coproducts, products and sets. It is also needed to define a unique total order among the predicates. See chapter 3.1 [GLPII] for the definition of this order. Essentially, it is an extension of the given lexical orders on the simple predicates.\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\li2100\fc0\cf0 \
+\
+\
+
+{\li2120{\NeXTGraphic3695 EPS0.eps \width13760 \height660
+}
+,}\f0\b0\i0\ulnone\ql\fs16\fi0\li2100\gray0\fc0\cf0\up0\dn0 \
+
+\f2\b\fs28\li2620 Example\
+
+\fs16 \
+
+\pard\tx2860\tx3120\tx3360\b0\fs24\li2620\fc1\cf1 The form for the predicate product "Note"Æ\{"Onset", "Pitch", "Loudness", "Duration"\} defines Onset-values to be dominate Duration-values in the lexical order of (cartesian) products.\
+
+\f0\fs16\li2100\fc0\cf0 \
+
+{\li2120{\NeXTGraphic3890 EPS3.eps \width13760 \height660
+}
+,}\pard\tx2860\tx3120\tx3360\f0\b0\i0\ulnone\fs16\li2100\fc0\cf0 \
+\
+\
+\
+
+\pard\f2\b\fs28\li2100\fc1\cf1 Form: Intuitive Definition\
+
+\fs16\fc0\cf0 \
+
+\pard\tx2860\tx3240\tx3640\f0\b0\i\fs28\li2480\fc0\cf0 (Intuitive) The forms describe all possible realizations of predicates by selection of values. The actually realized predicates (of a particular form) are called the substance (of this form).\
+
+\pard\f2\b\i0\fs16\li2100\fc0\cf0 \
+
+\f0\b0\fs28 This classical aristotelic distinction of form and substance is also found in different areas of linguistics, for example the type–token classification in semiology.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 The precise structure of predicates can now be defined as follows in the definitions below.\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\f2\b\li100\fc0\cf0 \
+\
+\
+\
+\
+
+\fs48 Definitions\
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs16\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+\
+\
+
+{\fs36\fc1\cf1{\NeXTHelpMarker4398 \markername Form Definition;}
+¨}\f2\b\i0\ulnone\ql\fs36\fi0\li2100\gray0\fc1\cf1\up0\dn0 Form Definition \
+
+\fs16\fc0\cf0 \
+
+\pard\tx2520\tx4300\tx4700\f0\b0\fs28\li2100\fc0\cf0 Form(NAME, TYPE, VALUE)\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	NAME		string of characters\
+	
+\f2\b\fs16 \
+
+\f0\b0\fs28 	TYPE		one of the following:\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	
+\i simple
+\i0 	
+\f1\fs24 ∆
+\f0\fs28 	= empty\
+		
+\f1 a
+\f0 	= string\
+	 	i	= integer\
+		¶	= float\
+		
+\f1 ÷
+\f0 	= boolean\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	
+\i compound
+\i0 	
+\f1\fs24 Æ
+\f0\fs28 	= synonymy\
+		
+\f1\fs24 p
+\f0\fs28 	= product\
+		
+\f1\fs24 `p
+\f0\fs28 	= coproduct\
+		 \{\}	= set\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	VALUE	\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	
+\i simple
+\i0 	
+\f1\fs24 ∆
+\f0\fs28 	EMPTY (a symbol)\
+		
+\f1 a
+\f0 	STRING (a symbol)\
+	 	i	INTEGER (a symbol)\
+		¶	FLOAT (a symbol)\
+		
+\f1 ÷
+\f0 	BOOLEAN (a symbol)\
+
+\f2\b\fs16 \
+
+\f0\b0\i\fs28 	compound
+\i0 	
+\f1\fs24 Æ
+\f0\fs28 	reference to one other form\
+		
+\f1\fs24 p
+\f0\fs28 	reference to a list of forms\
+		
+\f1\fs24 `p	
+\f0\fs28 reference to a list of forms\
+		\{\}	reference to one other form\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+\
+\
+
+{\fs36\fc1\cf1{\NeXTHelpMarker4914 \markername Predicate Definition;}
+¨}\f2\b\i0\ulnone\ql\fs36\fi0\li2100\gray0\fc1\cf1\up0\dn0 Predicate Definition \
+
+\fs16\fc0\cf0 \
+
+\pard\tx2520\tx4300\tx4700\f0\b0\fs28\li2100\fc0\cf0 Predicate(NAME, FORM, VALUE)\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	NAME	string of characters (possibly different from the name of the predicate's form!)\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	FORM	See preceding definition!\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	VALUE	\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	
+\i simple
+\i0 	
+\f1\fs24 ∆
+\f0\fs28 	empty, \
+		
+\f1 a
+\f0 	a string\
+	 	i	an integer\
+		¶	a floating number\
+		
+\f1 ÷
+\f0 	a boolean number\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 	
+\i compound
+\i0 	
+\f1\fs24 Æ
+\f0\fs28 	one other predicate according to FORM\
+		
+\f1\fs24 p
+\f0\fs28 	a list of predicates according to FORM\
+		
+\f1\fs24 `p
+\f0\fs28 	one of the allowed predicates according to FORM\
+		\{\}	a variable list of predicates of the allowed form according to FORM\
+\
+
+\pard\li2100\fc0\cf0 According to the previously made definitions, data is now available in a highly structured and well ordered manner. It is possible to process data with logical and geometric operators (For a introductory discussion on operators see [GLP], p. 54 "Logical Textual Motivation" and p. 58 "Geometric Motivation"). The following Figure shows the pop-up on the predicate inspector to select the predicate's type, together with some more practical special types:\
+
+}

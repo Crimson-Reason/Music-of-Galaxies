@@ -1,0 +1,49 @@
+{\rtf0\ansi{\fonttbl\f0\fswiss Helvetica;\f1\ftech Symbol;\f2\fmodern Ohlfs;}
+\paperw10780
+\paperh6700
+\margl120
+\margr120
+\pard\tx520\tx1060\tx1600\tx2120\tx2660\tx3200\tx3720\tx4260\tx4800\tx5320\f0\b0\i0\ulnone\fs24\fc0\cf0 Implemetierungsfehler/Probleme:\
+\
+Predicate Classes:\
+\
+- ????ValueAt: und - ????ValueOf: haben nicht den gleichen Suchbaum. ???At: sucht in den Werten des EmpfÙngers, wÙhrend ????Of: auch den EmpfÙnger selbst beröcksichtigt. Diese Probleme sind auch bei - set???At/Of: vorhanden.\
+\
+- set???Value Methoden kðnnten einfahcer geschrieben werden, indem die - getFirstPredicateOfNameString: Methoden konsequenter angewendet wörden. (Spez ListPredicate, bzw. schon in Generic implementieren, dann ists in allen einheitlich verfögbar).\
+\
+- getFirst/getAllPredicatesOf???? sind teilweise zu stark kaskadiert. Vereinfachen. Bsp:\
+getFirstPredicateOfForm: \
+	-> getFirstPredicateOf:with:\
+	-> getFirstPredicateOf:with:inLevels\
+\
+kann einfacher ausgeföhrt werden:\
+getFirstPredicateOfForm:\
+	-> getFirstPredicateOf:with:inLevels\
+
+\pard\tx960\tx1920\tx2880\tx3840\tx4800\tx5760\tx6720\tx7680\tx8640\tx9600\fc0\cf0 \
+- makeString/makeMathString Methoden sind ungÈltig oder schlecht programmiert. Return values sind vðllig verkehrt.\
+\
+-  setName: sender wird mit conformsTo statt mit respondsTo abgefragt.\
+\
+- parent/setParent Problem muss anders gelðst werden. (Multiple parents!)\
+\
+
+\f1 -
+\f0  replaceValue:with: (GenericPredicate) kann allgemeiner geschrieben werden, so dass subclassen nicht neu implementioeren mössen.\
+\
+
+\f1 -
+\f0  replaceValue:with: /- setValueAt (CompundValueAccess) macht keinen Typen check.\
+\
+
+\f1 -
+\f0  indexOfValue: (Value Predicate) gibt 1 zuröck. DAS IST FALSCH!!! muss null sein.\
+\
+
+\f1 -
+\f0  count (Predicate) gibt IMMER 1 zuröck, egal ob myValue vorhanden oder nicht.\
+\
+
+\f1 -
+\f0  writeToStream:withDelimiters:andIndent: (Generic, List) kðnnte ev. vereinfacht werden, so dass för sÙmtlich Klassen eine Methode funktioniert. Irgendwie mit getAllPredicates und dann die ganze Liste abarbeiten.
+}

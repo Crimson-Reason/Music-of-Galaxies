@@ -1,0 +1,41 @@
+TSS_LIB.LIB
+.C[-I=header -I=.. -DMFDB_EXTERN -K -G -Y]
+; default char unsigned, size optimization, add debug info
+.L[-G -L -Y -J]
+; add global symbols, add local symbols, add debug info, library
+=
+
+fly_dial.c
+treecomp.c	(treecomp.h)
+xdial.c
+
+
+;TCSTART.O
+;1.C
+;;acsi_dma.s	;	[-o=objects\acsi_dma]
+;;cookie.s		;	[-o=objects\cookie]
+;;copy_app.s	;	[-o=objects\copy_app]
+;;form.s		;	[-o=objects\form]
+;;intersec.s	;	[-o=objects\intersec]
+;;obj_copy.s	;	[-o=objects\obj_copy]
+;;reset.s		;	[-o=objects\reset]
+;;ringbell.s	;	[-o=objects\ringbell]
+;;scale.s		;	[-o=objects\scale]
+;;tosvers.s	;	[-o=objects\tosvers]
+;;clipdraw.c
+;;compare.c
+;;dragicon.c
+;;equal.c
+;;execute.c
+;;filecopy.c
+;;jarmanag.c
+;;load_fil.c
+;;objtsort.c
+;;save_fil.c
+;;selector.c
+;;set_path.c
+;;show_ale.c
+;;xformat.c
+;;zapwind.c
+;TCGEMLIB.LIB
+;TCSTDLIB.LIB

@@ -1,0 +1,1180 @@
+{\rtf0\ansi{\fonttbl\f2\fnil Times-Roman;\f1\ftech Symbol;\f0\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw17440
+\paperh13540
+\margl120
+\margr0
+\f2\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0  Copyright 
+\f1 ã
+\f2 1996 by Oliver Zahorka and Guerino Mazzola  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f0\b\fs56\li2100\fc0\cf0 GenericFieldOperator\
+
+\pard\tx4880\f2\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f0\b\fs28 Inherits From:	
+\f2\b0 GenericSplitter\
+
+\fs16 \
+
+\f0\b\fs28 Declared In:
+\f2\b0 	\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f2\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f2\b0\fs28\li2100\fc0\cf0 double 
+\b myAbsIntegrationError
+\b0 ;\
+double 
+\b myRelIntegrationError
+\b0 ;\
+double 
+\b myMachineEpsilon
+\b0 ;\
+unsigned int 
+\b myCmax
+\b0 ;\
+unsigned int 
+\b myLimit
+\b0 ;\
+id 
+\b myAbortedKernel
+\b0 ;\
+unsigned int 
+\b myHashHits
+\b0 ;\
+unsigned int 
+\b myCalcCount
+\b0 ;\
+unsigned int 
+\b myHitPointCalls
+\b0 ;\
+double 
+\b myMesh
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myAbsIntegrationError	No description.\
+
+\fs16 \
+
+\fs28 myRelIntegrationError	No description.\
+
+\fs16 \
+
+\fs28 myMachineEpsilon	No description.\
+
+\fs16 \
+
+\fs28 myCmax	No description.\
+
+\fs16 \
+
+\fs28 myLimit	No description.\
+
+\fs16 \
+
+\fs28 myAbortedKernel	
+\b id
+\b0  of a RefCountList of MatrixEvent objects. Contains events from unsuccessful integration.\
+
+\fs16 \
+
+\fs28 myHashHits	No description.\
+
+\fs16 \
+
+\fs28 myCalcCount	No description.\
+
+\fs16 \
+
+\fs28 myHitPointCalls	No description.\
+
+\fs16 \
+
+\fs28 myMesh	No description.\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f2\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing the class	+ initialize\
+
+\fs10 \
+
+\fs28 Initializing a new instance	
+\f1 -
+\f2  init\
+
+\fs10 \
+
+\fs28 Access to instance variables	
+\f1 -
+\f2  absIntegrationError\
+	
+\f1 -
+\f2  setAbsIntegrationError:\
+	
+\f1 -
+\f2  Cmax\
+	
+\f1 -
+\f2  setCmax:\
+	
+\f1 -
+\f2  limit\
+	
+\f1 -
+\f2  setLimit:\
+	
+\f1 -
+\f2  machEpsilon\
+	
+\f1 -
+\f2  setMachepsilon:\
+	
+\f1 -
+\f2  mesh\
+	
+\f1 -
+\f2  setMesh:\
+	
+\f1 -
+\f2  relIntegrationError\
+	
+\f1 -
+\f2  setRelIntegrationError:\
+
+\fs10 \
+
+\fs28 Operator information	
+\f1 -
+\f2  space\
+
+\fs10 \
+
+\fs28 Calculation maintenance & optimization\
+	
+\f1 -
+\f2  abortedKernel\
+	
+\f1 -
+\f2  calcCount\
+	
+\f1 -
+\f2  hashHits\
+	
+\f1 -
+\f2  hitPointCalls\
+	
+\f1 -
+\f2  invalidate\
+
+\fs10 \
+
+\fs28 Execute performance calculation	
+\f1 -
+\f2  doPerform\
+
+\fs10 \
+
+\fs28 Event calculation	
+\f1 -
+\f2  calcEventComponent:at:\
+	
+\f1 -
+\f2  initialSetPerformanceOfEvent:andInitialSet:\
+	
+\f1 -
+\f2  performanceOfEvent:andInitialSet:\
+
+\fs10 \
+
+\fs28 Initial performance calculation	
+\f1 -
+\f2  calcInitPerfOfEvent:atCustomInitialSet:\
+	
+\f1 -
+\f2  calcInitPerfOfEvent:atInitialSet:\
+
+\fs10 \
+
+\fs28 Field calculation	
+\f1 -
+\f2  performanceFieldPointerAt:on:\
+
+\fs10 \
+
+\fs28 Integration methods	
+\f1 -
+\f2  guessTimeFrom:to:with:\
+	
+\f1 -
+\f2  hitPointFromEvent:onSimplex:\
+	
+\f1 -
+\f2  hitPointFromEvent:projection:closure:onSimplex:atTime:iterations:\
+	
+\f1 -
+\f2  integrateFieldFrom:at:\
+	
+\f1 -
+\f2  rKF_IntegrateWithErrorAndTime::::::\
+	
+\f1 -
+\f2  splineFrom:::To:::at:\
+
+\fs10 \
+
+\fs28 Archiving	
+\f1 -
+\f2  read:\
+	
+\f1 -
+\f2  write:\
+
+\pard\f0\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 initialize\
+
+\f2\b0\fi-760\li3240 + 
+\b initialize
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 Cmax\
+
+\f1\b0\fi-760\li3240 -
+\f2   (unsigned int)
+\b Cmax
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 abortedKernel\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b abortedKernel
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 absIntegrationError\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b absIntegrationError
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcCount\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (int)
+\b calcCount
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcEventComponent:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b calcEventComponent:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 at:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcInitPerfOfEvent:€atCustomInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b calcInitPerfOfEvent:€
+\b0\i anEvent|
+\i0 \
+
+\b\fi0 atCustomInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcInitPerfOfEvent:atInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b calcInitPerfOfEvent:
+\b0\i anEvent
+\i0 \
+
+\b\fi0 atInitialSet:
+\b0\i anInitialSetuble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doPerform\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b doPerform
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 guessTimeFrom:to:with:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b guessTimeFrom:
+\b0\i anEvent
+\i0 \
+
+\b\fi0 to:
+\b0\i aSimplex
+\i0 \
+
+\b with:
+\b0 (double)
+\i aMesh
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hashHits\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (int)
+\b hashHits
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hitPointCalls\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (int)
+\b hitPointCalls
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hitPointFromEvent:È¼onSimplex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b hitPointFromEvent:È¼
+\b0\i anEventm:anEvent
+\i0 \
+
+\b\fi0 onSimplex:
+\b0\i aSimplex
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hitPointFromEvent:ÊDprojection:closure:onSimplex:atTime:iterations:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b hitPointFromEvent:ÊD
+\b0\i anEvent
+\i0 \
+
+\b\fi0 projection:
+\b0\i proEvent
+\i0 \
+
+\b closure:
+\b0\i cloEvent
+\i0 \
+
+\b onSimplex:
+\b0\i aSimplex
+\i0 \
+
+\b atTime:
+\b0 (double)
+\i time
+\i0 \
+
+\b iterations:
+\b0 (unsigned int)
+\i aLimit
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initialSetPerformanceOfEvent:andInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b initialSetPerformanceOfEvent:
+\b0\i anEvent
+\i0 \
+
+\b\fi0 andInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 integrateFieldFrom:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double *)
+\b integrateFieldFrom:
+\b0\i anEvent
+\i0 \
+
+\b\fi0 at:
+\b0 (double)
+\i parameterValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 invalidate\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b invalidate
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 limit\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (unsigned int)
+\b limit
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 machEpsilon\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b machEpsilon
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 mesh\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b mesh
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performanceFieldPointerAt:on:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double *)
+\b performanceFieldPointerAt:
+\b0 (double *)
+\i eventPointer
+\i0 \
+
+\b\fi0 on:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performanceOfEvent:ÔandInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b performanceOfEvent:Ô
+\b0\i anEvent
+\i0 \
+
+\b\fi0 andInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rKF_IntegrateWithErrorAndTime::::::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double *)
+\b rKF_IntegrateWithErrorAndTime:
+\b0 (unsigned int)
+\i n
+\i0 \
+
+\b\fi0 :
+\b0 (double)
+\i t0
+\i0 \
+
+\b :
+\b0 (double)
+\i h
+\i0 \
+
+\b :
+\b0 (double*)
+\i x0
+\i0 \
+
+\b :
+\b0 (spaceIndex)
+\i space
+\i0 \
+
+\b :
+\b0 (double *)
+\i dy
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 read:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b read:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 relIntegrationError\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b relIntegrationError
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setAbsIntegrationError:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setAbsIntegrationError:
+\b0 (double)
+\i anAbsError
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setCmax:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setCmax:
+\b0 (unsigned int)
+\i aCmax
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setLimit:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setLimit:
+\b0 (unsigned int)
+\i aLimit
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setMachepsilon:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setMachepsilon:
+\b0 (double)
+\i anEpsilon
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setMesh:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setMesh:
+\b0 (double)
+\i mesh
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setRelIntegrationError:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setRelIntegrationError:
+\b0 (double)
+\i aRelError
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 space\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (spaceIndex)
+\b space
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 splineFrom:b@::To:::at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b splineFrom:b@
+\b0\i start
+\i0 \
+
+\b\fi0 :
+\b0\i startField
+\i0 \
+
+\b :
+\b0 (double)
+\i startTime
+\i0 \
+
+\b To:
+\b0\i end
+\i0 \
+
+\b :
+\b0\i endField
+\i0 \
+
+\b :
+\b0 (double)
+\i endTime
+\i0 \
+
+\b at:
+\b0 (double)
+\i time
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 write:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b write:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

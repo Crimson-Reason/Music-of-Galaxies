@@ -1,0 +1,5444 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh12580
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta  Copyright 
+\f1 „
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 PredicateProtocol \
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Adopted By:	
+\f0\b0 \
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Protocol Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 PredicateProtocol :\
+
+\f2\b\fs16 \
+
+\f0\fs28 	- someMethod\
+
+\f2\fs16 \
+
+\f0\b0\fs28 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 Theory of the predicate calculus\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\pard\tx2860\tx3240\tx3640\f0\b0\i\fs28\li2480\fc0\cf0 No Definition. 
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\f2\b\fs16\li2100\fc0\cf0 \
+
+\f0\b0\fs28 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 The predicate's name\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 The predicate's type\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 Since the predicate type is determined by a string constant, the type can be compared to any character string obtained from an other object. The argument 
+\i aPredicateType
+\i0 –used in the methods that test and retrieve predicates by type–is supposed to be an object that responds either to the 
+\b ± typeString
+\b0  or 
+\b ± stringValue
+\b0  message. This strategy is chosen to comfort the programmer in the use of type providers other than objects conforming to this protocol. This allows, for example, to have the user type in some type-string and use the TextField object directly as an argument to any of the above mentioned methods.\
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 The predicate's form\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 The predicate's parent\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 Changing the type of a predicate\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 Organisation of value structures: index and level\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description. 
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Managing the predicate's name	
+\f1 -
+\f0  getName\
+	
+\f1 -
+\f0  getNameString\
+	
+\f1 -
+\f0  setName:\
+	
+\f1 -
+\f0  setNameString:\
+	
+\f1 -
+\f0  nameString\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Managing the predicate's type	
+\f1 -
+\f0  canChangeType:\
+	
+\f1 -
+\f0  changeType:\
+	
+\f1 -
+\f0  getTypeString\
+	
+\f1 -
+\f0  setType:\
+	
+\f1 -
+\f0  setTypeString:\
+	
+\f1 -
+\f0  typeString\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Managing the predicate's form	
+\f1 -
+\f0  form\
+
+\f1 	-
+\f0  setForm:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Managing the predicate's parent (its super-predicate)\
+	
+\f1 -
+\f0  parent\
+	
+\f1 -
+\f0  setParent:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Class specific methods	
+\f1 -
+\f0  fileTypeString\
+	
+\f1 -
+\f0  nibFileName\
+	
+\f1 -
+\f0  makeMathString:\
+	
+\f1 -
+\f0  makeMathString:andTabs:\
+	
+\f1 -
+\f0  makeString:withDelimiters:andIndent:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Write textual representation to a stream\
+	
+\f1 -
+\f0  writeToMathStream:\
+	
+\f1 -
+\f0  writeToMathStream:andTabs:\
+	
+\f1 -
+\f0  writeToStream:withDelimiters:andIndent:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Managing values by object id	
+\f1 -
+\f0  count\
+	
+\f1 -
+\f0  deleteValue:\
+	
+\f1 -
+\f0  indexOfValue:\
+	
+\f1 -
+\f0  removeValue:\
+	
+\f1 -
+\f0  replaceValue:with:\
+	
+\f1 -
+\f0  setValue:\
+	
+\f1 -
+\f0  getValue\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Accessing values	
+\f1 -
+\f0  setBoolValue:\
+	
+\f1 -
+\f0  boolValue\
+
+\f1 	-
+\f0  setDoubleValue:\
+	
+\f1 -
+\f0  doubleValue\
+	
+\f1 -
+\f0  setFloatValue:\
+	
+\f1 -
+\f0  floatValue\
+	
+\f1 -
+\f0  setFractValue:\
+	
+\f1 -
+\f0  fractValue\
+	
+\f1 -
+\f0  setIntValue:\
+	
+\f1 -
+\f0  intValue\
+	
+\f1 -
+\f0  setStringValue:\
+	
+\f1 -
+\f0  stringValue\
+	
+\f1 -
+\f0  getStringValue\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Accessing values by name	
+\f1 -
+\f0  setBoolValueOf:to:\
+	
+\f1 -
+\f0  boolValueOf:\
+	
+\f1 -
+\f0  setDoubleValueOf:to:\
+	
+\f1 -
+\f0  doubleValueOf:\
+	
+\f1 -
+\f0  setFloatValueOf:to:\
+	
+\f1 -
+\f0  floatValueOf:\
+	
+\f1 -
+\f0  setFractValueOf:to:\
+	
+\f1 -
+\f0  fractValueOf:\
+	
+\f1 -
+\f0  setIntValueOf:to:\
+	
+\f1 -
+\f0  intValueOf:\
+	
+\f1 -
+\f0  setStringValueOf:to:\
+	
+\f1 -
+\f0  stringValueOf:\
+	
+\f1 -
+\f0  getStringValueOf:\
+	
+\f1 -
+\f0  setValueOf:to:\
+	
+\f1 -
+\f0  getValueOf:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Accessing values by index	
+\f1 -
+\f0  setBoolValueAt:to:\
+	
+\f1 -
+\f0  boolValueAt:\
+	
+\f1 -
+\f0  setDoubleValueAt:to:\
+	
+\f1 -
+\f0  doubleValueAt:\
+	
+\f1 -
+\f0  setFloatValueAt:to:\
+	
+\f1 -
+\f0  floatValueAt:\
+	
+\f1 -
+\f0  setFractValueAt:to:\
+	
+\f1 -
+\f0  fractValueAt:\
+	
+\f1 -
+\f0  setIntValueAt:to:\
+	
+\f1 -
+\f0  intValueAt:\
+	
+\f1 -
+\f0  setStringValueAt:to:\
+	
+\f1 -
+\f0  stringValueAt:\
+	
+\f1 -
+\f0  getStringValueAt:\
+	
+\f1 -
+\f0  setValueAt:to:\
+	
+\f1 -
+\f0  getValueAt:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing predicates by index	
+\f1 -
+\f0  hasPredicateAt:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing and retrieving predicates by id\
+	
+\f1 -
+\f0  hasPredicate:\
+	
+\f1 -
+\f0  hasPredicate:inLevels:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing and retrieving predicates by name string\
+	
+\f1 -
+\f0  isPredicateOfNameString:\
+	
+\f1 -
+\f0  hasPredicateOfNameString:\
+	
+\f1 -
+\f0  hasPredicateOfNameString:inLevels:\
+	
+\f1 -
+\f0  getFirstPredicateOfNameString:\
+	
+\f1 -
+\f0  getFirstPredicateOfNameString:inLevels:\
+	
+\f1 -
+\f0  getAllPredicatesOfNameString:\
+	
+\f1 -
+\f0  getAllPredicatesOfNameString:inLevels:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing and retrieving predicates by name string object\
+	
+\f1 -
+\f0  isPredicateOfName:\
+	
+\f1 -
+\f0  hasPredicateOfName:\
+	
+\f1 -
+\f0  hasPredicateOfName:inLevels:\
+	
+\f1 -
+\f0  getFirstPredicateOfName:\
+	
+\f1 -
+\f0  getFirstPredicateOfName:inLevels:\
+	
+\f1 -
+\f0  getAllPredicatesOfName:\
+	
+\f1 -
+\f0  getAllPredicatesOfName:inLevels:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing and retrieving predicates by type string object\
+	
+\f1 -
+\f0  isPredicateOfType:\
+	
+\f1 -
+\f0  hasPredicateOfType:\
+	
+\f1 -
+\f0  hasPredicateOfType:inLevels:\
+	
+\f1 -
+\f0  getFirstPredicateOfType:\
+	
+\f1 -
+\f0  getFirstPredicateOfType:inLevels:\
+	
+\f1 -
+\f0  getAllPredicatesOfType:\
+	
+\f1 -
+\f0  getAllPredicatesOfType:inLevels:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing and retrieving predicates by form object\
+	
+\f1 -
+\f0  isPredicateOfForm:\
+	
+\f1 -
+\f0  hasPredicateOfForm:\
+	
+\f1 -
+\f0  hasPredicateOfForm:inLevels:\
+	
+\f1 -
+\f0  getFirstPredicateOfForm:\
+	
+\f1 -
+\f0  getFirstPredicateOfForm:inLevels:\
+	
+\f1 -
+\f0  getAllPredicatesOfForm:\
+	
+\f1 -
+\f0  getAllPredicatesOfForm:inLevels:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing and retrieving predicates by form's name string object\
+	
+\f1 -
+\f0  isPredicateOfFormName:\
+	
+\f1 -
+\f0  hasPredicateOfFormName:\
+	
+\f1 -
+\f0  hasPredicateOfFormName:inLevels:\
+	
+\f1 -
+\f0  getFirstPredicateOfFormName:\
+	
+\f1 -
+\f0  getFirstPredicateOfFormName:inLevels:\
+	
+\f1 -
+\f0  getAllPredicatesOfFormName:\
+	
+\f1 -
+\f0  getAllPredicatesOfFormName:inLevels:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Retrieving predicates according to any test specification\
+	
+\f1 -
+\f0  getFirstPredicateOf:with:\
+	
+\f1 -
+\f0  getFirstPredicateOf:with:inLevels:\
+	
+\f1 -
+\f0  getAllPredicatesOf:with:\
+	
+\f1 -
+\f0  getAllPredicatesOf:with:inLevels:\
+	\
+	
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 boolValue\
+
+\f1\b0\fi-760\li3240 -
+\f0   (BOOL)
+\b boolValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver has a value, it's boolean representation is returned. Otherwise returns NO.\
+
+\fs16 \
+
+\fs28 Default behaviour for boolean representation of values is as follows:\
+
+\fs16 \
+
+\pard\tx4480\tx8960\tx11760\f2\b\fs28\li2480\fc1\cf1 Type	YES	NO\
+
+\f0\b0\fs16\fc0\cf0 \
+
+\fs28\fc1\cf1 String	valid string other than "" or "False"	Empty string "" or "False"\
+Integer	valid integer except zero	0\
+Float	valid float except zero	0\
+Double	valid double except zero	0\
+Object	valid object id	nil\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 A class adopting the PredicateProtocol may also have different response characteristics, if desired and appropriate. A threshold predicate, which returns YES if a certain value is reached or a comparison predicate returning YES if the value equals a certian string, would be such applications. In any case, the custom behaviour should be a natural and logical adaption of the defaut behaviour.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b boolValueAt:, 
+\f1\b0 -
+\f0   
+\b boolValueOf:,
+\b0  
+\f1 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0  
+\b doubleValue, 
+\f1\b0 -
+\f0  
+\b floatValue,
+\b0  
+\f1 -
+\f0   
+\b fractValue,  
+\f1\b0 -
+\f0\b  intValue, 
+\f1\b0 -
+\f0\b  stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 boolValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b boolValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the boolean representation of the receiver's value at 
+\i index
+\i0  if available. Otherwise returns NO.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b boolValue, 
+\f1\b0 -
+\f0   
+\b boolValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 boolValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b boolValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± boolValue
+\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent. Returns values according to the definition for 
+\b ± boolValue
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b boolValue, 
+\f1\b0 -
+\f0   
+\b boolValueAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 canChangeType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b canChangeType:
+\b0 (const char *)
+\i toType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver may be converted to the predicate type 
+\i toType
+\i0 . \
+
+\fs16 \
+
+\fs28 In general, predicates of a simple type can be converted to other simple types. Mostly, they also can be converted to compound types, which may contain the former simple type as one of their elements. This works without loss of information quality. However, information quantity may be reduced drastically; imagine converting a visual predicate holding a TIFF image into a string predicate, where only the name of the image is reserved. The desired information, i.e. the name of the image,  is still available, but the memory size is reduced to a fraction of the original size.\
+
+\fs16 \
+
+\fs28 The conversion of one compound type to another–or even to a simple type–may be impossible or at least result in loss of information. This is due to the fact of different compound predicates living in separate parameter spaces, which often cannot be mapped into each other. Possible conversions include those, where the 
+\i toType's
+\i0  parameter space is some kind of subset or superset of the receiver's parameter space.\
+
+\fs16 \
+
+\fs28 The exact behaviour of this method is heavily implementation dependent.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b changeType:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 changeType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b changeType:
+\b0 (const char *)
+\i toType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Converts the receiver to a predicate of type 
+\i toType
+\i0 . In most cases, this will result in an object conversion of one class of predicate to another. The original receiver of this message will be freed if it is not included in the returned predicate.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	
+\fc0\cf0 DO NOT SEND ANY FURTHER MESSAGES TO THE ORIGINAL RECEIVER OF THIS MESSAGE, UNLESS YOU ARE ABSOLUTELY SHURE IT IS STILL VALID.\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 The returned object is supposed to be of 
+\i toType
+\i0 , whereas in cases where conversion is impossible, the type is not changed and 
+\b nil
+\b0  is returned. To prevent from any undesirable side effects, the conversion ability of the receiver can be checked in advance by calling 
+\f1 -
+\f0   
+\b canChangeType:
+\b0 . A common code for the use of this method is:\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\tx10080\f3\fs20\li2100\fc0\cf0 	if ([aPredicate canChangeType:"NewType"])	// check whether conversion is possible\
+		aPredicate = [aPredicate canChangeType:"NewType"];	// replace aPredicate by new returned value\
+
+\f0\fs16 \
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b canChangeType:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 count\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (unsigned int)
+\b count
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the number of values the receiver has.\
+
+\fs16 \
+
+\fs28 For empty predicates this number is zero; for simple predicates, the number is always 1.  Compound predicates may return values from 0 to the number of values allowed by their form.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b indexOfValue:, 
+\f1\b0 -
+\f0   
+\b hasPredicateAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 deleteValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b deleteValue:
+\b0\i  aValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Calls 
+\b ± removeValue:
+\b0  with 
+\i aValue
+\i0  as argument. If 
+\i aValue
+\i0  was removed successfully from the receiver's value structure, 
+\i aValue
+\i0  is freed and the method returns 
+\b self
+\b0 . Otherwise the method does nothing and returns 
+\b nil
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b\fc1\cf1 removeValue:, 
+\f1\b0\fc0\cf0 -
+\f0   
+\b\fc1\cf1 replaceValue:with:, 
+\f1\b0\fc0\cf0 -
+\f0   
+\b\fc1\cf1 setValue:, 
+\f1\b0\fc0\cf0 -
+\f0   
+\b\fc1\cf1 getValue
+\b0\fc0\cf0 \
+
+\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doubleValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b doubleValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver has a value, it's double-precision floating point representation is returned. Otherwise returns 
+\b nilVal
+\b0  (zero).\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b doubleValueAt:, 
+\f1\b0 -
+\f0   
+\b doubleValueOf:,
+\b0  
+\f1 -
+\f0  
+\b setDoubleValue:,
+\b0  
+\f1 -
+\f0  
+\b boolValue,
+\b0  
+\f1 -
+\f0  
+\b floatValue, 
+\f1\b0 -
+\f0   
+\b fractValue,  
+\f1\b0 -
+\f0\b  intValue, 
+\f1\b0 -
+\f0\b  stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doubleValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b doubleValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the double-precision floating point representation of the receiver's value at 
+\i index,
+\i0  if available. Otherwise returns 
+\b nilVal
+\b0  (zero).\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b doubleValue, 
+\f1\b0 -
+\f0   
+\b doubleValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doubleValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b doubleValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± doubleValue
+\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b doubleValue, 
+\f1\b0 -
+\f0   
+\b doubleValueAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 fileTypeString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char*)
+\b fileTypeString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the file type string ("pred") of the respective class. This string is used for the identification of files containing archived versions of objects adopting the PredicateProtocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 QUESTIONABLE. Maybe should not be in a protocol.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 floatValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (float)
+\b floatValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver has a value, it's single-precision floating point representation is returned. Otherwise returns 
+\b nilVal
+\b0  (zero).\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b floatValueAt:, 
+\f1\b0 -
+\f0   
+\b floatValueOf:,
+\b0  
+\f1 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0  
+\b boolValue,
+\b0  
+\f1 -
+\f0  
+\b doubleValue, 
+\f1\b0 -
+\f0\b  intValue, 
+\f1\b0 -
+\f0\b  stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 floatValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (float)
+\b floatValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the sinlge-precision floating point representation of the receiver's value at 
+\i index
+\i0  if available. Otherwise returns 
+\b nilVal
+\b0  (zero).\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b floatValue,  
+\f1\b0 -
+\f0   
+\b floatValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 floatValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (float)
+\b floatValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± floatValue
+\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b floatValue, 
+\f1\b0 -
+\f0   
+\b floatValueAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 form\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b form
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's form object.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setForm:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 fractValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (PKFract)
+\b fractValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver has a value, it's fractional representation is returned. Otherwise returns 
+\b nilVal
+\b0  (zero) in the fractions numerator.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b floatValueAt:, 
+\f1\b0 -
+\f0   
+\b floatValueOf:,
+\b0  
+\f1 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0  
+\b boolValue,
+\b0  
+\f1 -
+\f0  
+\b doubleValue, 
+\f1\b0 -
+\f0\b  intValue, 
+\f1\b0 -
+\f0\b  stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 fractValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (PKFract)
+\b fractValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns representation of the receiver's value as fractional value at 
+\i index,
+\i0  if available. Otherwise returns 
+\b nilVal
+\b0  (zero) in the fractions numerator.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b fractValue,  
+\f1\b0 -
+\f0   
+\b fractValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 fractValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (PKFract)
+\b fractValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± fractValue
+\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b fractValue, 
+\f1\b0 -
+\f0   
+\b fractValueAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOf:with:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOf:
+\b0 (SEL)
+\i aTest
+\i0 \
+
+\b\fi0 with:
+\b0\i anObject
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates found in the receiver's data structure, which pass 
+\i aTest
+\i0 . The argument
+\i  aTest
+\i0  is a method selector accessible to the receiver at run-time, while 
+\i anObject
+\i0  is any object against which the test is run.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with ALL_LEVELS as the number of levels to be searched.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOf:with:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOf:
+\b0 (SEL)
+\i aTest
+\i0 \
+
+\b\fi0 with:
+\b0\i anObject
+\i0 \
+
+\b inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates found in the receiver's data structure, which pass 
+\i aTest
+\i0 . The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 . The argument
+\i  aTest
+\i0  is a method selector accessible to the receiver at run-time, while 
+\i anObject
+\i0  is any object against which the test is run.\
+
+\fs16 \
+
+\fs28 Before 
+\i aTest
+\i0  is performed, the method tries whether 
+\i anObject
+\i0  responds to 
+\i aTest
+\i0 . Test methods are then executed by a call to ± 
+\b perform: with:
+\b0 , declared in the Object class, which takes a method selector and an object 
+\b id
+\b0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:, 
+\b0 ± 
+\b perform: with: (Object
+{{\NeXTHelpLink13406 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/01_RootClass/Classes/Object.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfForm:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfForm:
+\b0\i  aPredicateForm
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateForm
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfForm:
+\b0 ), 
+\i aPredicateForm
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfForm:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfForm:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfForm:
+\b0\i aPredicateForm
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateForm
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfForm:
+\b0 ), 
+\i aPredicateForm
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfFormName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfFormName:
+\b0  
+\i aFormName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aFormName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfFormName:
+\b0 ), 
+\i aFormName
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfForm:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfFormName:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfFormName:
+\b0  
+\i aFormName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aFormName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfFormName:
+\b0 ), 
+\i aFormName
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfName:
+\b0\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), 
+\i aPredicateName
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfName:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfName:
+\b0\i aPredicateName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), 
+\i aPredicateName
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfNameString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfNameString:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Allocates a String object with 
+\i aPredicateName
+\i0  and makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), the String object and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfNameString:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfNameString:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Allocates a String object with 
+\i aPredicateName
+\i0  and makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), the String object and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfType:
+\b0\i aPredicateType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateType
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfType:
+\b0 ), 
+\i aPredicateType
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfType:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getAllPredicatesOfType:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getAllPredicatesOfType:
+\b0\i aPredicateType
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a List object contiaining all the predicates of 
+\i aPredicateType
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getAllPredicatesOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfType:
+\b0 ), 
+\i aPredicateType
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getAllPredicatesOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfType:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOf:with:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOf:
+\b0 (SEL)
+\i aTest
+\i0 \
+
+\b\fi0 with:
+\b0\i anObject
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate found in the receiver's data structure, which passes 
+\i aTest
+\i0 . The argument
+\i  aTest
+\i0  is a method selector accessible to the receiver at run-time, while 
+\i anObject
+\i0  is any object against which the test is run. The exact behaviour of the value ordering and retrieval is implementation dependent. Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with ALL_LEVELS as the number of levels to be searched.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOf:with:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOf:
+\b0 (SEL)
+\i aTest
+\i0 \
+
+\b\fi0 with:
+\b0\i anObject
+\i0 \
+
+\b inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate found in the receiver's data structure, which passes 
+\i aTest
+\i0 . The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 . The exact behaviour of the value ordering and retrieval is implementation dependent. The argument
+\i  aTest
+\i0  is a method selector accessible to the receiver at run-time, while 
+\i anObject
+\i0  is any object against which the test is run.\
+
+\fs16 \
+
+\fs28 Before 
+\i aTest
+\i0  is performed, the method tries whether 
+\i anObject
+\i0  responds to 
+\i aTest
+\i0 . Test methods are then executed by a call to ± 
+\b perform: with:
+\b0 , declared in the Object class, which takes a method selector and an object 
+\b id
+\b0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:, 
+\b0 ± 
+\b perform: with: (Object
+{{\NeXTHelpLink18893 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/01_RootClass/Classes/Object.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 )
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfForm:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfForm:
+\b0\i  aPredicateForm
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateForm
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfForm:
+\b0 ), 
+\i aPredicateForm
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfForm:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfForm:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfForm:
+\b0\i  aPredicateForm
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateForm
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfForm:
+\b0 ), 
+\i aPredicateForm
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfForm:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfFormName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfFormName:
+\b0  
+\i aFormName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aFormName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfFormName:
+\b0 ), 
+\i aFormName
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfForm:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfFormName:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfFormName:
+\b0  
+\i aFormName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aFormName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfFormName:
+\b0 ), 
+\i aFormName
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfForm:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfName:
+\b0\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), 
+\i aPredicateName
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfName:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfName:
+\b0\i aPredicateName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), 
+\i aPredicateName
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+
+\fs28 getFirstPredicateOfNameString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfNameString:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Allocates a String object with 
+\i aPredicateName
+\i0  and makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), the String object and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+
+\fs28 getFirstPredicateOfNameString:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfNameString:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateName
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Allocates a String object with 
+\i aPredicateName
+\i0  and makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfName:
+\b0 ), the String object and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfName:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfType:
+\b0\i aPredicateType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateType
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfType:
+\b0 ), 
+\i aPredicateType
+\i0  and ALL_LEVELS as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfType:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getFirstPredicateOfType:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getFirstPredicateOfType:
+\b0\i aPredicateType
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first predicate of 
+\i aPredicateType
+\i0  found in the receiver's data structure.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b getFirstPredicateOf:
+\b0\i  
+\b\i0 with: inLevels:
+\b0  with (± 
+\b isPredicateOfType:
+\b0 ), 
+\i aPredicateType
+\i0  and 
+\i levels
+\i0  as arguments.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getFirstPredicateOf:with:inLevels:, 
+\f1\b0 -
+\f0   
+\b isPredicateOfType:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getName\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns an object conforming to the PredicateProtocol, which contains the name of the receiver. The returned object must be freed by the caller.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getNameString, 
+\f1\b0 -
+\f0   
+\b nameString, 
+\f1\b0 -
+\f0   
+\b setName:, 
+\f1\b0 -
+\f0   
+\b setNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getNameString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getNameString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's String object which maintains the receiver's name.\
+
+\fs16 \
+
+\fs28 If the returned object happens to be not of the class String, it must at least be able to respond to the ± 
+\b stringValue
+\b0  and ± 
+\b setStringValue:
+\b0  messages.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getName, 
+\f1\b0 -
+\f0   
+\b nameString, 
+\f1\b0 -
+\f0   
+\b setName:, 
+\f1\b0 -
+\f0   
+\b setNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getStringValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getStringValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a String object is found somewhere in the receiver's value structure, it is returned. Otherwise returns 
+\b nil
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b stringValueAt:, 
+\f1\b0 -
+\f0   
+\b stringValueOf:, 
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0\b  boolValue, 
+\f1\b0 -
+\f0  
+\b doubleValue, 
+\f1\b0 - 
+\f0\b\fc1\cf1 floatValue, 
+\f1\b0\fc0\cf0 -  
+\f0\b\fc1\cf1 fractValue, 
+\f1\b0\fc0\cf0 -
+\f0\b  intValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getStringValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getStringValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the String object, which maintains the receiver's value at 
+\i index,
+\i0  if available. Otherwise returns 
+\b nil
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getStringValue, 
+\f1\b0 -
+\f0   
+\b getStringValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getStringValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getStringValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± getStringValue
+\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getStringValue, 
+\f1\b0 -
+\f0   
+\b getStringValueAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getTypeString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getTypeString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's String object which maintains the receiver's type.\
+
+\fs16 \
+
+\fs28 If the returned object happens to be not of the class String, it must at least be able to respond to the ± 
+\b stringValue
+\b0  and ± 
+\b setStringValue:
+\b0  messages.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b typeString, 
+\f1\b0 -
+\f0   
+\b setTypeString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the first value object found in the receiver's value structure. If not available, returns 
+\b nil
+\b0 .\
+
+\fs16 \
+
+\fs28 For the sake of consistency, the returned object should be of a class which adopts the PredicateProtocol. If a receiver's value object–like a String or Image class–doesn't conform to the PredicateProtocol, it is better to return 
+\b nil
+\b0  from this method, while making the contents of the value accessible by special methods.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getValueAt:, 
+\f1\b0 -
+\f0   
+\b getValueOf:, 
+\f1\b0 -
+\f0   
+\b setValue:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's value object at 
+\i index,
+\i0  if available. Otherwise returns 
+\b nil
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getValue, 
+\f1\b0 -
+\f0   
+\b getValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± 
+\f2 getValue
+\f0\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent.\
+
+\fs16 \
+
+\fs28 The result returned by this metod can also be obtained by calling ± 
+\b getFirstPredicateOfNameString:
+\b0  with 
+\i aPredicateName
+\i0  as argument. This will in fact be the way how most implementations handle a call to ± 
+\b getValueOf:
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getValue, 
+\f1\b0 -
+\f0   
+\b getValueAt:, 
+\f1\b0 -
+\f0   
+\b getFirstPredicateOfNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicate:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicate: 
+\b0\i aPredicate
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver containsthe value object 
+\i aPredicate
+\i0  somewhere in its value structure.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicate:
+\b0\i  
+\b\i0 inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicate:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicate:
+\b0\i  aPredicate 
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver contains the value object 
+\i aPredicate
+\i0 . The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicate:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value at the position specified by 
+\i index
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b indexOfValue:, 
+\f1\b0 -
+\f0   
+\b count
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfForm:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfForm:
+\b0\i  aPredicateForm
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate of the form 
+\i aPredicateForm
+\i0 . Makes a call to 
+\f1 -
+\f0   
+\b hasPredicateOfForm:
+\b0\i  
+\b\i0 inLevels:
+\b0  with ALL_LEVELS as the number of levels to be searched.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicateOfForm:
+\b0\i  
+\b\i0 inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfForm:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfForm:
+\b0\i  aPredicateForm
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate of the form 
+\i aPredicateForm
+\i0 . The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfFormName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfFormName:
+\b0\i  aFormName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate of the form named 
+\i aFormName
+\i0 . Makes a call to 
+\f1 -
+\f0   
+\b hasPredicateOfFormName:
+\b0\i  
+\b\i0 inLevels:
+\b0  with ALL_LEVELS as the number of levels to be searched.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicateOfFormName:
+\b0\i  
+\b\i0 inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfFormName:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfFormName:
+\b0\i  aFormName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate of the form named 
+\i aFormName
+\i0 . The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfName:
+\b0\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate with the same name as 
+\i aPredicateName
+\i0 . Makes a call to 
+\f1 -
+\f0   
+\b hasPredicateOfName:
+\b0\i  
+\b\i0 inLevels:
+\b0  with ALL_LEVELS as the number of levels to be searched.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicateOfName:
+\b0\i  
+\b\i0 inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfName:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfName:
+\b0\i aPredicateName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate with the same name as 
+\i aPredicateName
+\i0 .\
+
+\fs16 \
+
+\fs28 The argument 
+\i aPredicateName
+\i0  must be an object that responds to the 
+\b ± stringValue
+\b0  message. Hence, it can be an object conforming to the PredicateProtocol, but also an object of the TextField or Cell class, for example.\
+
+\fs16 \
+
+\fs28 The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicateOfNameString:
+\b0\i  
+\b\i0 inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfNameString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfNameString:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate named 
+\i aPredicateName
+\i0 . Makes a call to 
+\f1 -
+\f0   
+\b hasPredicateOfNameString:
+\b0\i  
+\b\i0 inLevels:
+\b0  with ALL_LEVELS as the number of levels to be searched.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicateOfNameString:
+\b0\i  
+\b\i0 inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfNameString:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfNameString:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate named 
+\i aPredicateName
+\i0 . The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfType:
+\b0\i aPredicateType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate of type 
+\i aPredicateType
+\i0 . Makes a call to 
+\f1 -
+\f0   
+\b hasPredicateOfType:
+\b0\i  
+\b\i0 inLevels:
+\b0  with ALL_LEVELS as the number of levels to be searched.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicateOfType:
+\b0\i  
+\b\i0 inLevels:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateOfType:inLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateOfType:
+\b0\i aPredicateType
+\i0 \
+
+\b\fi0 inLevels:
+\b0 (int)
+\i levels
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver has a value object, which is a predicate of type 
+\i aPredicateType
+\i0 .\
+
+\fs16 \
+
+\fs28 Since the predicate type is determined by a string constant, the type can be compared to any character string obtained from 
+\i aPredicateType
+\i0 . The argument 
+\i aPredicateType
+\i0  is supposed to be an object that responds to the 
+\b ± stringValue
+\b0  message. Hence, it can be an object conforming to the PredicateProtocol, but also an object of the TextField or Cell class, for example.\
+
+\fs16 \
+
+\fs28 The receiver's value structure is searched all the levels down to the depth specified by 
+\i levels
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 indexOfValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (unsigned int)
+\b indexOfValue:
+\b0\i  aValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the index of 
+\i aValue
+\i0 , if it is found in the receiver's value structure and the value structure allows for indices. If 
+\i aValue
+\i0  is not available, the method returns NX_NOT_IN_LIST. Indices start at 0.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b count, 
+\f1\b0 -
+\f0   
+\f2\b indexOf
+\f0 :
+\b0 (List
+{{\NeXTHelpLink30643 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/03_Common/Classes/List.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0 )
+\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 nibFileName\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name of the NIB file conatining the user interface objects to be placed in the custom view of the GenericObjectInspector
+{{\NeXTHelpLink30823 \markername ;\linkFilename ../PredicateClasses/GenericInspector.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0  object. The name is typically of the form "myClassInspector.nib", where ™myClass∫ is the predicate class specifier like ™Value∫ in ™ValuePredicate∫.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 QUESTIONABLE. Maybe should not be in a protocol.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 intValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b intValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver has a value, it's integer representation is returned. Otherwise returns 
+\b nilVal
+\b0  (zero).\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b intValueAt:, 
+\f1\b0 -
+\f0   
+\b intValueOf:, 
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0\b  boolValue, 
+\f1\b0 -
+\f0  
+\b doubleValue, 
+\f1\b0 -
+\f0  
+\b floatValue,
+\b0  
+\f1 -
+\f0   
+\b fractValue,  
+\f1\b0 -
+\f0\b  stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 intValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b intValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the integer representation of the receiver's value at 
+\i index,
+\i0  if available. Otherwise returns 
+\b nilVal
+\b0  (zero).\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0\b  intValue, 
+\f1\b0 -
+\f0   
+\b intValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 intValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b intValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± intValue
+\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0\b  intValue, 
+\f1\b0 -
+\f0   
+\b intValueAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isPredicateOfForm:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isPredicateOfForm:
+\b0\i  aPredicateForm
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES, if the receiver is of the form 
+\i aPredicateForm
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isPredicateOfFormName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isPredicateOfFormName:
+\b0\i  aFormName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES, if the receiver is of the form named  
+\i aFormName
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isPredicateOfName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isPredicateOfName:
+\b0\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES, if the receiver's name is equal to the string obtained from 
+\i aPredicateName
+\i0 .\
+
+\fs16 \
+
+\fs28 The argument 
+\i aPredicateName
+\i0  must be an object that responds to the 
+\b ± stringValue
+\b0  message. Hence, it can be an object conforming to the PredicateProtocol, but also an object of the TextField or Cell class, for example.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b isPredicateOfNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isPredicateOfNameString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isPredicateOfNameString:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES, if the receiver's name is equal to 
+\i aPredicateName
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b isPredicateOfName:, 
+\f1\b0 -
+\f0   
+\b hasPredicateOfNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isPredicateOfType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isPredicateOfType:
+\b0\i aPredicateType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES, if the receiver's type is equal to the string obtained from 
+\i aPredicateType
+\i0 .\
+
+\fs16 \
+
+\fs28 Since the predicate type is determined by a string constant, the type can be compared to any character string obtained from 
+\i aPredicateType
+\i0 . The argument 
+\i aPredicateType
+\i0  is supposed to be an object that responds to the 
+\b ± stringValue
+\b0  message. Hence, it can be an object conforming to the PredicateProtocol, but also an object of the TextField or Cell class, for example.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hasPredicateOfType:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 makeMathString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b makeMathString:
+\b0\i mathString
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's type, name, form and data structure in 
+\i mathString
+\i0  (String). The string is formatted so it can be used as input to a Mathematica Kernel.\
+
+\fs16 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b makeMathString:andTabs:
+\b0  with NO_TABS.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	METHOD IS OBSOLETE. USE THE CORRESPONDING STREAM METHOD. THIS METHOD WILL EVENTUALLY BE DROPPED FROM THE PROTOCOL!
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b makeMathString:andTabs:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 makeMathString:andTabs:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b makeMathString:
+\b0\i mathString
+\i0 \
+
+\b\fi0 andTabs:
+\b0 (int)
+\i tabCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's type, name, form and data structure in 
+\i mathString
+\i0  (String). The string is formatted so it can be used as input to a Mathematica Kernel.\
+Allocates a PredicateDelimiter object and sets its variables as follows:\
+
+\fs16 \
+
+\pard\tx6200\tx8980\tx11760\f2\b\fs28\li2480\fc1\cf1 Variable Name	Value\
+
+\pard\tx6200\tx8860\tx11760\f0\b0\fs16\li2480\fc0\cf0 \
+
+\pard\tx6200\tx9780\tx11760\fs28\li2480\fc0\cf0 withType	YES\
+withName	YES\
+withValue	YES\
+New	"\\n"\
+Indent	"\\t"\
+Start	"["\
+End	"]"\
+FieldStart	"\\""\
+FieldEnd	"\\""\
+FieldDelimiter	","\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b writeToStream:withDelimiters:andIndent:.
+\b0 \
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	METHOD IS OBSOLETE. USE THE CORRESPONDING STREAM METHOD. THIS METHOD WILL EVENTUALLY BE DROPPED FROM THE PROTOCOL!
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeToStream:withDelimiters:andIndent:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 makeString:withDelimiters:andIndent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b makeString:
+\b0\i aString
+\i0 \
+
+\b\fi0 withDelimiters:
+\b0\i delimiters
+\i0 \
+
+\b andIndent:
+\b0 (int)
+\i indentCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	METHOD IS OBSOLETE. USE THE CORRESPONDING STREAM METHOD. THIS METHOD WILL EVENTUALLY BE DROPPED FROM THE PROTOCOL!
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeToStream:withDelimiters:andIndent:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 nameString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b nameString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's name as constant character string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b getName, 
+\f1\b0 -
+\f0   
+\b getNameString, 
+\f1\b0 -
+\f0   
+\b setName:, 
+\f1\b0 -
+\f0   
+\b setNameString:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 parent\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b parent
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the 
+\b id
+\b0  of the receiver's parent object.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	PARENTS MAY BE OBSOLETE IN FUTURE VERSIONS OF THE PREDIKIT! DO NOT RELY ON PARENTS TO BE SET CORRECTLY OR TO REPRESENT ANY VALUABLE INFORMATION. FOR INTERNAL USE ONLY.\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setParent:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 removeValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b removeValue:
+\b0\i  aValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i aValue
+\i0  is found in the receiver's data structure, it is removed and returned to the caller. If 
+\i aValue
+\i0  is not found, or may not be removed because of the receiver's form restrictions, the method returns 
+\b nil
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b deleteValue:, 
+\f1\b0 -
+\f0   
+\b replaceValue:with:, 
+\f1\b0 -
+\f0   
+\b setValue:, 
+\f1\b0 -
+\f0   
+\b getValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 replaceValue:with:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b replaceValue:
+\b0\i  aValue
+\i0 \
+
+\b\fi0 with:
+\b0\i  bValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Replaces 
+\i aValue
+\i0  with 
+\i bValue
+\i0  if it is found in the receiver's data structure. Returns 
+\i aValue
+\i0  on success, otherwise returns 
+\b nil
+\b0 .\
+
+\fs16 \
+
+\fs28 The replacement of values may be restricted by the receiver's form.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b removeValue:, 
+\f1\b0 -
+\f0   
+\b deleteValue:, 
+\f1\b0 -
+\f0   
+\b setValue:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setBoolValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setBoolValue:
+\b0 (BOOL)
+\i aBool
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value to 
+\i aBool
+\i0 , if applicable. Otherwise, the message is passed to the value in the receiver's value structure. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 If the receiver has more than one data value, the behaviour of this method is undefined since exact value ordering and setting behaviour is implementation dependent. In most cases where the receiver has more than one data value, it is better practice to do nothing in this method. Other cases–collections of similar predicates, say–an implementation might set all data values to 
+\i aBool
+\i0 .\
+
+\fs16 \
+
+\fs28 There are two possible directions for the future of this method. Either it will be more exactly defined–maybe as a shorthand for calling 
+\f1 -
+\f0   
+\b setBoolValueAt:to:
+\b0  with an index of 0, or it will not be supported by future versions of this protocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DO NOT USE THIS METHOD, IF NOT IN DIRE NEED!\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0   
+\b setBoolValueAt:to:, 
+\f1\b0 -
+\f0   
+\b setBoolValueOf:to:, 
+\f1\b0 -
+\f0   
+\b boolValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setBoolValueAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setBoolValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (BOOL)
+\i aBool
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value at 
+\i index
+\i0  to 
+\i aBool
+\i0 , if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setBoolValueOf:to:, 
+\f1\b0 -
+\f0   
+\b boolValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setBoolValueOf:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setBoolValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 to:
+\b0 (BOOL)
+\i aBool
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a predicate with the name 
+\i aPredicateName
+\i0  is found in the receiver's data structure, it's value is set to 
+\i aBool
+\i0  if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setBoolValueAt:to:, 
+\f1\b0 -
+\f0   
+\b boolValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDoubleValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDoubleValue:
+\b0 (double)
+\i aDouble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value to 
+\i aDouble
+\i0 , if applicable. Otherwise, the message is passed to the value in the receiver's value structure. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 If the receiver has more than one data value, the behaviour of this method is undefined since exact value ordering and setting behaviour is implementation dependent. In most cases where the receiver has more than one data value, it is better practice to do nothing in this method. Other cases–collections of similar predicates, say–an implementation might set all data values to 
+\i aDouble
+\i0 .\
+
+\fs16 \
+
+\fs28 There are two possible directions for the future of this method. Either it will be more exactly defined–maybe as a shorthand for calling 
+\f1 -
+\f0   
+\b setDoubleValueAt:to:
+\b0  with an index of 0, or it will not be supported by future versions of this protocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DO NOT USE THIS METHOD, IF NOT IN DIRE NEED!\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValueAt:to:, 
+\f1\b0 -
+\f0   
+\b setDoubleValueOf:to:, 
+\f1\b0 -
+\f0   
+\b doubleValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDoubleValueAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDoubleValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (double)
+\i aDouble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value at 
+\i index
+\i0  to 
+\i aDouble
+\i0 , if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValueOf:to:, 
+\f1\b0 -
+\f0   
+\b doubleValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDoubleValueOf:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDoubleValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 to:
+\b0 (double)
+\i aDouble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a predicate with the name 
+\i aPredicateName
+\i0  is found in the receiver's data structure, it's value is set to 
+\i aDouble
+\i0  if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValueAt:to:, 
+\f1\b0 -
+\f0   
+\b doubleValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFloatValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFloatValue:
+\b0 (float)
+\i aFloat
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value to 
+\i aFloat
+\i0 , if applicable. Otherwise, the message is passed to the value in the receiver's value structure. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 If the receiver has more than one data value, the behaviour of this method is undefined since exact value ordering and setting behaviour is implementation dependent. In most cases where the receiver has more than one data value, it is better practice to do nothing in this method. Other cases–collections of similar predicates, say–an implementation might set all data values to 
+\i aFloat
+\i0 .\
+
+\fs16 \
+
+\fs28 There are two possible directions for the future of this method. Either it will be more exactly defined–maybe as a shorthand for calling 
+\f1 -
+\f0   
+\b setFloatValueAt:to:
+\b0  with an index of 0, or it will not be supported by future versions of this protocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DO NOT USE THIS METHOD, IF NOT IN DIRE NEED!\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setFractValue:,
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValueAt:to:, 
+\f1\b0 -
+\f0   
+\b setFloatValueOf:to:, 
+\f1\b0 -
+\f0   
+\b floatValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFloatValueAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFloatValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (float)
+\i aFloat
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value at 
+\i index
+\i0  to 
+\i aFloat
+\i0 , if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValueOf:to:, 
+\f1\b0 -
+\f0   
+\b floatValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFloatValueOf:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFloatValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 to:
+\b0 (float)
+\i aFloat
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a predicate with the name 
+\i aPredicateName
+\i0  is found in the receiver's data structure, it's value is set to 
+\i aFloat
+\i0  if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValueAt:to:, 
+\f1\b0 -
+\f0   
+\b floatValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFractValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFractValue:
+\b0 (PKFract)
+\i aFract
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value to 
+\i aFract
+\i0 , if applicable. Otherwise, the message is passed to the value in the receiver's value structure. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 If the receiver has more than one data value, the behaviour of this method is undefined since exact value ordering and setting behaviour is implementation dependent. In most cases where the receiver has more than one data value, it is better practice to do nothing in this method. Other cases–collections of similar predicates, say–an implementation might set all data values to 
+\i aFract
+\i0 .\
+
+\fs16 \
+
+\fs28 There are two possible directions for the future of this method. Either it will be more exactly defined–maybe as a shorthand for calling 
+\f1 -
+\f0   
+\b setFractValueAt:to:
+\b0  with an index of 0, or it will not be supported by future versions of this protocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DO NOT USE THIS METHOD, IF NOT IN DIRE NEED!\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValue:,
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0   
+\b setFractValueAt:to:, 
+\f1\b0 -
+\f0   
+\b setFractValueOf:to:, 
+\f1\b0 -
+\f0   
+\b fractValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFractValueAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFractValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (PKFract)
+\i aFract
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value at 
+\i index
+\i0  to 
+\i aFract
+\i0 , if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setFractValue:, 
+\f1\b0 -
+\f0   
+\b setFractValueOf:to:, 
+\f1\b0 -
+\f0   
+\b fractValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFractValueOf:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFractValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 to:
+\b0 (PKFract)
+\i aFract
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a predicate with the name 
+\i aPredicateName
+\i0  is found in the receiver's data structure, it's value is set to 
+\i aFract
+\i0  if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setFractValue:, 
+\f1\b0 -
+\f0   
+\b setFractValueAt:to:, 
+\f1\b0 -
+\f0   
+\b fractValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setForm:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setForm:
+\b0\i  aPredicateForm
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's form 
+\b id
+\b0  to 
+\i aPredicateForm
+\i0 . The receiver's form may apply restrictions to the changing of forms.  Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setIntValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setIntValue:
+\b0 (int)
+\i aInt
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value to 
+\i aInt
+\i0 , if applicable. Otherwise, the message is passed to the value in the receiver's value structure. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 If the receiver has more than one data value, the behaviour of this method is undefined since exact value ordering and setting behaviour is implementation dependent. In most cases where the receiver has more than one data value, it is better practice to do nothing in this method. Other cases–collections of similar predicates, say–an implementation might set all data values to 
+\i aInt
+\i0 .\
+
+\fs16 \
+
+\fs28 There are two possible directions for the future of this method. Either it will be more exactly defined–maybe as a shorthand for calling 
+\f1 -
+\f0   
+\b setIntValueAt:to:
+\b0  with an index of 0, or it will not be supported by future versions of this protocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DO NOT USE THIS METHOD, IF NOT IN DIRE NEED!\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0   
+\b setIntValueAt:to:, 
+\f1\b0 -
+\f0   
+\b setIntValueOf:to:, 
+\f1\b0 -
+\f0   
+\b intValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setIntValueAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setIntValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (int)
+\i aInt
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value at 
+\i index
+\i0  to 
+\i aInt
+\i0 , if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setIntValueOf:to:, 
+\f1\b0 -
+\f0   
+\b intValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setIntValueOf:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setIntValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 to:
+\b0 (int)
+\i aInt
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a predicate with the name 
+\i aPredicateName
+\i0  is found in the receiver's data structure, it's value is set to 
+\i aInt
+\i0  if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setIntValueAt:to:, 
+\f1\b0 -
+\f0   
+\b intValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setName:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setName:
+\b0\i  sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  responds to the 
+\f1 -
+\f0   
+\b nameString
+\b0  message, its name string is copied as the receiver's name. The receiver's form may apply restrictions to the setting of names. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	MAYBE WOULD BE BETTER, IF SENDER WAS ONLY CHECKED FOR respondsTo(stringValue). DEFINITION MAY CHANGE!
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+\
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setNameString:, 
+\f1\b0 -
+\f0   
+\b nameString
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setNameString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setNameString:
+\b0 (const char *)
+\i aName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Copies 
+\i aName
+\i0  as the receiver's name
+\i .
+\i0  The receiver's form may apply restrictions to the setting of names. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setName:, 
+\f1\b0 -
+\f0   
+\b nameString
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setParent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setParent:
+\b0\i  aPredicate
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's parent to 
+\i aPredicate
+\i0 . The receiver's form may apply restrictions to the setting of parents. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	PARENTS MAY BE OBSOLETE IN FUTURE VERSIONS OF THE PREDIKIT! DO NOT RELY ON PARENTS TO BE SET CORRECTLY OR TO REPRESENT ANY VALUABLE INFORMATION. FOR INTERNAL USE ONLY.\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b parent
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setStringValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setStringValue:
+\b0 (const char *)
+\i aString
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value to 
+\i aString
+\i0 , if applicable. Otherwise, the message is passed to the value in the receiver's value structure. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 If the receiver has more than one data value, the behaviour of this method is undefined since exact value ordering and setting behaviour is implementation dependent. In most cases where the receiver has more than one data value, it is better practice to do nothing in this method. Other cases–collections of similar predicates, say–an implementation might set all data values to 
+\i aString
+\i0 .\
+
+\fs16 \
+
+\fs28 There are two possible directions for the future of this method. Either it will be more exactly defined–maybe as a shorthand for calling 
+\f1 -
+\f0   
+\b setStringValueAt:to:
+\b0  with an index of 0, or it will not be supported by future versions of this protocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DO NOT USE THIS METHOD, IF NOT IN DIRE NEED!\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setStringValueAt:to:, 
+\f1\b0 -
+\f0   
+\b setStringValueOf:to:, 
+\f1\b0 -
+\f0   
+\b stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setStringValueAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setStringValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (const char *)
+\i aString
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value at 
+\i index
+\i0  to 
+\i aString
+\i0 , if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b setStringValue:, 
+\f1\b0 -
+\f0   
+\b setStringValueOf:to:, 
+\f1\b0 -
+\f0   
+\b stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setStringValueOf:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setStringValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 to:
+\b0 (const char *)
+\i aString
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a predicate with the name 
+\i aPredicateName
+\i0  is found in the receiver's data structure, it's value is set to 
+\i aString
+\i0  if applicable. The receiver's form may apply restrictions to the setting of certain value types. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0   
+\b setStringValueAt:to:, 
+\f1\b0 -
+\f0   
+\b stringValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setType:
+\b0\i  sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  conforms to the PredicateProtocol, the receiver's type string is set to the type string of 
+\i sender
+\i0 . The receiver's form may apply restrictions to changes in the type string. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 In general, the type of a predicate is set during initialization and controlled by it's form.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	MAYBE WOULD BE BETTER, IF SENDER WAS ONLY CHECKED FOR respondsTo(stringValue). DEFINITION MAY CHANGE!
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+\
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setTypeString:, 
+\f1\b0 -
+\f0   
+\b typeString
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setTypeString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setTypeString:
+\b0 (const char *)
+\i aType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's type string to the type string 
+\i aType
+\i0 . The receiver's form may apply restrictions to changes in the type string. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 In general, the type of a predicate is set during initialization and controlled by it's form.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setType:, 
+\f1\b0 -
+\f0   
+\b typeString
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setValue:
+\b0\i  aValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value to the object 
+\i aValue
+\i0 , adding it to the data structure or replacing any previously stored value object at 
+\i index
+\i0 . If none of these strategies is applicable, the receiver makes an attempt to retrieve data from 
+\i aValue
+\i0  in a general way–mostly as character string–and sets it's data structure's values accordingly. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 If the receiver has more than one data value, the behaviour of this method is undefined since exact value ordering and setting behaviour is implementation dependent. In most cases where the receiver has more than one data value, it is better practice to do nothing in this method. Other cases–collections of similar predicates, say–an implementation might simply add 
+\i aValue
+\i0  to the collection.\
+
+\fs16 \
+
+\fs28 There are two possible directions for the future of this method. Either it will be more exactly defined–maybe as a shorthand for calling 
+\f1 -
+\f0   
+\b setValueAt:to:
+\b0  with an index of 0, or it will not be supported by future versions of this protocol.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DO NOT USE THIS METHOD, IF NOT IN DIRE NEED!\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setBoolValue:, 
+\f1\b0 -
+\f0   
+\b setDoubleValue:, 
+\f1\b0 -
+\f0   
+\b setFloatValue:, 
+\f1\b0 -
+\f0   
+\b setIntValue:, 
+\f1\b0 -
+\f0   
+\b setStringValue:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setValueAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0\i  aValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's data value at 
+\i index
+\i0  to 
+\i aValue
+\i0 , adding it to the data structure or replacing any previously stored value object at 
+\i index
+\i0 . The receiver's form may apply restrictions to the setting of certain value objects. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b setValue:, 
+\f1\b0 -
+\f0   
+\b setValueOf:to:, 
+\f1\b0 -
+\f0   
+\b getValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setValueOf:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\b\fi0 to:
+\b0\i  aValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If a predicate with the name 
+\i aPredicateName
+\i0  is found in the receiver's data structure, it is sent the 
+\f1 -
+\f0  
+\b setValue:
+\b0  message with 
+\i aValue
+\i0  as argument. The receiver's form may apply restrictions to the setting of certain value objects. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setValue:, 
+\f1\b0 -
+\f0   
+\b setValueAt:to:, 
+\f1\b0 -
+\f0   
+\b getValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 stringValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b stringValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver has a value, it's character string representation is returned. Otherwise returns the empty string, 
+\b nilStr
+\b0  ("").\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b stringValueAt:, 
+\f1\b0 -
+\f0   
+\b stringValueOf:, 
+\f1\b0 -
+\f0   
+\b setStringValue:, 
+\f1\b0 -
+\f0\b  boolValue, 
+\f1\b0 -
+\f0  
+\b doubleValue, 
+\f1\b0 - 
+\f0\b\fc1\cf1 floatValue, 
+\f1\b0\fc0\cf0 -  
+\f0\b\fc1\cf1 fractValue, 
+\f1\b0\fc0\cf0 -
+\f0\b  intValue
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 stringValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b stringValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the character string representation of the receiver's value at 
+\i index,
+\i0  if available. Otherwise returns the empty string, 
+\b nilStr
+\b0  ("").\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b stringValue, 
+\f1\b0 -
+\f0   
+\b stringValueOf:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 stringValueOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b stringValueOf:
+\b0 (const char *)
+\i aPredicateName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver's name equals 
+\i aPredicateName
+\i0 , the result of the 
+\b ± stringValue
+\b0  method is returned. Else, the message is passed to all the values in the receiver's value structure. The exact behaviour of the value ordering and retrieval is implementation dependent.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b stringValue, 
+\f1\b0 -
+\f0   
+\b stringValueAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 typeString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b typeString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the receiver's type as constant character string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeToMathStream:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeToMathStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\f1 -
+\f0   
+\b writeToMathStream:andTabs:
+\b0  with NO_TABS.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeToMathStream:andTabs:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeToMathStream:andTabs:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeToMathStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\b\fi0 andTabs:
+\b0 (int)
+\i tabCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the receiver's textual representation of type, name, form and data structure to 
+\i stream
+\i0 . The stream is formatted so it can be used as input to a Mathematica Kernel. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 Allocates a PredicateDelimiter object and sets its variables as follows:\
+
+\fs16 \
+
+\pard\tx6200\tx8980\tx11760\f2\b\fs28\li2480\fc1\cf1 Variable Name	Value\
+
+\pard\tx6200\tx8860\tx11760\f0\b0\fs16\li2480\fc0\cf0 \
+
+\pard\tx6200\tx9780\tx11760\fs28\li2480\fc0\cf0 withType	YES\
+withName	YES\
+withValue	YES\
+New	"\\n"\
+Indent	"\\t"\
+Start	"["\
+End	"]"\
+FieldStart	"\\""\
+FieldEnd	"\\""\
+FieldDelimiter	","\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to 
+\f1 -
+\f0   
+\b writeToStream:withDelimiters:andIndent:.
+\b0 \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeToStream:withDelimiters:andIndent:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeToStream:withDelimiters:andIndent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeToStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\b\fi0 withDelimiters:
+\b0\i delimiters
+\i0 \
+
+\b andIndent:
+\b0 (int)
+\i indentCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the receiver's textual representation of type, name, form and data structure to 
+\i stream
+\i0 . If 
+\i stream
+\i0  is not a valid NXStream the method does nothing. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 Since 
+\i stream
+\i0  is not emptied before writing to it, any characters are appended at the end of previously written text. After a call to this method, 
+\i stream's
+\i0  buffer should be forced to be written to 
+\i stream
+\i0  by calling NXFlush(). Also, if after writing to it, the stream will be accessed from the beginning, make a call to NXSeek() first. Set the arguments as follows:\
+
+\fs16 \
+
+\f3\fs20 	NXSeek(stream, 0L, NX_FROMSTART);\
+
+\f0\fs16 \
+
+\fs28 The textual representation is formatted according to 
+\i delimiters
+\i0 . The number passed in 
+\i indentCount
+\i0  is used to represent the depth structure of the receiver's value data structure by tabulator indentation. The deeper a predicate is nested, the more it is shifted to the right with tabs. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 NXFlush()
+\b0  (CommonFunctions
+{{\NeXTHelpLink53226 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/03_Common/Functions/CommonFunctions.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0 ), 
+\b NXSeek()
+\b0  (CommonFunctions
+{{\NeXTHelpLink53255 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/03_Common/Functions/CommonFunctions.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0 )
+\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

@@ -1,0 +1,2554 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13060
+\margl120
+\margr0
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 RubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 Object\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 RubetteDriver is an abstract superclass and can not be used without subclassing it. It is a part of the compiled RUBATO software and functions as a framework and connection to its dynamically loaded subclasses. In order to get an operable subclass of RubetteDriver, which can be loaded by the RUBATO software, the following class methods 
+\i must
+\i0  be overriden:\
+
+\f2\b\fs16 \
+
+\f0\fs28 	+ nibFileName\
+	+ rubetteName\
+	+ rubetteVersion\
+	+ rubetteSpace\
+
+\f2\fs16 \
+
+\f0\b0\fs28 The RubetteDriver class also includes a couple of hook-methods which are called from the general mechanisms to allow for customizing behaviour. These methods are:\
+
+\f2\b\fs16 \
+
+\f0\fs28 	- customAwakeFromNib\
+	- insertCustomMenuCells\
+	- readCustomData\
+	- writeCustomData\
+
+\f2\fs16 \
+
+\f0\b0\fs28 Some methods of the RubetteDriver class may be overriden, but should incorporate the inherited methods by a call to super, or at least simulate their behaviour:\
+
+\f2\b\fs16 \
+
+\f0\fs28 	- init\
+	- free\
+	- rubetteChanged: \
+
+\f2\fs16 \
+
+\f0\fs28 	- doSearch:\
+	- initSearch:\
+
+\f2\fs16 \
+
+\f0\fs28 	- showWindow:\
+	- hideWindow:\
+
+\f2\fs16 \
+
+\f0\fs28 	- windowDidBecomeKey:\
+	- windowDidResignKey:\
+	- windowWillClose:
+\b0 \
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 There is no restriction on new methods that may be implemented in subclasses of RubetteDriver.\
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 Purpose of Rubettes\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 As already proposed, the goal of the RUBATO performance workstation is to give the user total control over all desired parameters for music analysis and performance shaping.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 To realize the variety of analytical methods and shaping possibilities required in the specifications, one needs means for grouping and incorporationg these methods into tools exterior to the frame application. This design allows to produce new tools on demand, which can be used from inside the frame application.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 While the frame application only supports some basic functionality for data mangament, editig and retrieval, along with the basic behaviour and communication rules, the tools provide the desired amount of functionality for data processing. The frame application is capable of loading any tools while running, by using the dynamic loading mechanims provided with NEXTSTEP's AppKit. Rubettes are dynamic loadable object-networks, loaded and accessed via NXBundle objects.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 Dynamic loading is a programming structure only known for some object oriented programming languages; it is very well supported in Objective-C on NeXTSTEP.\
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+\fs28 Rubette Design Guidelines\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 The dynamic loading of software brings in some problems to be solved during application design and implementation. To prperly work around some of the problems the following directives should be considered:\
+
+\fs16 \
+
+\pard\tx2860\tx3240\tx3640\i\fs28\li2480\fc0\cf0 The same Rubette may not be loaded twice, since this would result into an undesirable situation of competition. To prevent this condition, RUBATO must have means to identify Rubettes. 
+\i0 \
+
+\fs16 \
+
+\i\fs28 At no time during execution, there is any guarantee for a certain combination of Rubettes to be loaded. Hence, direct communication is impossible. RUBATO must provide structures to support communication between loaded and unloaded Rubettes.\
+
+\pard\tx2480\tx2860\tx3240\f2\b\i0\fs16\li2100\fc0\cf0 \
+
+\pard\tx2860\tx3240\tx3640\f0\b0\i\fs28\li2480\fc0\cf0 Rubettes may be developed and improved independently from RUBATO. This may result in changes of data structures, leading to incompatibilities of stored and requested data. Any conflicts araising from this development work must be recognized and eliminated with respect to the achieved data standard.\
+
+\pard\tx2480\tx2860\tx3240\f2\b\i0\fs16\li2100\fc0\cf0 \
+
+\f0\b0\fs28 From the previous paragraphs, there are some conclusions drawn for the implementation of Rubettes can be:\
+Rubettes are identified by name and version, both hard-coded as charactar strings for ultimate flexibility in naming and version numbering.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 Any data Ð like results and preferences-is stored and loaded in the current file as predicate Ð tree.\
+Just after loading, every Rubette signs in and scans the current file for proprietary data. If there is no such data at hand, a new data structure is written to the file. Otherwise, the Rubette first checks the version number of the current data. If the version number is different from that of the loaded Rubette, all known data structures are read in, and the data structure in the file is discarded and replaced by the one of the currently used Rubette version.\
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+{\fs28{\NeXTHelpMarker4181 \markername InterRubetteCommunication;}
+¬}\f2\b\i0\ulnone\ql\fs28\fi0\li2100\gray0\fc0\cf0\up0\dn0 Inter±Rubette Communication\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 Since Rubettes autonomously read and write their data to the current file in 
+\i predicate
+\i0  format, the communication protocol between Rubettes is reduced to activation messages.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 A Rubette is activated when one of its windows becomes the key window (the window, towards typing on the keyboard is directed, mostly the window lying on top of all other windows). Upon activation, the Rubette reads all relevant data from the file, discarding everything out of date since the last activation. The Rubette remains active, until the window of an other Rubette becomes the key window. Before giving up activity status, the Rubette writes all current data into the file, except for the one that has to be confirmed by the user.\
+
+\f2\b\fs16 \
+
+\f0\b0\fs28 If a Rubette needs data from another Rubette as input, it searches for this data in the current file by name. Because of the activation procedure explained above, there is always the most recent version of data available, independent of whether the Rubette in question is loaded or not. The only thing a Rubette has to know about  the other, is the name and structure of the data used for input. This is not to be considered a major problem, since the amount of different input data is small, and in case of emergency, the needed information can even be supplied by the expert user.\
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+
+{\fs28{\NeXTHelpMarker5514 \markername Name&Version;}
+¬}\f2\b\i0\ulnone\ql\fs28\fi0\li2100\gray0\fc0\cf0\up0\dn0 Name and Version of Rubettes\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 The name and the version of a Rubette are string constants, hard coded in the RubetteDriver subclasses.\
+
+\fs16 \
+
+\fs28 Since this name, along with the Rubettes version number string is used to identify Rubettes among them and within the host application, it is the programmer's responsibility to choose a unique name for his Rubette. It is also recommended to choose a name which is derived from natural language and somehow describes the functionality of the Rubette, like ªFindº for a Rubette used to find predicates, ªMetroº, ªMeloº or ªHarmoº for those used to derive and calculate metronomic, melodic and harmonic analysis of given predicates.\
+\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b owner
+\b0 ;\
+id 
+\b input
+\b0 ;\
+id 
+\b output
+\b0 ;\
+id 
+\b manager
+\b0 ;\
+id 
+\b rubetteData
+\b0 ;\
+id 
+\b myWeight
+\b0 ;\
+id 
+\b weightName
+\b0 ;\
+id 
+\b myWindow
+\b0 ;\
+id 
+\b myMenu
+\b0 ;\
+id 
+\b myInfoPanel
+\b0 ;\
+id 
+\b foundPredicates
+\b0 ;\
+id 
+\b lastFoundPredicates
+\b0 ;\
+id 
+\b findName
+\b0 ;\
+id 
+\b findLevels
+\b0 ;\
+int 
+\b levels
+\b0 ;\
+id 
+\b findLevelsMenu
+\b0 ;\
+id 
+\b findWhat
+\b0 ;\
+id 
+\b findHow
+\b0 ;\
+BOOL 
+\b cascadeSearch
+\b0 ;\
+BOOL 
+\b newSearch
+\b0 ;\
+BOOL 
+\b isAwake
+\b0 ;\
+BOOL 
+\b myDataChanged
+\b0 ;\
+char * 
+\b weightfile
+\b0 ;\
+unsigned long 
+\b weightCount
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 owner	The owner of a RubetteDriver is the application or its delegate.\
+
+\fs16 \
+
+\fs28 input	
+\b id
+\b0  Pointer to the current data input pipe.\
+
+\fs16 \
+
+\fs28 output	
+\b id
+\b0  Pointer to the current data output pipe.\
+
+\fs16 \
+
+\fs28 manager	The currently active predicate manager.\
+
+\fs16 \
+
+\fs28 rubetteData	
+\b id
+\b0  Pointer to the RubetteDriver's data storage structures.\
+
+\fs16 \
+
+\fs28 myWindow	The Rubette's main window.\
+
+\fs16 \
+
+\fs28 myWeight	
+\b id
+\b0  Pointer to the RubetteDriver's Weight object.\
+
+\fs16 \
+
+\fs28 weightName	Text field for Weight naming.\
+
+\fs16 \
+
+\fs28 myMenu	The Rubette's custom menu.\
+
+\fs16 \
+
+\fs28 myInfoPanel	The Rubette's info panel.\
+
+\fs16 \
+
+\fs28 foundPredicates	List of the predicates found during the current search.\
+
+\fs16 \
+
+\fs28 lastFoundPredicates	List of lists of the predicates found during the last searches.\
+
+\fs16 \
+
+\fs28 findName	A search string.\
+
+\fs16 \
+
+\fs28 findLevels	The search depth.\
+
+\fs16 \
+
+\fs28 levels	No description.\
+
+\fs16 \
+
+\fs28 findLevelsMenu	Pop up menu for the control of the search depth.\
+
+\fs16 \
+
+\fs28 findWhat	Pop up menu determines the meaning of the search string.\
+
+\fs16 \
+
+\fs28 findHow	Pop up menu controls how the search is done.\
+
+\fs16 \
+
+\fs28 cascadeSearch	Boolean decision whether to cascade searches.\
+
+\fs16 \
+
+\fs28 newSearch	Boolean tells whether to start a new search and delete previous results.\
+
+\fs16 \
+
+\fs28 isAwake	Boolean tells whether the method 
+\b ± awakeFromNib
+\b0   was already accomplished.\
+
+\fs16 \
+
+\fs28 myDataChanged	Boolean tells wether the Rubette's data has changed and must be written to file.\
+
+\fs16 \
+
+\fs28 weightfile	Path of the last written weight file.\
+
+\fs16 \
+
+\fs28 weightCount	Counter for the allocation count and identification of Weight objects.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing the class	+ initialize\
+
+\fs16 \
+
+\fs28 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Initializing a new instance	
+\f1 -
+\f0  init\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  setUpMenu\
+
+\f1 	-
+\f0  insertCustomMenuCells\
+	
+\f1 -
+\f0  rubetteMenu\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	
+\f1 -
+\f0  rubetteName\
+	+ rubetteVersion\
+	
+\f1 -
+\f0  rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the bundle directory	+ directory\
+	
+\f1 -
+\f0  directory\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	
+\f1 -
+\f0  loadNibSection:\
+	+ nibFileName\
+	
+\f1 -
+\f0  nibFileName\
+
+\fs16 \
+
+\fs28 Access to help files	+ getHelpPath:\
+	
+\f1 -
+\f0  getHelpPath:\
+	+ helpDirectory\
+	
+\f1 -
+\f0  helpDirectory\
+
+\fs16 \
+
+\fs28 Closing a Rubette	
+\f1 -
+\f0  closeRubette:\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  doReadData:\
+	
+\f1 -
+\f0  doWriteData:\
+
+\f1 	-
+\f0  readCustomData\
+	
+\f1 -
+\f0  readRubetteData\
+	
+\f1 -
+\f0  writeCustomData\
+	
+\f1 -
+\f0  writeRubetteData\
+
+\fs16 \
+
+\fs28 Read and write Rubette's calculated weight\
+	
+\f1 -
+\f0  newWeight\
+
+\f1 	-
+\f0  takeWeightNameFrom:\
+	
+\f1 -
+\f0  readWeight\
+	
+\f1 -
+\f0  writeWeight\
+
+\f1 	-
+\f0  loadWeight:\
+
+\f1 	-
+\f0  saveWeight:\
+	
+\f1 -
+\f0  saveWeightAs:\
+
+\fs16 \
+
+\fs28 Managing input and output	
+\f1 -
+\f0  input\
+	
+\f1 -
+\f0  output\
+	
+\f1 -
+\f0  setInput:\
+	
+\f1 -
+\f0  setOutput:\
+	
+\f1 -
+\f0  removeInput:\
+	
+\f1 -
+\f0  removeOutput:\
+
+\fs16 \
+
+\fs28 Finding predicates	
+\f1 -
+\f0  changeFindLevels:\
+	
+\f1 -
+\f0  initSearch:\
+
+\f1 	-
+\f0  doSearch:\
+	
+\f1 -
+\f0  setCascadeSearch:\
+	
+\f1 -
+\f0  searchForPredicates\
+
+\fs16 \
+
+\fs28 InterRubette communication	
+\f1 -
+\f0  manager\
+	
+\f1 -
+\f0  setManager:\
+	
+\f1 -
+\f0  rubetteChanged:\
+
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  showRubetteHelpPanel:\
+	
+\f1 -
+\f0  showRubetteInfoPanel:\
+	
+\f1 -
+\f0  showWindow:\
+	
+\f1 -
+\f0  hideWindow:\
+
+\f1 	-
+\f0  windowDidBecomeKey:		(WindowDelegate)\
+	
+\f1 -
+\f0  windowDidResignKey:		(WindowDelegate)\
+	
+\f1 -
+\f0  windowWillClose:		(WindowDelegate)\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  awakeFromNib\
+	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 directory\
+
+\f0\b0\fi-760\li3240 + (const char *)
+\b directory
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the directory of the NXBundle which dynamically loaded the RubetteDriver.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  ± directory (NXBundle)
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getHelpPath:\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (BOOL)
+\b getHelpPath:
+\b0 (char *)
+\i path
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Calls NXBundle 
+\f1 -
+\f0\b  getPath:forResource:ofType:
+\b0  with the name of the resource beeing the Rubette's Help directory name, obtained from the + 
+\b helpDirectory 
+\b0 method. Returns 
+\b YES
+\b0  if 
+\i path
+\i0  contains a valid path to the Rubette's Help directory.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b helpDirectory, 
+\f1\b0 -
+\f0\b  getPath:forResource:ofType: (NXBundle)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 helpDirectory\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b helpDirectory
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name string of the Help directory.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b getHelpPath:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initialize\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + 
+\b initialize
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This class method is used by the objective C runtime system to initialize a class object. Normally you don't have to call this method from your code.\
+
+\fs16 \
+
+\fs28 Adds supplemental Help files to the host applications NXHelpPanel by calling 
+\b ± addSupplement: inPath:
+\b0 . Uses 
+\b + helpDirectory
+\b0  and 
+\b + directory
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b initialize (Obejct), 
+\f1\b0 -
+\f0  
+\b addSupplement:
+\b0\i  
+\b\i0 inPath: (NXHelpPanel)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 nibFileName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name of the Rubette's nib file. Used for dynamical loading of the Rubette's nib file.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name of the Rubette as a constant ASCII character string. For the implications connected to the use of the name string please refer to the paragaph 
+\i Name and Version of Rubettes
+{\i0{\NeXTHelpLink10831 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername Name&Version;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0  in the Class Description section.\
+
+\fs16 \
+
+\fs28 The Rubette's name is used by the following methods to determine the location and name of files during dynamic loading of the Rubette's NXBundle object and nib files, for runtime identification, preference settings and custom data retrieval:\
+
+\b\fi-380\li2480 	± awakeFromNib, ± setUpMenu, ± setManager:, ± readRubetteData, ± showRubetteHelpPanel:, ± saveFrameUsingName: (Window)
+\b0 \
+
+\fi0\li2100 It may also be used by many others dependent on the implementation of the respective RubetteDriver subclass.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 ± 
+\b rubetteName, 
+\b0 + 
+\b rubetteVersion, 
+\b0 ± 
+\b rubetteVersion
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteSpace\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (spaceIndex)
+\b rubetteSpace
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the musical parameter space on which the Rubette acts as bit field of type spaceIndex. For the implications connected to the use of the space please refer to the paragaph 
+\i Spaces of Rubettes
+{\i0{\NeXTHelpLink11643 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername Space;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0  in the Class Description section.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 ± 
+\b rubetteSpace
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version string of the Rubette as a constant ASCII character string. For the implications connected to the use of the version string please refer to the paragaph 
+\i Name and Version of Rubettes
+{\i0{\NeXTHelpLink11958 \markername ;\linkFilename RubetteDriver.rtf;\linkMarkername Name&Version;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0  in the Class Description section and the 
+\b + rubetteName
+\b0  method description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 ± 
+\b rubetteVersion, 
+\b0 + 
+\b rubetteName, 
+\b0 ± 
+\b rubetteName
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+{\fs28\fi-380\li2480{\NeXTHelpMarker12116 \markername -awakeFromNib;}
+¬}\f2\b\i0\ulnone\ql\fs28\fi-380\li2480\gray0\fc0\cf0\up0\dn0 awakeFromNib\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b awakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 First tries to sign in the new instance of RubetteDriver by calling the 
+\i owner's
+\i0  
+\b ± signInRubette:
+\b0  method. If the registration procedure succeeds, the RubetteDriver calls its own  
+\f1 -
+\f0   
+\b customAwakeFromNib,
+\b0  sets the main window's frame to the frame coordinates saved in the default data base and shows it. If the registration fails the RubetteDriver  frees itself. Returns 
+\b self
+\b0  in case of success, otherwise 
+\b nil
+\b0 . \
+
+\fs16 \
+
+\fs28 If you need to do some class specific initialization and preference set up, like resizing additional Rubette windows, don't override this method. Instead, implement this beahviour in the 
+\f1 -
+\f0   
+\b customAwakeFromNib
+\b0  method which is called from within the 
+\f1 -
+\f0   
+\b awakeFromNib
+\b0  method. If you absolutly have to override this method, include it at the end by a call to 
+\b super
+\b0 . Otherwise your subclass of RubetteDriver will likely not work.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b customAwakeFromNib, ± signInRubette: (Distributor)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker13050 \markername -changeFindLevels;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 changeFindLevels:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b changeFindLevels:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets 
+\i findLevels
+\i0  to the tag value of the 
+\i sender's
+\i0  selected cell. 
+\i Sender
+\i0  is assumed to be of a kind of Matrix. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker13237 \markername -closeRubette;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 closeRubette:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b closeRubette:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays an alert panel warning the user of any undesirable side effects of closing this Rubette, and allows the user to cancel closing.\
+
+\fs16 \
+
+\fs28 If closing is confirmed the method calls the owner's 
+\b ± signOutRubette:
+\b0  method, frees itself and returns 
+\b nil
+\b0 . If closing is canceled the method does nothing and returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± signOutRubette: (Distributor)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker13636 \markername -customAwakeFromNib;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 customAwakeFromNib\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Abstract method to be implemented by subclasses of RubetteDriver.\
+
+\fs16 \
+
+\fs28 Implement this method if a subclass needs to incorporate some class specific wake up procedures. This may include initialzing or setting up objects according to saved preferences. If the set up code needs information stored in a preferences predicate inside the active predicate file, the set up code 
+\i must
+\i0  be placed in the 
+\b ± readCustomData
+\b0  method.\
+
+\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib, ± readCustomData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker14159 \markername -directory;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 directory\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b directory
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instance method wrapper for the class method 
+\f1 +
+\f0  
+\b directory
+\b0 .
+\fs16 \
+\
+
+\f2\b\fs28 See also:  
+\f1\b0 +
+\f0  
+\b directory
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker14284 \markername -doReadData;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 doReadData:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doReadData:
+\b0\i sender 
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method. Triggers 
+\b readRubetteData
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b customReadData, 
+\f1\b0 -
+\f0   
+\b readRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker14429 \markername -doSearch;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 doSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method for ªFindº buttons, triggers the 
+\b ± searchForPredicates:
+\b0  method, stores the result in 
+\i foundPredicates
+\i0  adn adds 
+\i foundPredicates
+\i0  to the list 
+\i lastFoundPredicates
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± searchForPredicates:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker14686 \markername -doWriteData;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 doWriteData:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doWriteData:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method. Triggers 
+\b writeRubetteData
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b customWriteData, 
+\f1\b0 -
+\f0   
+\b writeRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker14835 \markername -free;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Closes and frees the 
+\i myInfoPanel
+\i0 , 
+\i myWindow
+\i0  and 
+\i myMenu
+\i0  (only close) instances. Sets 
+\i lastFoundPredicates
+\i0  to 
+\b nil
+\b0 . Does not do any other deallocation of dynamically allocated memory.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker15062 \markername -getHelpPath;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 getHelpPath:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b getHelpPath:
+\b0 (char *)
+\i path
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instance method wrapper for the class method 
+\f1 +
+\f0  
+\b getHelpPath
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 +
+\f0  
+\b getHelpPath
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker15201 \markername -helpDirectory;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 helpDirectory\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b helpDirectory
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instance method wrapper for the class method 
+\f1 +
+\f0  
+\b helpDirectory
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 +
+\f0  
+\b helpDirectory
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker15342 \markername -hideWindow;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 hideWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b hideWindow:
+\b0\i sender 
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method. Hides the main window by sending it an 
+\b ± orderOut:
+\b0  message. By overriding and including a call to 
+\b super
+\b0  in this method, subclasses can add their own window hiding if they have more than just the main window, and if hiding of those is desired. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker15681 \markername -init;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes the instance variables of the RubetteDriver class. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b init (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker15806 \markername -initSearch;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 initSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method. Deletes all previous results from 
+\i lastFoundPredicates
+\i0  and sets 
+\i foundPredicates
+\i0  to 
+\b nil
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  ± searchForPredicates
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker15995 \markername -input;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 input\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b input
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\i input
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker16044 \markername -insertCustomMenuCells;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Abstract method to be implemented by subclasses of RubetteDriver.\
+
+\fs16 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method and is used to insert a customized set of menu cells into the Rubette's custom menu, stored in 
+\i myMenu
+\i0 . It is called after the ªInfo¼º and ªHelp¼º, but before the ªShowº, ªHideº and ªCloseº menu cells are added to 
+\i myMenu
+\i0 . Adding of menu cells can be accomplished in the following way:\
+
+\fs16 \
+
+\fs28 	
+\f3\fs20 [[myMenu addItem:"Info¼" action:@selector(showRubetteInfoPanel:) keyEquivalent:0]setTarget:self];
+\f0\fs28 \
+
+\fs16 \
+
+\fs28 The action should be a method implemented by the class of the object which will be the target of the message. In the above example, the ªInfo¼º menu cell sends the RubetteDriver class a 
+\b ± showRubetteInfoPanel:
+\b0  message. Since the menu cells use NXApp's menu messaging mechanism, the target may also be any other object than the RubetteDriver or its subclass. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ±setUpMenu
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker17000 \markername -loadNibSection;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 loadNibSection:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b loadNibSection:
+\b0 (const char *)
+\i name
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Directs the classe's NXBundle object to get a path for the resource called name of type nib. After that, NXApp is requested to
+\b  loadNibFile:owner:withNames:fromZone:
+\b0  with the obtained path. If the requested resource is available, the file is loaded. Returns self.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  ±
+\f0  loadNibFile:owner:withNames:fromZone: (NXApp)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker17382 \markername -removeInput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 loadWeight:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readWeight:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Reads a Weight object from file. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± writeWeight, ± saveWeightAs:, ± saveWeight, ± takeWeightNameFrom:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker17548 \markername -manager;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 manager\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b manager
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the active predicate manager.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setManager
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker17637 \markername -nibFileName;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 newWeight\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b newWeight
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Replaces 
+\i myWeight
+\i0  with a newly allocated and initialized Weight object. Override and include this method in subclasses for specialized initialization of 
+\i myWeight
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker17856 \markername -nibFileName;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 nibFileName\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instance method wrapper for the class method 
+\f1 +
+\f0  
+\b nibFileName
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 +
+\f0  
+\b nibFileName
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker17988 \markername -output;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 output\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b output
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\i output
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker18040 \markername -readCustomData;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 readCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Abstract method to be implemented by subclasses of RubetteDriver.
+\fs16 \
+\
+
+\fs28 This method is called from within the 
+\f1 -
+\f0   
+\b readRubetteData
+\b0  method and reads global or proprietary preferences and data used by the subclass of RubetteDriver. In most cases this can be done by a request to 
+\i rubetteData
+\i0 , which is a pointer to the list predicate holding the Rubette specific information:\
+
+\fs16 \
+
+\fs28 	
+\f3\fs20 id myDataPredicate = [rubetteData getFirstPredicateOfNameString:MY_DATA_NAME];
+\f0\fs28 \
+
+\fs16 \
+
+\fs28 In special cases, where globally shared data is requested, the subclass can obtain this data by a request to the active manager directly:\
+
+\fs16 \
+
+\fs28 	
+\f3\fs20 id globalData = [[manager rubetteList]getFirstPredicateOfNameString:GLOBAL_DATA_NAME];
+\f0\fs28 \
+
+\fs16 \
+
+\fs28 If handling global data, please keep in mind to be careful with freeing of referred objects, since other RubetteDrivers may want to acces the same data. For some already known global data, RubetteDriver already defines the following string constants:\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Globally accessed data	PERF_SCORE	ªPerformanceScoreº\
+	PHYS_SCORE	ªPhysicalScoreº\
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readRubetteData, 
+\f1\b0 -
+\f0   
+\b writeRubetteData, 
+\f1\b0 -
+\f0   
+\b writeCustomData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker19175 \markername -readRubetteData;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 readRubetteData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readRubetteData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 General mechanism for the reading of class specific information.\
+
+\fs16 \
+
+\fs28 The method resets 
+\i foundPredicates
+\i0  and 
+\i lastFoundPredicates
+\i0  to 
+\b nil
+\b0 , sets 
+\i findName
+\i0  and 
+\i findLevel
+\i0  according to the newly read data and checks the version string. If the version of the data does not match the version of the RubetteDriver's version, all known and readable data is extracted from the 
+\i rubetteData
+\i0  predicate, which then is freed and replaced by a recent version of the data structure. In any case, 
+\i foundPredicates
+\i0  and 
+\i lastFoundPredicates
+\i0  are set to contain the saved set of found predicates.\
+
+\fs16 \
+
+\fs28 At last, the method calls 
+\f1 -
+\f0   
+\b readCustomData
+\b0  to allow for incorporation of reading data structures specific to subclasses of RubetteDriver.\
+
+\fs16 \
+
+\fs28 The RubetteDriver class defines the constants below for data predicates used by each RubetteDriver subclass. They contain the categories ªVersionº, ªPreferencesº and ªResultsº which are collector predicates for more detailed data such as ªFindTextº and ªFindLevelsº in the ªPreferencesº collection.\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Common predicate names	VERS_NAME	ªVersionº\
+	PREF_NAME	ªPreferencesº\
+	RSLT_NAME	ªResultsº\
+	LAST_FOUND_NAME	ªLastFoundPredicatesº\
+	FIND_TEXT	ªFindTextº\
+	FIND_LEVELS	ªFindLevelsº\
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readCustomData, 
+\f1\b0 -
+\f0   
+\b writeRubetteData, 
+\f1\b0 -
+\f0   
+\b writeCustomData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker20485 \markername -removeInput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 readWeight\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readWeight
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Reads a Weight object from the current document's weightList, replacing the object in 
+\i myWeight
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± writeWeight, ± loadWeight:, ± saveWeightAs:, ± saveWeight:, ± takeWeightNameFrom:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker20722 \markername -removeInput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 removeInput:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b removeInput:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i input
+\i0  is the same object as 
+\i sender
+\i0 , 
+\i input
+\i0  is set to 
+\b nil
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± input, ± setInput:, ± output, ± setOutput:, 
+\f1\b0 -
+\f0   
+\b removeOutput:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker20912 \markername -removeOutput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 removeOutput:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b removeOutput:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i output
+\i0  is the same object as 
+\i sender
+\i0 , 
+\i output
+\i0  is set to 
+\b nil
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0  ± output, ± setOutput:, ± input, ± setInput:, 
+\f1\b0 -
+\f0   
+\b removeInput:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker21106 \markername -rubetteChanged;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 rubetteChanged:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b rubetteChanged:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Does nothing. 
+\i Sender
+\i0  is the RubetteDriver which signals a change. Subclasses may implement any appropriate reaction to this signal. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker21312 \markername -rubetteMenu;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 rubetteMenu\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b rubetteMenu
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\i myMenu, 
+\i0 the Rubette's custom menu.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker21401 \markername -rubetteName;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 rubetteName\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instance method wrapper for the class method 
+\f1 +
+\f0  
+\b rubetteName
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 +
+\f0  
+\b rubetteName
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker21534 \markername -rubetteSpace;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 rubetteSpace\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0  (spaceIndex)
+\b rubetteSpace
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instance method wrapper for the class method 
+\f1 +
+\f0  
+\b rubetteSpace
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteSpace
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker21668 \markername -rubetteVersion;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 rubetteVersion\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Instance method wrapper for the class method 
+\f1 +
+\f0  
+\b rubetteVersion
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 +
+\f0  
+\b rubetteVersion
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker21813 \markername -removeInput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 saveWeight:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b saveWeight:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Saves the 
+\i myWeight
+\i0  to a file. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± writeWeight, ± readWeight, ± loadWeight:, ± saveWeightAs:, ± takeWeightNameFrom:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker21991 \markername -removeInput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 saveWeightAs:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b saveWeightAs:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Prompts the user for a filename via the SavePanel and calls the 
+\f1 -
+\f0\b saveWeight
+\b0 : method. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± writeWeight, ± readWeight:, ± loadWeight:, ± saveWeight:, ± takeWeightNameFrom:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker22227 \markername -searchForPredicates;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 searchForPredicates\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b searchForPredicates
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Somehow finds the things you're looking for. Returns a new list (ListPredicate) of the found predicates.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker22394 \markername -setCascadeSearch;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 setCascadeSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setCascadeSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  responds to a 
+\b ± state
+\b0  message, sets the 
+\i cascadeSearch
+\i0  boolean value to the 
+\i sender's
+\i0  state. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b searchForPredicates
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker22595 \markername -setInput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 setInput:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setInput:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the input to 
+\i sender
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker22683 \markername -setManager;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 setManager:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setManager:
+\b0\i aManager
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Used to set the active manager to 
+\i aManager
+\i0 , if 
+\i aManager
+\i0  is a member of the PredicateManager class, is 
+\b nil
+\b0  or is not the already known manager. If  the check succeeds, the method does the following:\
+
+\fs16 \
+
+\pard\tx2860\tx3240\tx3640\fs28\li2480\fc0\cf0 Call self with  
+\b ± writeRubetteData
+\b0 , to save any new results and preferences before giving up the current manager.\
+
+\fs16 \
+
+\fs28 Set the manager to 
+\i aManager
+\i0 , initializes 
+\i findName
+\i0 , 
+\i findLevels
+\i0  and 
+\i levels
+\i0 .\
+
+\fs16 \
+
+\fs28 Read rubetteData by searching the manager' rubette list for a predicate with the RubetteDriver's name.\
+
+\fs16 \
+
+\fs28 Call self with 
+\b ± readRubetteData
+\b0 , installing the data obtained from the new manager.\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\fs28\li2100\fc0\cf0 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker23330 \markername -setOutput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 setOutput:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setOutput:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the output to 
+\i sender
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker23421 \markername -setUpMenu;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 setUpMenu\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setUpMenu
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the myMenu doesn't already exist, instantiates a new menu with the menu's name set to ª
+\i rubetteName
+\i0  ± Rubetteºand adds the menu cells ªInfo¼º, ªHelp¼º, ªShowº, ªHideº and ªCloseº to 
+\i myMenu
+\i0 . The following code shows how this is done:\
+
+\fs16 \
+
+\f3\fs20 	[[myMenu addItem:"Info¼" action:@selector(showRubetteInfoPanel:) keyEquivalent:0]setTarget:self];\
+	[[myMenu addItem:"Help¼" action:@selector(showRubetteHelpPanel:) keyEquivalent:0]setTarget:self];\
+	[self insertCustomMenuCells];\
+	[[myMenu addItem:"Show" action:@selector(showWindow:) keyEquivalent:0]setTarget:self];\
+	[[myMenu addItem:"Hide" action:@selector(hideWindow:) keyEquivalent:0]setTarget:self];\
+	[[myMenu addItem:"Close" action:@selector(closeRubette:) keyEquivalent:0]setTarget:self];\
+
+\f0\fs16 \
+
+\fs28 To allow subclasses to add their own custom menu cells, the method calls 
+\f1 -
+\f0   
+\b insertCustomMenuCells
+\b0  after the ªHelp¼º menu cell is added. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker24370 \markername -showRubetteHelpPanel;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 showRubetteHelpPanel:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showRubetteHelpPanel:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Causes the NXHelpPanel to load the Rubette's Help file and to jump to the marker named ª
+\i rubetteName
+\i0 Rubetteº. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showFile:atMarker: (NXHelpPanel), ± showHelpPanel: (NXApp), ± getHelpPath:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker24642 \markername -showRubetteInfoPanel;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 showRubetteInfoPanel:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showRubetteInfoPanel:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes the info panel the frontmost window. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker24771 \markername -showWindow;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 showWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method. Hides the main window by sending it an 
+\b ± makeKeyAndOrderFront:
+\b0  message. By overriding and including a call to 
+\b super
+\b0  in this method, subclasses can add their own window showing if they have more than just the main window, and if showing of those is desired. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hideWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker25123 \markername -writeCustomData;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 writeCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Abstract method to be implemented by subclasses of RubetteDriver.\
+
+\fs16 \
+
+\fs28 This method is called from within the 
+\f1 -
+\f0   
+\b writeRubetteData
+\b0  method and writes global or proprietary preferences and data used by the subclass of RubetteDriver. In most cases this can be done by writing of data to 
+\i rubetteData
+\i0 , which is a pointer to the list predicate holding the Rubette specific information. In general, if the predicate already exists, the method replaces the old value with new one, otherwise a new predicate is created and inserted. This is shown in the following code sample:\
+
+\fs16 \
+
+\f3\fs20   	if (![rubetteData hasPredicateOfNameString:MY_DATA_NAME]) \{\
+		id <PredicateProtocol> aPredicate = [[[ValuePredicate alloc]init] setNameString:MY_DATA_NAME];\
+		[rubetteData setValueOf:RSLT_NAME to:aPredicate];\
+  	\}\
+  	[rubetteData setStringValueOf:MY_DATA_NAME to:data];\
+
+\f0\fs16 \
+
+\fs28 If the subclass has to store streams from text objcts, the writing should be done via a NXStream instance as shown in the example below:\
+
+\fs16 \
+
+\f3\fs20     NXStream *stream = NXOpenMemory(NULL,0,NX_READWRITE);\
+    [myDataTextObject writeText:stream];\
+    NXFlush(stream);\
+    NXSeek(stream, 0L, NX_FROMSTART);\
+    \
+    if (![rubetteData hasPredicateOfNameString:MY_DATA_NAME]) \{\
+		id <PredicateProtocol> aPredicate = [[[ValuePredicate alloc]init] setNameString:MY_DATA_NAME];\
+		[rubetteData setValueOf:RSLT_NAME to:aPredicate];\
+    \}\
+    \
+    [[rubetteData getStringValueOf:MY_DATA_NAME] readFromStream:stream];\
+    \
+    NXCloseMemory(stream, NX_FREEBUFFER);\
+
+\f0\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeRubetteData, 
+\f1\b0 -
+\f0   
+\b readCustomData,  
+\f1\b0 -
+\f0   
+\b readRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker26733 \markername -writeRubetteData;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 writeRubetteData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeRubetteData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 General mechanism for the writing of class specific information.\
+
+\fs16 \
+
+\fs28 Updates existent predicates or inserts new predicates in the 
+\i rubetteData
+\i0  data structure to reflect the recent state and results of the Rubette. To incorporate writing of data specific to subclasses, the method calls 
+\f1 -
+\f0   
+\b writeCustomData.
+\b0  Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomData,  
+\f1\b0 -
+\f0   
+\b readRubetteData, 
+\f1\b0 -
+\f0   
+\b readCustomData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker27163 \markername -removeInput;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 writeWeight\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeWeight
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes 
+\i myWeight
+\i0  object to the current document's weightList  if it's not already stored there. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± readWeight, ± loadWeight:, ± saveWeightAs:, ± saveWeight:, ± takeWeightNameFrom:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 WindowDelegate Methods\
+
+\fs16 \
+
+{\pard\tx7140\fs28\fi-380\li2480\fc0\cf0{\NeXTHelpMarker27424 \markername -windowDidBecomeKey;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 windowDidBecomeKey:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowDidBecomeKey:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the active RubetteDriver, i.e. frontmost Rubette, is not self, sends the 
+\i owner
+\i0  a 
+\b ± setActiveRubette:
+\b0  message and does a 
+\b ± readRubetteData
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setActiveRubette: (Distributor), 
+\f1\b0 -
+\f0   
+\b readRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker27702 \markername -windowDidResignKey;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 windowDidResignKey:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowDidResignKey:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the Rubette's data with 
+\f1 -
+\f0   
+\b writeRubetteData. 
+\b0 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeRubetteData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\fs28{\NeXTHelpMarker27855 \markername -windowWillClose;}
+¬}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 windowWillClose:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b windowWillClose:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  is a window, it is send a 
+\b ± saveFrameUsingName:
+\b0  message with the 
+\i sender's
+\i0  title as the name. If the  
+\i sender
+\i0  is 
+\i myWindow
+\i0 , then the name of the RubetteDrivers subclass is used instead. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± saveFrameUsingName: (Window)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

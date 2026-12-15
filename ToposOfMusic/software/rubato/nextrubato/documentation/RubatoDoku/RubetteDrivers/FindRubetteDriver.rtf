@@ -1,0 +1,644 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh12880
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 FindRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 RubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 Driver class for a Rubette to find predicates and display the results in a text window. The textual representation of the predicates is formatted to the user's specification.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b showType
+\b0 ;\
+id 
+\b showName
+\b0 ;\
+id 
+\b showValue
+\b0 ;\
+id 
+\b new
+\b0 ;\
+id 
+\b indent
+\b0 ;\
+id 
+\b start
+\b0 ;\
+id 
+\b end
+\b0 ;\
+id 
+\b fieldStart
+\b0 ;\
+id 
+\b fieldEnd
+\b0 ;\
+id 
+\b fieldDelimiter
+\b0 ;\
+id 
+\b myPreferencesPanel
+\b0 ;\
+id 
+\b myText
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 showType	Switch object determines whether the type of the found predicates is shown.\
+
+\fs16 \
+
+\fs28 showName	Switch object determines whether the name of the found predicates is shown.\
+
+\fs16 \
+
+\fs28 showValue	Switch object determines whether the value of the found predicates is shown.\
+
+\fs16 \
+
+\fs28 new	TextField object holding the predicate separation string. This string is inserted before each predicate's textual representation.\
+
+\fs16 \
+
+\fs28 indent	TextField object holding the indent string. The indent string is used for the textual representation of the predicate hierarchy. Mostly a tab character.\
+
+\fs16 \
+
+\fs28 start	TextField object holding the string inserted at the beginning of a predicate's textual representation. Mostly an opening paranthesis character.\
+
+\fs16 \
+
+\fs28 end	TextField object holding the string inserted at the end of a predicate's textual representation. Mostly a closing paranthesis character.\
+
+\fs16 \
+
+\fs28 fieldStart	TextField object holding the field citation start string. This string is inserted before the name, type or value string.\
+
+\fs16 \
+
+\fs28 fieldEnd	TextField object holding the field citation end string. This string is inserted after the name, type or value string.\
+
+\fs16 \
+
+\fs28 fieldDelimiter	TextField object holding the field separation string. This string is inserted between the name, type and value string. It is only inserted if the shown field is not the last. Mostly a colon character.\
+
+\fs16 \
+
+\fs28 myPreferencesPanel	
+\b id
+\b0  of the preferences Panel object.\
+
+\fs16 \
+
+\fs28 myText	
+\b id
+\b0  of the Text object holding the found predicates' textual description.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  insertCustomMenuCells\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	+ rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	+ nibFileName\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  readCustomData\
+	
+\f1 -
+\f0  writeCustomData\
+
+\fs16 \
+
+\fs28 Finding predicates	
+\f1 -
+\f0  initSearch:\
+
+\f1 	-
+\f0  doSearch:\
+	
+\f1 -
+\f0  getStringOfFound:\
+	
+\f1 -
+\f0  writeCustomStream:\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 nibFileName\
+
+\f0\b0\fi-760\li3240 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "FindRubette.nib".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b nibFileName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "Find".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version of the FindRubette as string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteVersion (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 customAwakeFromNib\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Restores the window frame of 
+\i myPreferencesPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method
+\b  
+\b0 and calls 
+\b ± getStringOfFound:
+\b0  with 
+\i myText
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b doSearch: (RubetteDriver), ± getStringOfFound:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\b ± performClose:
+\b0  message to 
+\i myPreferencesPanel
+\i0  and frees it.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getStringOfFound:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getStringOfFound:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i sender
+\i0  responds to 
+\b ± readText:
+\b0  or 
+\b ± setStringValue:
+\b0 , the method retrives the customized string of the found predicates through the 
+\b ± writeCustomMathStream:
+\b0  method and places it in 
+\i sender
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± writeCustomMathStream:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method
+\b  
+\b0 and calls 
+\b ± getStringOfFound:
+\b0  with 
+\i myText
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b initSearch: (RubetteDriver), ± getStringOfFound:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method. It sets up the FindRubette's custom menu cells and their action methods as follows:\
+
+\fs16 \
+
+\pard\tx6020\tx8860\tx11760\f2\b\fs28\li2480\fc1\cf1 Menu Cell's name	Action method	Key Equivalent	Target\
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªPreferences¼º	makeKeyAndOrderFront:	0	myPreferencesPanel\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells (RubetteDriver
+{{\NeXTHelpLink4142 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -insertCustomMenuCells;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± addItem:action:keyEquivalent: (Menu), ± setTarget: (ActionCell)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Gets the FindRubette's preferences predicate from the manager's rubetteList and copies the values to the corresponding TextField objects in 
+\i myPreferencesPanel
+\i0 .\
+
+\fs16 \
+
+\fs28 The FindRubetteDriver file defines the following string constants for predicate storing and retrieval:\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 FindRubette's Preferences	SHOW_TYPE	ªShowTypePrefº\
+	SHOW_NAME	ªShowNamePrefº\
+	SHOW_VALUE	ªShowValuePrefº\
+	DEL_NEW	ªDelimiterNewStringº\
+	DEL_INDENT	ªDelimiterIndentStringº\
+	DEL_START	ªDelimiterStartStringº\
+	DEL_END	ªDelimiterEndStringº\
+	DEL_FIELD_START	ªDelimiterFieldStartStringº\
+	DEL_FIELD_END	ªDelimiterFieldEndStringº\
+	DEL_FIELD_DEL	ªDelimiterFieldDelimiterStringº\
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b readRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the contents of the TextField objects of 
+\i myPreferencesPanel
+\i0  to the FindRubette's preferences predicate. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b writeRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomStream:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes to 
+\i stream
+\i0  the found predicates textual representation, according to the preference settings.\
+
+\fs16 \
+
+\fs28 Method allocates a PredicateDelimiter object and initialzes it to the values in 
+\i showType
+\i0 , 
+\i showName
+\i0 , 
+\i showValue
+\i0 , 
+\i new
+\i0 , 
+\i indent
+\i0 , 
+\i start
+\i0 , 
+\i end
+\i0 , 
+\i fieldStart
+\i0 , 
+\i fieldEnd
+\i0  and 
+\i fieldDelimiter
+\i0 . Sends the found predicates a 
+\b ± writeToStream: withDelimiters: andIndent:
+\b0  message with 
+\i stream
+\i0 , the aforementioned delimiter object and 0 as parameters.\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	
+\fc0\cf0 DIRTY IMPLEMENTATION. The PredicateDelimiter object is not freed (!).\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also: 
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

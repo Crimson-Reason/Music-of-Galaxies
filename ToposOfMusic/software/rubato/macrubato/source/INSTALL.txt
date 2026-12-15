@@ -1,0 +1,78 @@
+# Install:
+# ========
+# The following install instructions have been tested on two computers. Please keep in mind, that it is not trivial to
+# find all the places in the projects, where there are references to some files or settings in the developers environment/file system.
+# So good luck!
+#
+# Precondition: You must install the Apple December 2001 Developer Tools (Project Builder Version 1.1.1) to open
+# and compile the project. Maybe a later version will do, maybe not....
+#
+# Some stages of this install script can only be performed by hand. So please read the comments!
+# In general: if You do not change the directory layout, the adjustments to be made are kept minimal. 
+# There is one password necessary for building sox and some adjustments to Project Builder project files.
+#
+# Some project files require to change the Framework path setting (that is where the compiler looks for header files.)
+# There are 2 possibilities to do so. Open the project in Project Builder. For each affected Target:
+# either: drag each referenced external frameworks from the Files tab to the Search Paths slot of the Build Settings pane of the Targets tab
+#         and remove the last path component (the X.framework) from the search path. 
+# Or:     deselect and reselect the Framework in the Files tab. This sets the corresponding search path, but removes
+#         the Framework from a "copy files build phase". This is relevant for the Rubato.app target in the Rubato.pbproj project.
+#
+# And now go!
+
+# You must adjust this environment variable by hand to match Your installation directory (sh, or bash syntax)
+MACSOURCES=/Users/jg/ToM/rubato/macrubato/source
+
+cd $MACSOURCES
+gnutar -zxf ForeignSources.tgz
+gnutar -zxf Rubato.tgz
+
+# on some systems, gcc is not known as a command, but some make files depend on its existence. Workaround:
+# ln -s /usr/bin/cc ~/bin/gcc; PATH=~/bin:$PATH
+
+########################
+# Build Foreign Sources:
+########################
+FOREIGNSOURCES=$MACSOURCES/ForeignSources
+
+# sox library (You must enter an administrator password to install)
+cd $FOREIGNSOURCES/sox-12.17
+make
+sudo make install-lib
+
+# MusicKit 1
+cd $FOREIGNSOURCES/MusicKit-5.4.0/Frameworks/PlatformDependent/MKPerformSndMIDI_MacOSX
+pbxbuild
+
+# SndKit
+cd $FOREIGNSOURCES/SndKit-2.1.0/Frameworks/SndKit
+pbxbuild
+
+# MusicKit 2
+cd $FOREIGNSOURCES/MusicKit-5.4.0/Frameworks/MKDSP_Native
+pbxbuild
+
+# The next step depends on the right setting of Framework Search Path in ProjectBuilder.
+# So open MusicKit.pbproj and replace the Framework Search Paths. See instructions above.
+# Afterwards continue with:
+cd $FOREIGNSOURCES/MusicKit-5.4.0/Frameworks/MusicKit
+pbxbuild
+cd $FOREIGNSOURCES/FScript
+pbxbuild -target FScriptFramework
+
+###############
+# Build Rubato
+###############
+
+# The next step depends on the right setting of Framework Search Path in ProjectBuilder.
+# See instructions above. This applies to the following targets: External (Rubette), Performance (Rubette) and Rubato (Application).
+# If You wish to compile everything within Project Builder, choose AllBundles from the Target menu.
+cd $MACSOURCES/Rubato
+pbxbuild -target AllBundles
+
+# result: build/Rubato.app
+
+# If these install instructions worked for You, please send me a post card from Your next holidays :-)
+# If not, sorry. :-(
+#
+# Joerg Garbers

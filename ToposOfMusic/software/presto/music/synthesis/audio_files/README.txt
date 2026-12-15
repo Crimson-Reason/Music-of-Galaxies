@@ -1,0 +1,1 @@
+The synthesis_i files are the original recordings from G. Mazzzola's CD "Synthesis", see ToM's Bibliography. The composition is discussed in ToM's chapter 50.   

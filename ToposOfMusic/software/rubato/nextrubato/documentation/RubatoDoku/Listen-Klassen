@@ -1,0 +1,8 @@
+RefCountObjectList : List
+Liste die jegliche Objekte aufnimmt. Objekte, die dem RefCounting Protocol entsprechen wird beim Einfögen automatisch eine -ref Message geschickt. Objekte die entfernt, und nicht einer anderen Variable zugewiesen werden, sollte eine -free Message geschickt werden. Wird die Liste gelðscht, so wird allen RefCounting Objekten eine -free Message geschickt.
+
+RefCountList : RefCountObjectList : List
+RefCountObjectListe, die selbst dem RefCounting Protocol entspricht, i.e. ein RefCounting Objekt ist.
+
+OrderedList : RefCountList : RefCountObjectList : List
+Allgemein sortierende Liste (mit schnellem [kopiertem] shellsort-Algorithmus) för Objekte, die dem Ordering Protocol entsprechen. Wird irgend etwas in die List eingefögt, so muss nachfolgend eine -sort Message geschickt werden. Aus Performance-Grönden wird das -sort nicht nach jedem Einfögen automatisch gemacht, i.e. beim Erstellen von langen Listen wird nicht andauernd sortiert, das kðnnte sonst leicht ewig dauern¼man kðnnte sich öberlegen ob man das ganze noch optimieren mðchte (!!!! logo, oder? Wir haben ja jede Menge Zeit¼hÙ¼sonst noch was?). Im Prinzip wÙre ein automatisches sortieren nett, und zwar so, dass beim Einfögen eines Objekts in eine sortiete Liste ein optimierter Algorithmus verwendet wird, wÙhrend beim Mischen/AnhÙngen von Listen erst am Schluss ein shellsort gemacht wird.

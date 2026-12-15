@@ -1,0 +1,779 @@
+{\rtf0\ansi{\fonttbl\f1\fnil Times-Roman;\f2\ftech Symbol;\f0\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13060
+\margl120
+\margr0
+\f1\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0  Copyright 
+\f2 ã
+\f1 1996 by Oliver Zahorka and Guerino Mazzola  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f0\b\fs56\li2100\fc0\cf0 PerformanceOperator\
+
+\pard\tx4880\f1\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f0\b\fs28 Inherits From:	
+\f1\b0 LocalPerformanceScore\
+
+\fs16 \
+
+\f0\b\fs28 Conforms To:
+\f1\b0 	SpaceProtocol\
+
+\fs16 \
+
+\f0\b\fs28 Declared In:
+\f1\b0 	\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f1\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f1\b0\fs28\li2100\fc0\cf0 int 
+\b myOperatorIndex
+\b0 ;\
+id 
+\b myWeightWatcher
+\b0 ;\
+id 
+\b myConverter
+\b0 ;\
+spaceIndex 
+\b mySpace
+\b0 ;\
+double 
+\b fieldTranslation[MAX_SPACE_DIMENSION]
+\b0 ;\
+double 
+\b fieldDilatation[MAX_SPACE_DIMENSION]
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myOperatorIndex	
+\b int
+\b0  variable used for custom indentification of different PerformanceOperator daughters.\
+
+\fs16 \
+
+\fs28 myWeightWatcher	
+\b id
+\b0  of a WeightWatcher object.\
+
+\fs16 \
+
+\fs28 myConverter	
+\b id
+\b0  of a String object used for value conversions.\
+
+\fs16 \
+
+\fs28 mySpace	spaceIndex variable holds the direction in which the instance affects a field with 
+\i fieldTranslation
+\i0  and 
+\i fieldDilatation
+\i0 .\
+
+\fs16 \
+
+\fs28 fieldTranslation[]	Basic field translation of the instance. Array of 
+\b double
+\b0  of the length MAX_SPACE_DIMENSION.\
+
+\fs16 \
+
+\fs28 fieldDilatation[]	Basic field dilatation of the instance. Array of 
+\b double
+\b0  of the length MAX_SPACE_DIMENSION.\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f1\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing the class	+ initialize\
+
+\fs10 \
+
+\fs28 Initializing and freeing instances	
+\f2 -
+\f1  init\
+	
+\f2 -
+\f1  free\
+
+\fs10 \
+
+\fs28 Get the Inspector user interface	+ inspectorNibFile\
+
+\fs10 \
+
+\fs28 Operator application	+ applicatorClass\
+	+ apply:to:\
+	+ applyTo:\
+
+\fs10 \
+
+\fs28 Access to instance variables	
+\f2 -
+\f1  fieldDilatationAt:\
+	
+\f2 -
+\f1  setFieldDilatationAt:to:\
+	
+\f2 -
+\f1  fieldTranslationAt:\
+	
+\f2 -
+\f1  setFieldTranslationAt:to:\
+	
+\f2 -
+\f1  setKernel:\
+	
+\f2 -
+\f1  weightWatcher\
+	
+\f2 -
+\f1  setWeightWatcher:\
+
+\fs10 \
+
+\fs28 Operator information	
+\f2 -
+\f1  operator\
+	
+\f2 -
+\f1  operatorIndex\
+	
+\f2 -
+\f1  operatorString\
+	
+\f2 -
+\f1  setOperatorIndex:\
+	
+\f2 -
+\f1  stringValue\
+	
+\f2 -
+\f1  versionString\
+
+\fs10 \
+
+\fs28 InitialSet and Hierarchy access and maintenance\
+	
+\f2 -
+\f1  adjustHierarchy\
+
+\fs10 \
+
+\fs28 Field calculation	
+\f2 -
+\f1  calcPerformanceField:at:\
+
+\fs10 \
+
+\fs28 Archiving	
+\f2 -
+\f1  read:\
+	
+\f2 -
+\f1  write:\
+
+\pard\f0\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 applicatorClass\
+
+\f1\b0\fi-760\li3240 + 
+\b applicatorClass
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 apply:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 + 
+\b apply:
+\b0\i applicator
+\i0 \
+
+\b\fi0 to:
+\b0\i anLPS
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 applyTo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 + 
+\b applyTo:
+\b0\i anLPS
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initialize\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 + 
+\b initialize
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 inspectorNibFile\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 + (const char*)
+\b inspectorNibFile
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name of the NIB file conatining the user interface objects to be placed in the custom view of the GenericObjectInspector
+{{\NeXTHelpLink2135 \markername ;\linkFilename ../PredicateClasses/GenericInspector.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f1\b0\i0\ulnone\fs28\li2100\fc0\cf0  object.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 adjustHierarchy\
+
+\f2\b0\fi-760\li3240 -
+\f1   
+\b adjustHierarchy
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcPerformanceField:at:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b calcPerformanceField:
+\b0 (double *)
+\i field
+\i0 \
+
+\b\fi0 at:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 fieldDilatationAt:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   (double)
+\b fieldDilatationAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 fieldTranslationAt:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   (double)
+\b fieldTranslationAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 operator\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b operator
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 operatorIndex\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   (int)
+\b operatorIndex
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 operatorString\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   (const char*)
+\b operatorString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 read:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b read:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFieldDilatationAt:to:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b setFieldDilatationAt:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (double)
+\i aDouble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFieldTranslationAt:to:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b setFieldTranslationAt:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (double)
+\i aDouble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setKernel:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b setKernel:
+\b0\i aKernel
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setOperatorIndex:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b setOperatorIndex:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setWeightWatcher:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b setWeightWatcher:
+\b0\i aWeightWatcher
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 stringValue\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   (const char*)
+\b stringValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 versionString\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   (const char*)
+\b versionString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 weightWatcher\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b weightWatcher
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 write:\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 -
+\f1   
+\b write:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f1\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

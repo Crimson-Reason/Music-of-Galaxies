@@ -1,0 +1,1275 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh11740
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 MetroRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 RubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b myWeightFunctionPanel
+\b0 ;\
+id 
+\b myWeightViewPanel
+\b0 ;\
+id 
+\b\fc1\cf1 myWeightView
+\b0\fc0\cf0 ;\
+id 
+\b\fc1\cf1 myGraphicPrefsPanel
+\b0\fc0\cf0 ;\
+id 
+\b myBrowser
+\b0 ;\
+id 
+\b myMetroWeightText
+\b0 ;\
+id 
+\b\fc1\cf1 myConverter
+\b0\fc0\cf0 ;\
+id 
+\b myMetricalProfileField
+\b0 ;\
+id 
+\b myLowerLengthLimitField
+\b0 ;\
+id 
+\b myQuantMeshField
+\b0 ;\
+id 
+\b\fc1\cf1 myQuantOriginField
+\b0\fc0\cf0 ;\
+id 
+\b myAutomaticMeshSwitch
+\b0 ;\
+id 
+\b\fc1\cf1 myDistValueField
+\b0\fc0\cf0 ;\
+BOOL 
+\b browserValid
+\b0 ;\
+int 
+\b\fc1\cf1 selPredIndex
+\b0\fc0\cf0 ;\
+FractList 
+\b\fc1\cf1 *predList
+\b0\fc0\cf0 ; \
+int 
+\b\fc1\cf1 *distValues
+\b0\fc0\cf0 ;\
+grid 
+\b\fc1\cf1 *gridValues
+\b0\fc0\cf0 ;\
+int 
+\b\fc1\cf1 lim
+\b0\fc0\cf0 ;\
+double 
+\b\fc1\cf1 prof
+\b0\fc0\cf0 ;\
+int 
+\b\fc1\cf1 prediCount
+\b0\fc0\cf0 ;\
+weightList 
+\b\fc1\cf1 myWeightList
+\b0\fc0\cf0 ;\
+\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myWeightFunctionPanel	
+\b id
+\b0  of the Weight Function Panel.\
+
+\fs16 \
+
+\fs28 myWeightViewPanel	
+\b id
+\b0  of the Weight View Panel.\
+
+\fs16 \
+
+\fs28 myWeightView	
+\b id
+\b0  of the MeloWeightView Object.\
+
+\fs16 \
+
+\fs28 myGraphicPrefsPanel	
+\b id
+\b0  of the graphic preferences Panel.\
+
+\fs16 \
+
+\fs28 myBrowser	
+\b id
+\b0  of an NXBrowser object.\
+
+\fs16 \
+
+\fs28 myMetroWeightText	
+\b id
+\b0  of the Text object holding the calculated metrical weight textual description.\
+
+\fs16 \
+
+\fs28 myConverter	
+\b id
+\b0  of a String object used for format convertion purposes.\
+
+\fs16 \
+
+\fs28 myMetricalProfileField	TextField object holding the metrical profile setting.\
+
+\fs16 \
+
+\fs28 myLowerLengthLimitField	TextField object holding the lower length limit setting.\
+
+\fs16 \
+
+\fs28 myQuantMeshField	TextField object holding the float quantization setting of the selected predicate.\
+
+\fs16 \
+
+\fs28 myQuantOriginField	TextField object holding the quantization origin setting of the selected predicate.\
+
+\fs16 \
+
+\fs28 myDistValueField	TextField object holding the distributor value of the selected predicate.\
+
+\fs16 \
+
+\fs28 myAutomaticMeshSwitch	Switch object holding the float qunatization setting.\
+
+\fs16 \
+
+\fs28 browserValid	Boolean for the update management of myBrowser.\
+
+\fs16 \
+
+\fs28 selPredIndex	Integer of the selected row of myBrowser.\
+
+\fs16 \
+
+\fs28 predList	Pointer to array of onset (projections of )predicates, represented as Fract structures.\
+
+\fs16 \
+
+\fs28 distValues	Pointer to the array of distributor values.\
+
+\fs16 \
+
+\fs28 gridValues	Pointer to the array of grids, used for the quantization of the onset predicates.\
+
+\fs16 \
+
+\fs28 lim	Lower length limit of local meters.\
+
+\fs16 \
+
+\fs28 prof	Scaling exponent for the weight profile.\
+
+\fs16 \
+
+\fs28 prediCount	Common length of these lists.\
+
+\fs16 \
+
+\fs28 myWeightList	Pointer to the array of weightPoint structures.\
+\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing a new instance	
+\f1 -
+\f0  init\
+
+\fs16 \
+
+\fs28 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  insertCustomMenuCells\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	+ rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	+ nibFileName\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  readCustomData\
+	
+\f1 -
+\f0  writeCustomData\
+
+\fs16 \
+
+\fs28 Finding predicates	
+\f1 -
+\f0  initSearch:\
+
+\f1 	-
+\f0  doSearch:\
+	
+\f1 -
+\f0  browser:columnIsValid: (BrowserDelegate)\
+	
+\f1 -
+\f0  browser:getNumRowsInColumn: (BrowserDelegate)\
+	
+\f1 -
+\f0  browser:loadCell:atRow:inColumn: (BrowserDelegate)\
+	
+\f1 -
+\f0  setSelectedCell:\
+
+\fs16 \
+
+\fs28 Weight calculation	
+\f1 -
+\f0  makePredList\
+
+\f1 	-
+\f0  doCalculateWeight:\
+	
+\f1 -
+\f0  calculateWeight\
+	
+\f1 -
+\f0  showWeightText\
+	
+\f1 -
+\f0  setDistValue:\
+	
+\f1 -
+\f0  setLowerLengthLimit:\
+	
+\f1 -
+\f0  setMetricalProfile:\
+	
+\f1 -
+\f0  setQuantAutoMesh:\
+	
+\f1 -
+\f0  setQuantMesh:\
+	
+\f1 -
+\f0  setQuantOrigin:\
+	
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  hideWindow:\
+	
+\f1 -
+\f0  showWindow:\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 nibFileName\
+
+\f0\b0\fi-760\li3240 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "MetroRubette.nib".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b nibFileName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "Metro".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version of the MetroRubette as string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteVersion (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 calculateWeight\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (weightList)
+\b calculateWeight
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Cacluates the metrical weigths of all found predicate's onset values as represented in 
+\i predList
+\i0 . Returns a weightList structure.\
+
+\fs16 \
+
+\f2\b\fs28 See also:
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 customAwakeFromNib\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Restores the last saved window frames of 
+\i myWeightFunctionPanel
+\i0  and 
+\i myWeightViewPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doCalculateWeight:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doCalculateWeight:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method. Frees the current list of weightPoints stored in 
+\i myWeightList
+\i0  and then makes calls to 
+\f1 -
+\f0\b makePredList
+\b0  and 
+\f1 -
+\f0\b calculateWeight
+\b0 , sends a 
+\f1 -
+\f0\b displayWeightList
+\b0 : message to 
+\i myWeightView
+\i0  and calls 
+\f1 -
+\f0\b showWeightText
+\b0  and 
+\f1 -
+\f0\b doWriteData
+\b0 : Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0\b makePredList, calculateWeight:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method
+\b  
+\b0 and calls 
+\b ± getStringOfFound:
+\b0  with 
+\i sender
+\i0  and updates 
+\i myBrowser
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b doSearch: (RubetteDriver), ± getStringOfFound:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\b ± performClose:
+\b0  message to the MetroRubette's custom panels 
+\i myWeightFunctionPanel
+\i0 , 
+\i myWeightViewPanel 
+\i0 and
+\i  myGraphicPrefsPanel
+\i0  and frees them. Frees 
+\i myConverter
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hideWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b hideWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method and sends an 
+\b ± orderOut:
+\b0  message to 
+\i myWeightFunctionPanel
+\i0 , 
+\i myWeightViewPanel 
+\i0 and
+\i  myGraphicPrefsPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes a new allocated MetroRubetteDriver object and allocates the 
+\i myConverter
+\i0  String object. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b initSearch: (RubetteDriver), ± getStringOfFound:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initSearch:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initSearch:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method
+\b  
+\b0 and calls 
+\b ± makePredList
+\b0 , 
+\f1 -
+\f0\b setSelectedCell:
+\b0  with 
+\b nil
+\b0  and updates 
+\i myBrowser
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b initSearch: (RubetteDriver), ± getStringOfFound:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method. It sets up the MetroRubette's custom menu cells and their action methods as follows:\
+
+\fs16 \
+
+\pard\tx6020\tx8860\tx11760\f2\b\fs28\li2480\fc1\cf1 Menu Cell's name	Action method	Key Equivalent	Target\
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªWeight Function¼º	makeKeyAndOrderFront:	0	myWeightFunctionPanel\
+ªWeight View¼º	makeKeyAndOrderFront:	0	myWeightViewPanel\
+ªGraphic Preferences¼º	makeKeyAndOrderFront:	0	myGraphicPrefsPanel\
+
+\fs16\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells (RubetteDriver
+{{\NeXTHelpLink5733 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -insertCustomMenuCells;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± addItem:action:keyEquivalent: (Menu), ± setTarget: (ActionCell)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 makePredList\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b makePredList
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Recalculates the onset projections of the predicates in 
+\i lastFoundPredicates
+\i0 . Each predicate's onset values are stored as a list of Fract structures. All these predicate's onset value lists are inserted in the list pointed to by 
+\i predList
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Gets the MetroRubette's preferences and weight predicates from the manager's rubetteList and copies the values to the corresponding TextField objects. The MetroRubette's weight function value is sent to 
+\i myInputMathProcessor
+\i0  to be available in the Mathematica Kernel's variable METROWEIGHT  for further processing.\
+
+\fs16 \
+
+\fs28 The MetroRubetteDriver file defines the following string constants for predicate storing and retrieval:\
+
+\fs16 \
+
+\pard\tx6140\tx10540\tx11660\fs28\fi-4040\li6140\fc0\cf0 MetroRubette's Weight	METRO_WEIGHT	ªMetroWeightº\
+	METRO_WEIGHT_ONSETS	ªMetroWeight Onsetsº\
+	METRO_WEIGHT_VALUES	ªMetroWeight Valuesº\
+\
+
+\fs16 \
+
+\fs28 MetroRubette's Preferences	METRO_PROFILE	ªMetroWeight Profileº\
+	METRO_CARD	ªMetroWeight Lower Cardinalityº\
+	METRO_QUANT	ªMetroWeight Float Quantizationº\
+	METRO_QUANT_MESH	ªMetroWeight Float Quantization Meshº\
+	METRO_QUANT_MESH_VAL	ªMetroRubette Quant Mesh Valº\
+	METRO_QUANT_ORIGIN	ªMetroWeight Float Quantization Originº\
+	METRO_QUANT_ORIGIN_VAL	ªMetroWeight Quant Origin Valº\
+	METRO_QUANT_AUTO_MESH	ªMetroWeight Automatic Meshº\
+	METRO_DIST	ªMetroWeight Distributorº\
+	METRO_DIST_VAL	ªMetroWeight Distributor Valueº\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b readRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setSelectedCell:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setSelectedCell:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action Method for 
+\i myBrowser
+\i0 . Sets 
+\i selPredIndex
+\i0  to the selected row of the sender's Matrix. If the 
+\i sender
+\i0  is 
+\b nil
+\b0  or no valid row number can be retireved, 
+\i selPredIndex
+\i0  is set to NX_NOT_IN_LIST. Also sends the 
+\f1 -
+\f0\b  setEnabled:
+\b0  message to 
+\i myDistValueField
+\i0 ,
+\i  myQuantOriginField
+\i0 , 
+\i myQuantMeshField
+\i0  and 
+\i myAutomaticMeshSwitch
+\i0  and sets their values according to the predicate indicated by 
+\i selPredIndex
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDistValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDistValue:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action Method for a 
+\i myDistValueField
+\i0  to set the distributor value of the predicate selected in 
+\i myBrowser
+\i0 . The value is stored in the 
+\i distValues
+\i0  array at 
+\i selPredIndex
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setMetricalProfile:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setMetricalProfile:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action Method for a 
+\i myMetricalProfileField
+\i0  to set the metrical profile 
+\i prof
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setLowerLengthLimit:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setLowerLengthLimit:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action Method for a 
+\i myLowerLengthLimitField
+\i0  to set the lower length limit 
+\i lim
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setQuantAutoMesh:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setQuantAutoMesh:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action Method for a 
+\i myAutomaticMeshSwitch
+\i0  to set whether the quantization mesh should be calculated from the present onset values. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setQuantMesh:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setQuantMesh:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action Method for a 
+\i myQuantMeshField
+\i0  to set the quantization mesh value of the predicate selected in 
+\i myBrowser
+\i0 . The value is stored in the 
+\i gridValues.mesh
+\i0  array at 
+\i selPredIndex
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b bla:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setQuantOrigin:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setQuantOrigin:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action Method for a TextField to set the quantization origin value of the predicate selected in 
+\i myBrowser
+\i0 . The value is stored in the 
+\i gridValues.origin
+\i0  array at 
+\i selPredIndex
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b bla:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showWeightText\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWeightText
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Forces the text representation of the currently calculated weight in 
+\i myWeightList
+\i0  to be written to 
+\i myMetroWeightText
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also: 
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method. Sends a 
+\b ± orderFront:
+\b0  message to 
+\i myWeightFunctionPanel
+\i0  and 
+\i myWeightViewPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hideWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the contents of the TextField object of 
+\i myMetroWeightText
+\i0  to the MetroRubette's metrical weight function predicate and stores the settings in the preferences predicate. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b writeRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 BrowserDelegate Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 browser:columnIsValid:\
+
+\f1\b0\fi-760\li3240 -
+\f0   (BOOL)
+\b browser:
+\b0\i sender\
+
+\b\i0\fi0\fc1\cf1 columnIsValid:
+\b0\fc0\cf0 (int)
+\i column
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the state value of browserValid if 
+\i column
+\i0  is 0, else YES.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b browser:
+\fc1\cf1 columnIsValid:
+\fc0\cf0  (NXBrowser)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 browser:loadCell:atRow:inColumn:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b browser:
+\b0\i sender
+\i0 \
+
+\b\fi0 loadCell:
+\b0\i cell
+\i0 \
+
+\b atRow:
+\b0 (int)
+\i row
+\i0 \
+
+\b inColumn:
+\b0 (int)
+\i column
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Gets a predicate from lastFoundPredicates through the 
+\b ± getValueAt:
+\b0  message with 
+\i row
+\i0  as the argument. If the predicate is an instance of the ValuePredicate class, 
+\i cell's
+\i0  value is set to the concatenated name and value string. Else, 
+\i cell
+\i0  will contain the predicate's name. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b browser:loadCell:atRow:inColumn: (PredicateBrowser, NXBrowser)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs28\fi-380\li2480\fc0\cf0 browser:getNumRowsInColumn:\
+
+\f1\b0\fi-760\li3240 -
+\f0   (int)
+\b browser:
+\b0\i sender
+\i0 \
+
+\b\fi0 getNumRowsInColumn:
+\b0 (int)
+\i column
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the number of the lastFoundPredicates if 
+\i column
+\i0  equals 0.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b browser:getNumRowsInColumn: (NXBrowser)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

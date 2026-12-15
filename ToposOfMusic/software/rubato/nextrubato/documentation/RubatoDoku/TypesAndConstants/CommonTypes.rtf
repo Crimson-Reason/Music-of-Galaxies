@@ -1,0 +1,173 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh12220
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0 Beta  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\fs56 Defined Types\
+
+\fs16 \
+\
+\
+\
+\
+\
+
+\fs28 Fract\
+
+\fs16 \
+\
+
+\pard\tx1720\tx2100\fs20\fi-2020\li2100\fc0\cf0 	DECLARED IN	
+\f0\b0\fs28 CommonTypes.h\
+
+\fs16 \
+\
+
+\pard\tx1720\tx1740\tx1740\tx1740\tx1740\tx1740\tx2100\tx2860\tx5380\tx7660\f2\b\fs20\li100\fc0\cf0 	SYNOPSIS						
+\f0\b0\fs28 typedef struct _Fract \{\
+
+\pard\tx2860\tx3620\tx4380\li2100\fc0\cf0 	double 
+\b numerator
+\b0 ;\
+	unsigned long 
+\b denominator
+\b0 ;\
+	BOOL 
+\b isFraction
+\b0 ;\
+\} 
+\b\fc1\cf1 Fract
+\b0 ;
+\b\fc0\cf0 \
+
+\fs16 \
+
+\pard\tx1720\tx2100\b0\fi-2020\li2100\fc0\cf0 \
+
+\f2\b\fs20 	DESCRIPTION	
+\f0\b0\fs28 Fract is a structure for fractional numbers. The 
+\b numerator
+\b0  is designed to hold double-precision floating point numbers to allow for use as a fraction's numerator as well as a normal double. If 
+\b isFraction
+\b0  is FALSE, the Fract represents only the floating value of the numerator, otherwise the Fract is a true fraction and the denominator has to be considered. A few restrictions apply in the use of the 
+\b denominator
+\b0 :\
+	
+\pard\tx2480\tx2860\tx3240\fs16\fi-380\li2480\fc0\cf0 \
+
+\fs28 ·	Beeing of the type 
+\b unsigned long
+\b0 , the denominator is restricted to non-negative values. Instead, the fraction's sign is provided by the numerator.\
+
+\fs16 \
+
+\fs28 ·	The denominator is an integer. This may be considered as a major drawback for some specialized applications. However, in most cases the main goal of the Fract is to properly represent 
+\i fractions of integers
+\i0 .\
+
+\fs16 \
+
+\fs28 ·	Since without contextual specification, computers are not capable of appropriately managing mathematical infinity, a division by zero is not allowed. Therefore, a zero divisor would not make sense when used in a calculation. Due to the delay of the division to a suitable execution point, fractions offer a natural a workaround to this problem.\
+	By using Fract, symbolic infinity can be introduced into computations. The code where the calculation takes place can check for a division by zero and take the appropriate steps. If a calculation would result into X/0, the code does not execute the last calculation, but fills the respective values of a Fract structure with X and 0, returning it as the result. Following code then decides whether accuracy allows for infinite numbers to be replaced by high constant numbersÐi.e. MAXLONGÐor whether they are not considered in further calculations.\
+
+\fs16 \
+
+\pard\tx1720\tx2100\fs28\fi-2020\li2100\fc0\cf0 		Use of the Fract data structure makes perfect sense for mathematical situations, where the integrity of fractions is to be preserved, or the fractions have to be set to a common denominator.
+\i  
+\i0 This is especially true for music data, where the onset and duration of notes is described as fractions of a barÐin general, it is true for all applications, where numerator and denominator represent valuable structure information.\
+
+\pard\tx2480\tx2860\tx3240\fs16\fi-380\li2480\fc0\cf0 \
+
+\pard\tx1720\tx2100\fi-2020\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+\
+\
+\
+
+\pard\tx1720\tx2100\f0\b0\fi-2020\li2100\fc0\cf0 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\fs56 Symbolic Constants\
+
+\fs16 \
+\
+\
+\
+\
+\
+
+\fs28 Constants for Special Value Representation\
+
+\fs16 \
+\
+
+\pard\tx1720\tx2100\fs20\fi-2020\li2100\fc0\cf0 	DECLARED IN	
+\f0\b0\fs28 CommonTypes.h\
+
+\fs16 \
+\
+
+\pard\tx1720\tx1740\tx1740\tx1740\tx1740\tx2100\tx6140\tx10180\f2\b\fs20\li100\fc0\cf0 	SYNOPSIS					
+\fs28 Constant	Value\
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fi-4040\li6140\fc0\cf0 nilVal	0\
+nilStr	ªNILº\
+trueStr	ªTRUEº\
+falseStr	ªFALSEº\
+nilFract	(Fract)\{0,0,0\}\
+
+\pard\tx6140\tx10180\fs16\li2100\fc0\cf0 \
+
+\pard\tx1720\tx2100\fi-2020\li2100\fc0\cf0 \
+
+\f2\b\fs20 	DESCRIPTION	
+\f0\b0\fs28 These constants are used in value evaluation and comparison.\
+
+\fs16 \
+
+\pard\f2\b\li2100\fc0\cf0 \
+\
+\
+\
+\
+
+}

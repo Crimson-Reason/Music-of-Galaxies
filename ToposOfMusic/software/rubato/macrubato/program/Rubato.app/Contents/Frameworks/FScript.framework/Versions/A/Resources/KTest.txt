@@ -1,0 +1,1378 @@
+"KTest.txt by Philippe Mougin
+This F-Script code is used in order to test the F-Script system
+It can be run from within F-Script with 'sys ktest' "
+
+
+[|a a2 c d e f i m n s bl result test valid r1 sys2 name home home2 home3 home4 path repositoryPath archivePath repositoryExists obj enclosure|
+
+t := KTestManager alloc init autorelease.
+"t setShouldLog:YES."
+
+repositoryPath      := (NSUserDefaults standardUserDefaults stringForKey:'FScriptRepositoryPath').
+archivePath         := (repositoryPath stringByAppendingPathComponent:'_fscriptKTest').
+repositoryExists    := NSFileManager defaultManager fileExistsAtPath:repositoryPath.
+FSTest1DOServerPath := NSBundle mainBundle pathForResource:'FSTest1' ofType:'app'.
+FSTest2DOServerPath := NSBundle mainBundle pathForResource:'FSTest2' ofType:'app'.
+
+NSWorkspace sharedWorkspace launchApplication: FSTest1DOServerPath.
+NSWorkspace sharedWorkspace launchApplication: FSTest2DOServerPath.  
+"We launch them at the begining of this test because it needs time to start and vend its objects.
+Later in this test we will need to connect to these objects." 
+
+t startCategory:'Misc'.
+
+"///////////////////////////////////////////////////////////////////////"
+
+t startTest:'whileTrue:'.
+i := 0. [i < 30000] whileTrue:[i := i+1].
+t assert:i = 30000. 
+
+"///////////////////////////////////////////////////////////////////////"
+
+t startTest:'return:'.
+i := 0. 
+b := [|j| j := 100. [true] whileTrue:[i := i+ 1. i = j ifTrue:[b return:i]]].
+r := b value.
+t assert:r = 100. 
+
+"///////////////////////////////////////////////////////////////////////"
+
+t startTest:'playing with array'.
+
+a := 200 iota. b := 200 array:0.5 . c := 200 iota.
+
+test :=   { a+a         , a+c         , a*c        , a/b           , a-c}.
+result := { 200 iota * 2, 200 iota * 2, 200 iota raisedTo:2, 200 iota * 2, 0 enclose:200}.
+
+t assert:(test isEqual:result).
+
+a add:true. a removeLastObject.
+b add:true. b removeLastObject.
+c add:true. c removeLastObject.
+
+test :=   { a+a         , a+c         , a*c        , a/b           , a-c}.
+result := { 200 iota * 2, 200 iota * 2, 200 iota raisedTo:2, 200 iota * 2, 0 enclose:200}.
+            
+t assert:(test isEqual:result).
+
+test := { [:a :b| a+b] value:{1,2,3} value:{10,20,30},
+          [:a :b| a+b] value:@{1,2,3} value:@{10,20,30},
+          [:t||s| s := 0. [:e| s := s+e] value:@t. s] value:{1,2,3},
+          {1,2,3} @1 * @2 {10,100,1000,10000},
+          {1,2,3} @ * @2 {10,100,1000,10000},
+          {'a1','a2','a3'} ++ {'b1','b2','b3','b4'},
+          {'a1','a2','a3'} @ ++ @ {'b1','b2','b3','b4'},
+          {'a1','a2','a3'} @1 ++ @2 {'b1','b2','b3','b4'},
+          {'a1','a2','a3'} @2 ++ @1 {'b1','b2','b3','b4'},
+          [:a :b| a ++ b] value:{'a1','a2','a3'} value:{'b1','b2','b3','b4'},
+          [:a :b| a ++ b] value:@1{'a1','a2','a3'} value:@2{'b1','b2','b3','b4'},
+          {{'a11','a12','a13'},{'a21','a22','a23'}} ++ {{'b11','b12'},{'b21','b22'}}, //No pattern
+          {{'a11','a12','a13'},{'a21','a22','a23'}} @ ++ {{'b11','b12'},{'b21','b22'}},
+          {{'a11','a12','a13'},{'a21','a22','a23'}} @@ ++ @@ {{'b11','b12'},{'b21','b22'}},
+          {{'a11','a12','a13'},{'a21','a22','a23'}} @1@ ++ @2@ {{'b11','b12'},{'b21','b22'}},
+          {{'a11','a12','a13'},{'a21','a22','a23'}} @1@2 ++ @2@1 {{'b11','b12'},{'b21','b22'}},
+          {1,2,3,4} \ [:a :b| a+b],
+          {1,10,2,7,8} \ #max:,
+          {1,2,3,4,5,6} = {-1,2,-3,4,-5,6} \ #&,
+          {1,2,3,4,5} \\ #+,
+          {'aa','b','cc',''} \\ #++,
+          {1,2,3,4,5} \\ [:a :b| a+b],
+          {'aa','b','cc',''} \\ [:a :b| a++b],
+          100 iota ! 20,
+          100 iota !! 20,
+          {1,2,3,true,nil,false,[6]} ! true,
+          {} \ #+,
+          {1} \ #+
+}.
+
+result := { {11,22,33},
+            {11,22,33},
+            6,
+            {{10, 100, 1000, 10000}, {20, 200, 2000, 20000}, {30, 300, 3000, 30000}},
+            {{10, 100, 1000, 10000}, {20, 200, 2000, 20000}, {30, 300, 3000, 30000}},
+            {'a1', 'a2', 'a3', 'b1', 'b2', 'b3', 'b4'},
+            {'a1b1', 'a2b2', 'a3b3'},
+            {{'a1b1', 'a1b2', 'a1b3', 'a1b4'}, {'a2b1', 'a2b2', 'a2b3', 'a2b4'}, {'a3b1', 'a3b2', 'a3b3', 'a3b4'}},
+            {{'a1b1', 'a2b1', 'a3b1'}, {'a1b2', 'a2b2', 'a3b2'}, {'a1b3', 'a2b3', 'a3b3'}, {'a1b4', 'a2b4', 'a3b4'}},
+            {'a1', 'a2', 'a3', 'b1', 'b2', 'b3', 'b4'},
+            {{'a1b1', 'a1b2', 'a1b3', 'a1b4'}, {'a2b1', 'a2b2', 'a2b3', 'a2b4'}, {'a3b1', 'a3b2', 'a3b3', 'a3b4'}},
+            {{'a11', 'a12', 'a13'}, {'a21', 'a22', 'a23'}, {'b11', 'b12'}, {'b21', 'b22'}},
+            {{'a11', 'a12', 'a13', {'b11', 'b12'}, {'b21', 'b22'}}, {'a21', 'a22', 'a23', {'b11', 'b12'}, {'b21', 'b22'}}},
+            {{'a11b11', 'a12b12'}, {'a21b21', 'a22b22'}},
+            {{{'a11b11', 'a12b12'}, {'a11b21', 'a12b22'}}, {{'a21b11', 'a22b12'}, {'a21b21', 'a22b22'}}},
+            {{{{'a11b11','a12b11','a13b11'},{'a11b12','a12b12','a13b12'}},{{'a11b21','a12b21','a13b21'},{'a11b22','a12b22','a13b22'}}},
+             {{{'a21b11','a22b11','a23b11'},{'a21b12','a22b12','a23b12'}},{{'a21b21','a22b21','a23b21'},{'a21b22','a22b22','a23b22'}}}},
+            10,
+            10,
+            false,
+            {1,3,6,10,15},
+            {'aa', 'aab', 'aabcc', 'aabcc'},
+            {1,3,6,10,15},
+            {'aa', 'aab', 'aabcc', 'aabcc'},
+            20,
+            100,
+            3,
+            nil,
+            1 
+}.
+
+t assert:(test isEqual:result).
+
+a := {}.
+b := 200 iota.
+b add:true.
+a setValue: b.
+a removeLastObject.
+b removeLastObject.
+
+t assert:a = b \ #&.
+
+"///////////////////////////////////////////////////////////////////////"
+
+t startTest:'playing with FSPoint'.
+
+p := (100<>200).
+p x:30.
+p x:40.
+p y:500.
+p2 := 0<>8.
+p2 setValue:p.
+r := p extent:(100<>200).
+
+test :=   { p x, p y, p2, p clone   , p2 clone, (FSPoint pointWithNSPoint:p) NSPointValue, r                    , r origin, r extent, r NSRectValue}.
+result := { 40 , 500, p , 40<>500  , p     , p                                      , 40<>500 extent:100<>200, p       , 100<>200 , r}.
+            
+t assert:(test isEqual:result).
+
+"///////////////////////////////////////////////////////////////////////"
+
+t startTest:'playing with array 2'.
+
+a := 9 array:false.
+b := 200 iota.
+a setValue: b.
+b add:nil.
+b add:true.
+b removeLastObject.
+b removeLastObject.
+b insert:sys at:0.
+b insert:sys at:100.
+b insert:sys at:b size.
+b removeAt:b size-1.
+b removeAt:100.
+b at:100 put:(b at:100).
+b removeAt:0.
+b := [:e| e ] value:@b.
+z := {'toto', 'tutu', 8, false, NSNotFound}.
+b add:z.
+b removeAt:b !! z.
+b := b + 5.
+a := a + 5.
+c := a + b.
+c := c - b.
+a := a[c = a].
+d := b + a.
+d := d - a.
+b := b[d = b].
+e := a \#+.
+f := b \#+.
+
+t assert:a = b \#& & (e = f) & (a ~= a \#|) not & (a > a \#|) not & (a >= a \#&)& (a < a \#|) not & (a <= a \#&). 
+
+"/////////////////////////////////////////////////////////////////////"
+
+t startTest:'transposition:'.
+
+r := {
+  {
+    {111,112,113,114},
+    {121,122,123,124},
+    {131,132,133,134}
+  },
+  {
+    {211,212,213,214},
+    {221,222,223,224},
+    {231,232,233,234}
+  }
+} 
+transposition:{2,1,0}.
+
+t assert:r = {{{111, 211}, {121, 221}, {131, 231}}, {{112, 212}, {122, 222}, {132, 232}}, {{113, 213}, {123, 223}, {133, 233}}, {{114, 214}, {124, 224}, {134, 234}}} @@\#& @\#& \#&.
+
+r := {
+  {
+    {111,112,113,114},
+    {121,122,123,124},
+    {131,132,133,134}
+  },
+  {
+    {211,212,213,214},
+    {221,222,223,224},
+    {231,232,233,234}
+  }
+} 
+transposition:{2,1,0}.
+
+t assert:(r isEqual:{{{111, 211}, {121, 221}, {131, 231}}, {{112, 212}, {122, 222}, {132, 232}}, {{113, 213}, {123, 223}, {133, 233}}, {{114, 214}, {124, 224}, {134, 234}}}).
+
+"/////////////////////////////////////////////////////////////////////"
+
+t startTest:'AppKit scripting 1'.
+
+'NSWindow' asClass == nil ifTrue:
+[
+  t addComment:' AppKit not supported. Bypassing this test.'.
+]
+ifFalse:
+[
+  |w button f i nbEntries|
+
+  nbEntries := 1.
+
+  baseWidth  := 300.
+  baseHeight := 55+(nbEntries*30).
+
+  w := NSWindow alloc initWithContentRect:(100<>100 extent:baseWidth<>baseHeight) styleMask:NSTitledWindowMask+NSClosableWindowMask+NSMiniaturizableWindowMask+NSResizableWindowMask backing:NSBackingStoreBuffered defer:false.
+  w setTitle:'Arguments'.
+  w setMinSize:(FSSize width:130 height:90).
+  w orderFront:nil.
+
+  button := NSButton alloc initWithFrame:(baseWidth/2-60<>10 extent:110<>30).
+  button setBezelStyle:NSRoundedBezelStyle.
+  button setTitle:'Send message'.   
+
+  f := NSForm alloc initWithFrame:(10<>55 extent: baseWidth-20<>(baseHeight-65)).
+  f setAutoresizingMask:NSViewWidthSizable + NSViewHeightSizable.
+
+  w contentView addSubview:f.
+  w contentView addSubview:button.
+
+  i := 0.
+  [i < nbEntries] whileTrue:[f addEntry:'Entry ' ++ i description. i := i+1].
+
+  f setAutosizesCells:YES.
+  
+  w close.
+].
+
+"////////////////////////////////////////////////////////////////////"
+
+t startTest:'AppKit scripting 2, bindings'.
+
+'NSWindow' asClass == nil ifTrue:
+[
+  t addComment:' AppKit not supported. Bypassing this test.'.
+]
+ifFalse:
+[
+  _w := NSWindow alloc initWithContentRect:(100<>100 extent:300<>300)   styleMask:NSTitledWindowMask+NSClosableWindowMask+NSMiniaturizableWindowMask+NSResizableWindowMask backing:NSBackingStoreBuffered defer:false.
+  _w setTitle:'I am a window'.
+  _w orderFront:nil.
+  _b := (NSButton alloc initWithFrame:(80<>20 extent:100<>100)) autorelease.
+  _b setBezelStyle: NSRoundedBezelStyle.
+  _w contentView addSubview:_b.
+  _t1 := (NSTextField alloc initWithFrame:(20<>220 extent:50<>25)) autorelease.
+  _t2 := (NSTextField alloc initWithFrame:(200<>220 extent:50<>25)) autorelease.
+  _w contentView addSubview:_t1.
+  _w contentView addSubview:_t2.
+  _bl := [*t1 *t2| t2 setDoubleValue:t1 doubleValue * 2].
+  _bl bind:'t1' to:_t1.
+  _bl bind:'t2' to:_t2.
+  _b setTarget:_bl.
+  _b setAction:#value:.
+  _t1 setDoubleValue:-34.12e-5.
+  _b performClick:nil.
+  _w performClose:nil.
+
+  t assert:_t2 doubleValue = (-34.12e-5*2).  
+].
+  
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'AppKit scripting: currency converter (version 1)'.
+
+"F-SCRIPT CURRENCY CONVERTER (version 1)"
+
+"Instantiate and configure a window"
+window := NSWindow alloc initWithContentRect:(125<>513 extent:400<>200)      
+          styleMask:NSTitledWindowMask + NSClosableWindowMask
+                    + NSMiniaturizableWindowMask + NSResizableWindowMask  
+          backing:NSBackingStoreBuffered 
+          defer:NO.
+
+"Put the window on screen"
+window orderFront:nil.
+
+"Give a title to the window"
+window setTitle:'Currency Converter'.
+
+"Instantiate a form object"                         
+form := NSForm alloc initWithFrame:(60<>90 extent:320<>85).
+
+"Put the form into the window"
+window contentView addSubview:form.
+
+"Configure the form"
+form addEntry:'Exchange Rate per $1'.
+form addEntry:'Dollars to Convert'.
+form addEntry:'Amount in Other Currency'.
+form setInterlineSpacing:7.
+form setAutosizesCells:YES.
+
+"Instantiate a decorative line and put it in the window"
+line := NSBox alloc initWithFrame:(15<>70 extent:370<>2).
+window contentView addSubview:line.
+
+"Instantiate a button, put it in the window and configure it"
+button := NSButton alloc initWithFrame:(250<>20 extent:90<>30).
+window contentView addSubview:button.
+button setBezelStyle:NSRoundedBezelStyle.
+button setTitle:'Convert'. 
+
+"Instantiate the script that will compute the currency conversion"
+conversionScript := [(form cellAtIndex:2) setStringValue:(form cellAtIndex:0) floatValue * (form cellAtIndex:1) floatValue. form selectTextAtIndex:0].
+
+"Make the script the target of the form"  
+"The script will be evaluated when the user presses Return"
+form setTarget:conversionScript.
+form setAction:#value.
+
+"Make the script the target of the button"
+"The script will be evaluated when the user presses the button"     
+button setTarget:conversionScript.
+button setAction:#value.
+
+(form cellAtIndex:0) setIntValue:7.
+(form cellAtIndex:1) setIntValue:10.
+button performClick:nil.
+window performClose:nil.
+
+t assert:(form cellAtIndex:2) intValue = 70.
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'AppKit scripting: currency converter (version 2)'.
+
+window := NSWindow alloc initWithContentRect:(125<>513 extent:400<>200) 
+                   styleMask:NSTitledWindowMask + NSClosableWindowMask 
+                             + NSMiniaturizableWindowMask + NSResizableWindowMask  
+                   backing:NSBackingStoreBuffered 
+                   defer:NO.
+
+conversionScript := [(form cellAtIndex:2) setStringValue:(form cellAtIndex:0) floatValue * (form cellAtIndex:1) floatValue. form selectTextAtIndex:0].
+  
+form := (NSForm alloc initWithFrame:(60<>90 extent:320<>85)) autorelease.
+form addEntry:@{'Exchange Rate per $1','Dollars to Convert','Amount in Other Currency'}.
+form setAutosizesCells:YES; setTarget:conversionScript; setAction:#value; setInterlineSpacing:7.
+
+button := (NSButton alloc initWithFrame:(250<>20 extent:90<>30)) autorelease.
+button setBezelStyle:NSRoundedBezelStyle; setTitle:'Convert'; setTarget:conversionScript; setAction:#value.
+
+line := (NSBox alloc initWithFrame:(15<>70 extent:370<>2)) autorelease.
+  
+window contentView addSubview:@{form, button, line}. 
+window setTitle:'Currency Converter'; orderFront:nil.
+
+(form cellAtIndex:0) setIntValue:2.
+(form cellAtIndex:1) setIntValue:10.
+button performClick:nil.
+window performClose:nil.
+
+t assert:(form cellAtIndex:2) intValue = 20.
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'AppKit scripting: currency converter (version 3)'.
+
+converter := [:title | |window conversionScript form button line|
+  window := NSWindow alloc initWithContentRect:(125<>513 extent:400<>200) 
+                     styleMask:NSTitledWindowMask + NSClosableWindowMask 
+                               + NSMiniaturizableWindowMask + NSResizableWindowMask  
+                     backing:NSBackingStoreBuffered 
+                     defer:NO.
+
+  conversionScript := [(form cellAtIndex:2) setStringValue:(form cellAtIndex:0) 
+  floatValue * (form cellAtIndex:1) floatValue. form selectTextAtIndex:0].
+  
+  form := (NSForm alloc initWithFrame:(60<>90 extent:320<>85)) autorelease.
+  form addEntry:@{'Exchange Rate per $1', 'Dollars to Convert', 'Amount in Other Currency'}.
+  form setAutosizesCells:YES; setTarget:conversionScript;setAction:#value; setInterlineSpacing:7.
+
+  button := (NSButton alloc initWithFrame:(250<>20 extent:90<>30)) autorelease.
+  button setBezelStyle:NSRoundedBezelStyle; setTitle:'Convert'; setTarget:conversionScript; setAction:#value.
+
+  line := (NSBox alloc initWithFrame:(15<>70 extent:370<>2)) autorelease.
+  
+  window contentView addSubview:@{form, button, line}. 
+  window setTitle:title; orderFront:nil.
+  (form cellAtIndex:0) setIntValue:7.
+  (form cellAtIndex:1) setIntValue:20.
+  button performClick:nil.
+  window performClose:nil.
+
+  t assert:(form cellAtIndex:2) intValue = 140.
+].
+
+converter value:'Converter is cool!'.
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'Complex Block archiving/unarchiving'.
+
+converter := [:title | |window conversionScript form button line|
+  window := NSWindow alloc initWithContentRect:(125<>513 extent:400<>200) 
+                     styleMask:NSTitledWindowMask + NSClosableWindowMask 
+                               + NSMiniaturizableWindowMask + NSResizableWindowMask  
+                     backing:NSBackingStoreBuffered 
+                     defer:NO.
+
+  conversionScript := [(form cellAtIndex:2) setStringValue:(form cellAtIndex:0) 
+  floatValue * (form cellAtIndex:1) floatValue. form selectTextAtIndex:0].
+  
+  form := (NSForm alloc initWithFrame:(60<>90 extent:320<>85)) autorelease.
+  form addEntry:@{'Exchange Rate per $1', 'Dollars to Convert', 'Amount in Other Currency'}.
+  form setAutosizesCells:YES; setTarget:conversionScript;setAction:#value; setInterlineSpacing:7.
+
+  button := (NSButton alloc initWithFrame:(250<>20 extent:90<>30)) autorelease.
+  button setBezelStyle:NSRoundedBezelStyle; setTitle:'Convert'; setTarget:conversionScript; setAction:#value.
+
+  line := (NSBox alloc initWithFrame:(15<>70 extent:370<>2)) autorelease.
+  
+  window contentView addSubview:@{form, button, line}. 
+  window setTitle:title; orderFront:nil.
+  (form cellAtIndex:0) setIntValue:7.
+  (form cellAtIndex:1) setIntValue:20.
+  button performClick:nil.
+  window performClose:nil.
+
+  (form cellAtIndex:2) intValue = 140.
+].
+
+
+path := (NSUserDefaults standardUserDefaults stringForKey:'FScriptRepositoryPath').
+(NSFileManager defaultManager fileExistsAtPath:path) ifTrue:
+[
+  converter save: path ++ '/_converter'.
+  NSArchiver archiveRootObject:converter toFile: path ++'/_converterxxx'.
+  unarchivedConverter := sys load: path ++ '/_converter'.
+  unarchivedConverterxxx := NSUnarchiver unarchiveObjectWithFile: path ++'/_converterxxx'.
+  t assert:(unarchivedConverter value:'brume d''aurore, air qui pique').
+  t assert:(unarchivedConverterxxx value:'plage qui dort, c''est typique').
+  
+  unarchivedConverter := sys load: path ++ '/_converter'.
+  unarchivedConverterxxx := NSUnarchiver unarchiveObjectWithFile: path ++'/_converterxxx'.
+  t assert:(unarchivedConverter value:'brume d''aurore, air qui pique').
+  t assert:(unarchivedConverterxxx value:'plage qui dort, c''est typique').
+  
+  t assert:(converter value:'Au lac de tes yeux tres profonds Mon pauvre coeur se noit et fond').
+  
+  converter save: path ++ '/_converter'.
+  NSArchiver archiveRootObject:converter toFile: path ++'/_converterxxx'.
+  unarchivedConverter := sys load: path ++ '/_converter'.
+  unarchivedConverterxxx := NSUnarchiver unarchiveObjectWithFile: path ++'/_converterxxx'.
+  t assert:(unarchivedConverter value:'brume d''aurore, air qui pique').
+  t assert:(unarchivedConverterxxx value:'plage qui dort, c''est typique').
+
+  unarchivedConverter := sys load: path ++ '/_converter'.
+  unarchivedConverterxxx := NSUnarchiver unarchiveObjectWithFile: path ++'/_converterxxx'.
+  t assert:(unarchivedConverter value:'brume d''aurore, air qui pique').
+  t assert:(unarchivedConverterxxx value:'plage qui dort, c''est typique').
+]
+ifFalse:
+[
+  t addComment:'F-SCRIPT repository does not exist, so I bypass this test.'.
+].
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'Drawing with NSBezierPath'.
+NSColor blueColor set.
+(NSBezierPath bezierPathWithOvalInRect:(500<>300 extent:100<>100)) stroke.
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'factorial (including recursivity)'.
+
+_fact1 := [:n| |fact| fact := [:n| n=1 ifTrue:[1] ifFalse:[n*(fact value:n-1)]]. fact value:n] value:30.
+_fact2 := [:n||res i| res := 1. i := 1. [i <= n] whileTrue:[res := res*i. i := i+1]. res] value:30.
+_fact3 := [:n| n iota + 1 \#*] value:30. 
+
+t assert:_fact1 = _fact2 & (_fact2 = _fact3).  
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'tak (including recursivity)'.
+
+"Note: _tak1 and _tak2 are now the same... (we used to test our ExecutionControl support here, but it's no more the case, since ExecutionControl has been removed from F-Script)"
+_tak1  := [:x :y :z| y >= x ifTrue:[z] ifFalse:[_tak1 value:(_tak1 value:x-1 value:y value:z) value:(_tak1 value:y-1 value: z value:x) value:(_tak1 value:z-1 value:x value:y)]].
+_tak2  := [:x :y :z| y >= x ifTrue:[z] ifFalse:[_tak2 value:(_tak2 value:x-1 value:y value:z) value:(_tak2 value:y-1 value: z value:x) value:(_tak2 value:z-1 value:x value:y)]].
+_tak1res := _tak1 value:12 value:6 value:3.
+_tak2res := _tak2 value:12 value:6 value:3.
+
+t assert:_tak1res = _tak2res & (_tak1res == nil) not. // to do when perf will be acceptables: (tak value:18 value:12 value:6) = 7 
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'closure'.
+
+b  := [:x | [:y | y + x]].
+b1 := b value:2.
+b2 := b value:5.
+
+t assert:(b1 value:10) = 12.
+t assert:(b2 value:10) = 15.
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'Block save/load'.
+
+_b := 5.
+bl := [*x *y *z *zz :a| {[a+_b] value, x, y, z, zz, x value}].
+bl bind:'x' to:[|n| n :=100. [:w| _b+(n*w)] value:[2+(n/100+_b)] value].
+bl bind:'y' to:[_b].
+bl bind:'z' to:(bl binding:'x') clone.
+bl bind:'zz' to:(bl binding:'z').
+path := (NSUserDefaults standardUserDefaults stringForKey:'FScriptRepositoryPath').
+(NSFileManager defaultManager fileExistsAtPath:path) ifTrue:
+[
+  bl save:path++'/_test'.
+]
+ifFalse:
+[
+  t addComment:'F-SCRIPT repository does not exist, so I bypass this test.'.
+].
+(NSFileManager defaultManager fileExistsAtPath:path++'/_test') ifTrue:
+[
+  bl2 := sys load:path++'/_test'.
+  t assert:( (bl2 value:10)[0] = 15). 
+  t assert:( ((bl2 value:10)[1] value:10) = 805 ).
+  _b:=300.
+  t assert:( (bl2 value:10)[2] value = 300 ).
+  _b := 5.
+  t assert:( ((bl2 value:10)[3] value:10) = 805 ).
+  t assert:( ((bl2 value:10)[4] value:10) = 805 ).
+  t assert:( (bl2 value:10)[5] = 805).
+]
+ifFalse:
+[
+  t addComment:'_test file does not exist, so I bypass some test.'.
+].
+(NSFileManager defaultManager fileExistsAtPath:path++'/_test') ifTrue:
+[ |bl2|
+  bl2 := sys load:path++'/_test'.
+  t assert:( ((bl2 value:10) at:0) = 15). 
+  t assert:( (((bl2 value:10) at:1) value:10) = 805 ).
+  _b:=300.
+  t assert:( (((bl2 value:10) at:2) value) = 300 ).
+  _b := 5.
+  t assert:( (((bl2 value:10) at:3) value:10) = 805 ).
+  t assert:( (((bl2 value:10) at:4) value:10) = 805 ).
+  t assert:(((bl2 value:10) at:5) = 805).
+]
+ifFalse:
+[
+  t addComment:'_test file does not exist, so I bypass some test.'.
+].
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'playing with flight tutorial objects 1'.
+
+(sys identifiers containsObject:@{'F','A','P'}) \#& ifTrue:
+[
+  r1 := P salary.
+  P_salary := [|i nb r| r := {}. i := 0. nb := P count. [i < nb] whileTrue:[r add:P[i] salary. i := i+1]. r]. 
+  r2 := P_salary value.
+  t assert:(r1 isEqual:r2).   
+]
+ifFalse:
+[
+  t addComment:'F,A or P undefined, so I bypass this test.'.
+].
+
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'playing with flight tutorial objects 2'.
+
+(sys identifiers containsObject:@{'F','A','P'}) \#& ifTrue:
+[
+  _r1 := A[{'PARIS', 'NEW YORK', 'BOSTON'} containsObject:@ A location].
+  _r2 := A[A location @2=@1 {'PARIS', 'NEW YORK', 'BOSTON'} \#|].
+  _r3 := A[A location @1=@2 {'PARIS', 'NEW YORK', 'BOSTON'} @\#|].
+  _r4 := A[(A location >< {'PARIS', 'NEW YORK', 'BOSTON'}) @size > 0].
+  _r5 := A[{'PARIS', 'NEW YORK', 'BOSTON'} !@ A location < 3].
+  t assert: _r1 =_r2 & (_r2 = _r3) & (_r3 = _r4) & (_r1 = _r5) \#&.   
+]
+ifFalse:
+[
+  t addComment:'F,A or P undefined, so I bypass this test.'.
+].
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'playing with flight tutorial objects 3'.
+
+(sys identifiers containsObject:@{'F','A','P'}) \#& ifTrue:
+[
+  _r1 := A at:({'PARIS', 'NEW YORK', 'BOSTON'} containsObject:@ A location).
+  _r2 := A at:(A location @2=@1 {'PARIS', 'NEW YORK', 'BOSTON'} \#|).
+  _r3 := A at:(A location @1=@2 {'PARIS', 'NEW YORK', 'BOSTON'} @\#|).
+  _r4 := A at:((A location >< {'PARIS', 'NEW YORK', 'BOSTON'}) @size > 0).
+  _r5 := A at:({'PARIS', 'NEW YORK', 'BOSTON'} !@ A location < 3).
+  
+  t assert: (_r1 =_r2 & (_r2 = _r3) & (_r3 = _r4) & (_r1 = _r5)  \ #&).
+  
+  _N := (A >< @ (F at:@(P >< F pilot)) airplane) @@size.
+  t assert:(_N @\#+ \#+ = (_N \#+ \#+) & (_N \#+ \#+ = F size)).
+  
+  _N := _N transposition:{1,0}.
+  t assert: (_N @\#+ \#+ = (_N \#+ \#+) & (_N \#+ \#+ = F size)).  
+]
+ifFalse:
+[
+  t addComment:'F,A or P undefined, so I bypass this test.'.
+].
+
+"////////////////////////////////////////////////////////////////////////"
+
+t startTest:'asBlock & blockFromString:'.
+
+_t := 10000 rand:200.
+
+_sort := [:v ||unsorted which sorted|
+    unsorted := v clone.
+    sorted := {}. 
+    [unsorted size > 0] whileTrue:
+    [
+        which := unsorted = (unsorted \#min:).
+        sorted := sorted ++ unsorted[which].
+        unsorted := unsorted[which not]. 
+    ].
+    sorted.
+].
+
+t assert: _t[_t sort] = (_sort value:_t) \#&.
+
+_sort2 := '[:v| |unsorted which sorted|
+    unsorted := v clone.
+    sorted := {}. 
+    [unsorted size > 0] whileTrue:
+    [
+        which := unsorted = (unsorted \#min:).
+        sorted := sorted ++ unsorted[which].
+        unsorted := unsorted[which not]. 
+    ].
+    sorted.
+]' asBlock.
+
+t assert:(_t[_t sort] @=@ (_sort2 value:_t) \#&).
+
+_zero := 0.
+_sort3 := sys blockFromString:'[:v| |unsorted which sorted|
+    unsorted := v clone.
+    sorted := {}. 
+    [unsorted size > _zero] whileTrue:
+    [
+        which := unsorted @= (unsorted \#min:).
+        sorted := sorted ++ unsorted[which].
+        unsorted := unsorted[which not]. 
+    ].
+    sorted.
+]'.
+
+t assert:(_t[_t sort] = (_sort3 value:_t) \ #&).
+
+"/////////////////////////////////// C-Types Mapping ///////////////////////////////////"
+
+"To do"
+
+
+"/////////////////////////////////// FSNSObject ///////////////////////////////////"
+t startCategory:'FSNSObject'.
+
+"///////////////////"
+
+t startTest:'classOrMetaclass (instance and class method)'.
+b1 := NSBox alloc init.
+b2 := NSBox alloc init.
+t assert:(b1 classOrMetaclass = b1 class) & (b1 classOrMetaclass = NSBox) & (b2 classOrMetaclass = NSBox).
+t assert:(b1 classOrMetaclass superclass = NSView) & (b1 classOrMetaclass superclass superclass = NSResponder) 
+         & (b1 classOrMetaclass superclass superclass superclass = NSObject) 
+         & (b1 classOrMetaclass superclass superclass superclass superclass == nil).
+t assert:b1 classOrMetaclass classOrMetaclass ~= b1 class class.
+t assert:NSObject classOrMetaclass ~= NSObject.
+t assert:b1 classOrMetaclass classOrMetaclass classOrMetaclass = NSObject classOrMetaclass.
+t assert:b1 classOrMetaclass classOrMetaclass superclass = b1 classOrMetaclass superclass classOrMetaclass.
+t assert:b1 classOrMetaclass superclass classOrMetaclass = NSView classOrMetaclass.
+t assert:NSObject classOrMetaclass classOrMetaclass = NSObject classOrMetaclass.
+t assert:NSObject classOrMetaclass superclass = NSObject.
+t assert:(NSBox isKindOfClass: NSView classOrMetaclass).
+t assert:(NSBox classOrMetaclass isKindOfClass: NSObject classOrMetaclass).
+t assert:(NSBox classOrMetaclass isKindOfClass:NSObject).
+
+"///////////////////"
+
+t startTest:'+replacementObjectForCoder:'.
+
+repositoryExists ifFalse:
+[
+  t addComment:'F-SCRIPT repository does not exist, so I bypass this test.'
+]
+ifTrue:
+[
+  [
+    NSView save:archivePath.
+    loaded := sys load:archivePath.
+    t assert:loaded == NSView.
+    
+    {1,2,'toto', NSBox, true, FSBoolean} save:archivePath.
+    loaded := sys load:archivePath.
+    t assert:(loaded isEqual:{1,2,'toto', NSBox, true, FSBoolean}).
+  ]  
+  onException: "We check for exception because load: or save: may raise"
+  [:e| 
+    t addComment:e reason. 
+    t assert:false
+  ].
+].
+
+
+"///////////////////"
+
+t startTest:'=, ==, ~=,  ~~'.
+
+obj1 := NSObject alloc init autorelease.
+obj2 := NSObject alloc init autorelease.
+obj3 := 'hello' asMutableString.
+obj4 := 'hello'.
+
+t assert:(obj1 = obj2) not.
+t assert:obj1 = obj1.
+t assert:(obj1 == obj2) not.
+t assert:obj1 == obj1.
+t assert:obj1 ~= obj2.
+t assert:(obj1 ~= obj1) not.
+t assert:obj1 ~~ obj2.
+t assert:(obj1 ~~ obj1) not.
+
+t assert: obj3 = obj4.
+t assert: obj3 = obj3.
+t assert:(obj3 == obj4) not.
+t assert:obj3 == obj3.
+t assert:(obj3 ~= obj4) not.
+t assert:(obj3 ~= obj3) not. 
+t assert:obj3 ~~ obj4.
+t assert:(obj3 ~~ obj3) not.
+
+t assert:(obj1 = nil) not.
+t assert:(obj1 == nil) not.
+t assert:obj1 ~= nil.
+t assert:obj1 ~~ nil.
+
+"///////////////////"
+
+t startTest:'enclose, enclose:'.
+
+obj := NSObject alloc init autorelease.
+
+t assert:(obj enclose isEqual:{obj}).
+t assert:(6 enclose isEqual:{6}).
+
+t assert:((obj enclose:5) isEqual:{obj,obj,obj,obj,obj}).
+t assert:((99 enclose:5) isEqual:{99, 99, 99, 99, 99}).
+t assertError:[7 enclose:nil].
+t assertError:[7 enclose:'toto'].
+
+enclosure := obj enclose:2.3.
+t assert:(enclosure isKindOfClass:Array).
+t assert:enclosure count = 2.
+t assert:(enclosure at:0) == obj.
+t assert:(enclosure at:1) == obj.
+t assertError:[obj enclose:Array maxCount + 1].
+t assertError:[obj enclose:-1].
+
+
+"///////////////////"
+
+t startTest:'printString'.
+
+obj := NSObject alloc init autorelease.
+
+t assert:(obj printString isKindOfClass:NSString).
+t assert:(obj class printString = 'NSObject').
+t assert:(obj class classOrMetaclass printString = 'NSObject (meta)'). 
+
+"/////////////////////////////////// FSNSString ///////////////////////////////////"
+t startCategory:'FSNSString'.
+
+"///////////////////"
+
+t startTest:'Literal test'.
+t assert:('foo' isKindOfClass:NSString) & ('foo''bar' isKindOfClass:NSString). 
+
+"///////////////////"
+
+t startTest:'ObjC mapping'.
+
+r1 := 'hello' cString.
+r2 := NSString stringWithCString:'guys'.
+
+t assert:(r1 isKindOfClass:NSString) & (r2 isKindOfClass:NSString) & (r1 = 'hello') & (r2 = 'guys'). 
+
+"///////////////////"
+
+t startTest:'asArray'.
+t assert:('hello' asArray isEqual:{'h', 'e', 'l', 'l', 'o'}).
+"This does not test for composed sequences. We should add that."
+
+"///////////////////"
+
+t startTest:'asArrayOfCharacters'.
+t assert:('hello' asArrayOfCharacters isEqual:{'h', 'e', 'l', 'l', 'o'}).
+
+"///////////////////"
+
+t startTest:'asBlock'.
+
+t assert:('[sys]' asBlock value isKindOfClass:System) & ('[sys]' asBlock value ~= sys) & ('[sys]' asBlock value ~= '[sys]' asBlock value).
+
+bl := [:a| ('[' ++ ((a iota+1) @printString \ [:x :y| x ++ '. ' ++ y]) ++ ']') asBlock value].
+
+t assert:((bl value:@ 30 iota +1) isEqual: 30 iota +1).  
+
+"///////////////////"
+
+t startTest:'asBlockOnError:'.
+
+t assert:(('[sys]' asBlockOnError:[0]) value isKindOfClass:System) & (('[sys]' asBlockOnError:[0]) value ~= sys) & (('[sys]' asBlockOnError:[0]) value ~= ('[sys]' asBlockOnError:[0]) value).
+
+bl := [:a| (('[' ++ ((a iota+1) @printString \ [:x :y| x ++ '. ' ++ y]) ++ ']') asBlockOnError:[0]) value].
+
+t assert:((bl value:@ 30 iota +1) isEqual: 30 iota +1).  
+
+t assert:(('[+]' asBlockOnError:[:msg :start :end | {msg,start,end}]) isEqual:{'syntax error: symbol "+" not valid here', 
+1, 2}).
+
+result := ['[7]' asBlockOnError:4] onException:[:e| e].
+
+t assert:(result isKindOfClass:NSException).
+
+"///////////////////"
+
+t startTest:'asClass'.
+t assert:'Number' asClass == Number & ('ThisClassDoesNotExistsxxx876470' asClass == nil).
+
+"///////////////////"
+
+t startTest:'asDate'.
+
+date1 := '1999-03-14 06:24:12 +0000' asDate.
+date2 := '1999-03-15' asDate.
+
+t assert:(date1 isKindOfClass:NSDate) & (date2 isKindOfClass:NSDate) & ((date1 max:date2) == date2).
+
+"///////////////////"
+
+t startTest:'asMutableString'.
+
+result := 'I love Aurelie' asMutableString.
+result appendString:' !'. 
+
+t assert:(result isKindOfClass:NSMutableString) & (result = 'I love Aurelie !').
+
+"///////////////////"
+
+t startTest:'at:'.
+
+i  := {1,2,true}.
+i2 := {2<>6, false, false, false, false, false, false, false, false, false, false, false}.
+s := 'hello world'.
+r1 := s at:0.
+r2 := s at:4.
+r3 := s at:s length iota.
+r4 := s at:{0,0,6,7,8}.
+r5 := s at:{}.
+r6 := [s at:i] onException:[:e|e].
+i removeAt:2.
+r7 := s at:i.
+r8 := [s at:'foo'] onException:[:e|e].
+r9 := s at:{true, false, false, false, false, false, false, true, true, true, false}.
+r10 := [s at:[s at:i2]] onException:[:e|e].
+i2 removeAt:0.
+r11 := s at:i2.
+r12 := [s at:-1] onException:[:e|e].
+r13 := [s at:11] onException:[:e|e].
+r14 := [s at:2.1] onException:[:e|e].
+
+t assert: r1 ='h' & (r2 = 'o') & (r3 = 'hello world') & (r4 = 'hhwor') & (r5 = '') & (r6 isKindOfClass:NSException) & (r7 = 'el') 
+          & (r8 isKindOfClass:NSException) & (r9 = 'horl') & (r10 isKindOfClass:NSException) & (r11 = '') 
+          & (r12 isKindOfClass:NSException) & (r13 isKindOfClass:NSException) & (r14 isKindOfClass:NSException).
+
+"///////////////////"
+
+t startTest:'clone'.
+
+s := 'hi man'.
+result := s clone. 
+
+t assert:(s isEqual:result).
+
+"///////////////////"
+
+t startTest:'max:, min:'.
+
+s1 := 'hi man'.
+s2 := 'hi girl'.
+
+r1  := s1 max:s2.
+r2  := s1 min:s2.
+r3  := s2 max:s1.
+r4  := s2 min:s1.
+r5  := s1 max:s1.
+r6  := s1 min:s1.
+
+t assert: (r1 == s1) & (r2 == s2) & (r3 == s1) & (r4 == s2) & (r5 == s1) & (r6 == s1).  
+
+t assertError:[s1 max:nil].
+t assertError:[s1 min:nil].
+t assertError:[s1 max:4].
+t assertError:[s1 min:4].
+
+"///////////////////"
+
+t startTest:'++'.
+
+s1 := 'hello'.
+s2 := ' world'.
+
+r1 := s1 ++ s2.
+r2 := s1 ++ s1.
+r3 := 'Did you said ''' ++ s1 ++ ''' ?'.
+r4 := s1 ++ 8 ++ [99] ++ (5<>100).
+
+t assert:(r1 = 'hello world') & ((r2 = 'hellohello') and:[r3 = 'Did you said ''hello'' ?']) & (r4 = 'hello8[99](5<>100)') .
+
+"///////////////////"
+
+t startTest:'>, >=, <, <=, ='.
+
+s1 := 'hello'.
+s2 := 'hello world'.
+
+t assert:(s1 > s2) not.
+t assert:(s1 > s1) not.
+t assert:(s1 > s1 clone) not.
+t assertError:[s1 > nil].
+t assertError:[s1 > 5].
+
+t assert:s1 < s2.
+t assert:(s1 < s1) not.
+t assert:(s1 < s1 clone) not.
+t assertError:[s1 < nil].
+t assertError:[s1 < 5].
+
+t assert:(s1 = s2) not.
+t assert:s1 = s1.
+t assert:s1 = s1 clone.
+t assert:(s1 = nil) not.
+t assert:(s1 = 5) not.
+
+t assert:(s1 >= s2) not.
+t assert:s1 >= s1.
+t assert:s1 >= 'hello'.
+t assertError:[s1 >= nil].
+t assertError:[s1 >= 5].
+
+t assert:s1 <= s2.
+t assert:s1 <= s1.
+t assert:s1 <= 'hello'.
+t assertError:[s1 <= nil].
+t assertError:[s1 <= 5].
+
+"///////////////////"
+
+t startTest:'printString'.
+
+t assert:'hello' printString = '''hello'''.
+t assert:'hello' printString printString = '''''hello'''''.
+
+"///////////////////"
+
+t startTest:'reverse'.
+
+t assert:'hello' reverse = 'olleh'.
+t assert:'' reverse = ''.
+
+"///////////////////"
+
+t startTest:'size'.
+
+t assert:'hello' size = 5.
+t assert:'' size = 0.
+
+"///////////////////"
+
+t startTest:'archiving'.
+
+repositoryExists ifFalse:
+[
+  t addComment:'F-SCRIPT repository does not exist, so I bypass this test.'
+]
+ifTrue:
+[
+  [
+    'Hello guys' save:archivePath.
+    loaded := sys load:archivePath.
+    t assert:loaded = 'Hello guys'.
+  ]  
+  onException: "We check for exception because load: or save: may raise"
+  [:e| 
+    t addComment:e reason. 
+    t assert:false
+  ].
+].
+
+"/////////////////////////////////// FSNSMutableString ///////////////////////////////////"
+t startCategory:'FSNSMutableString'.
+
+"///////////////////"
+
+t startTest:'clone'.
+t assert:('foo' clone isKindOfClass:NSMutableString) & ('foo' clone = 'foo'). 
+
+"///////////////////"
+
+t startTest:'insert:at:'.
+
+s := 'hello' asMutableString.
+
+s insert:'pop' at:0.
+s insert:'pop' at:1.
+s insert:'pop' at:11.
+
+t assert:s = 'ppopophellopop'. 
+t assertError:[s insert:'pop' at:1.2].
+t assertError:[s insert:'pop' at:-1].
+t assertError:[s insert:'pop' at:15].
+t assertError:[s insert:'pop' at:false].
+t assertError:[s insert:'pop' at:nil].
+t assertError:[s insert:5 at:1].
+t assertError:[s insert:nil at:1].
+
+"///////////////////"
+
+t startTest:'setValue'.
+
+s := 'hello' asMutableString.
+t assert:s = 'hello'.
+s setValue:'hi'.
+t assert:s = 'hi'.
+s setValue:'foo' asMutableString.
+t assert:s = 'foo'.
+s setValue:(NSString stringWithString:'bar' asMutableString).
+t assert:s = 'bar'.
+t assertError:[s setValue:9].
+
+"///////////////////"
+
+t startTest:'archiving'.
+
+repositoryExists ifFalse:
+[
+  t addComment:'F-SCRIPT repository does not exist, so I bypass this test.'
+]
+ifTrue:
+[
+  [
+    'Hello guys' asMutableString save:archivePath.
+    loaded := sys load:archivePath.
+    t assert:(loaded isKindOfClass:NSMutableString) & (loaded = 'Hello guys').
+  ]  
+  onException: "We check for exception because load: or save: may raise"
+  [:e| 
+    t addComment:e reason. 
+    t assert:false
+  ].
+].
+
+"/////////////////////////////////// FSNSNumber /////////////////////////////////////"
+t startCategory:'FSNSNumber'.
+
+"/////////////////// fsmap"
+t startTest:'fsmap'.
+
+t assert:((NSNumber numberWithDouble:3.14) fsmap = 3.14) & ((NSNumber numberWithUnsignedShort:78) fsmap = 78).
+
+
+"/////////////////////////////////// System /////////////////////////////////////"
+t startCategory:'System'.
+
+"/////////////////// beep"
+t startTest:'beep'.
+
+System builtWithAppKit ifTrue:
+[
+  sys beep.
+]
+ifFalse:
+[
+  t addComment:'No support for AppKit in this version of F-Script, so I bypass this test.'.
+].
+
+"/////////////////// blockFromString:"
+t startTest:'blockFromString:'.
+
+_aTopLevelVariable := 4.
+bl := sys blockFromString:'[*c :a :b| a + b + c + _aTopLevelVariable]'.
+bl bind:'c' to:1.
+ 
+t assert:(bl value:2 value:3) = 10.
+          
+"/////////////////// blockFromString:onError: "
+t startTest:'blockFromString:onError:'.
+
+bl := sys blockFromString:'[*c *d :a :b| a + b + c + d + _aTopLevelVariable]' onError:[9999].
+bl bind:'c' to:1.
+bl bind:'d' to:10. 
+
+t assert:((bl value:2 value:3) = 20).
+
+r1 := sys blockFromString:'[*c *d :arg1 :arg1| a + b + c + d + _aTopLevelVariable]' 
+                  onError:[:errorStr :first :last| {errorStr, first, last}].
+
+t assert:(r1 isKindOfClass:Array) & (r1 isEqual:{'syntax error: Name arg1 already used in this block',14,18}). 
+
+"/////////////////// clone"
+t startTest:'clone'.
+
+sys2 := sys clone.
+
+t assert:(sys2 isKindOfClass:System).
+
+"/////////////////// enableJava"
+t startTest:'enableJava'.
+
+System builtWithJavaVMFramework ifTrue:
+[
+  sys enableJava.
+  v := 'java.util.Vector' asClass new.
+  v addElement:7.
+  v addElement:'hello'.
+  t assert:((v elementAt:0) = 7) & ((v elementAt:1) = 'hello') & (v size = 2)
+]
+ifFalse:
+[
+  t addComment:' No support for the JavaVMFramework in this version of F-Script, so I bypass theSystem -enableJava test. '.
+].
+
+
+"/////////////////// userName, fullUserName, homeDirectory, homeDirectoryForUser:"
+t startTest:'userName, fullUserName, homeDirectory, homeDirectoryForUser:'.
+
+name  := sys fullUserName.
+name2 := sys userName.
+home  := sys homeDirectory.
+home2 := sys homeDirectoryForUser:name.
+home3 := sys homeDirectoryForUser:name2.
+home4 := [sys homeDirectoryForUser:nil] onException:[:e| e].
+home5 := [sys homeDirectoryForUser:7] onException:[:e| e].
+
+t assert:(name isKindOfClass:NSMutableString) & (name length > 0) & (name2 isKindOfClass:NSMutableString) & (name2 length > 0) & (home = home2) & (home isKindOfClass:NSMutableString) & (home = home2) & (home4 isKindOfClass:NSException) & (home5 isKindOfClass:NSException).
+
+"/////////////////// installTutorial"
+t startTest:'installTutorial'.
+
+sys installTutorial.
+
+t assert:(F isKindOfClass:Array) & ((F @ isKindOfClass:Flight) \ #&) & (A isKindOfClass:Array) & ((A @ isKindOfClass:Airplane) \ #&) & (P isKindOfClass:Array) & ((P @ isKindOfClass:Pilot) \ #&).
+
+"/////////////////// load:"
+t startTest:'load:'.
+
+_path :=  sys homeDirectory++'/_fscripttest'. // _path must be defined at the top level (_path is used to test the loading of a block, to see if it is attached to the top level symbol table)
+
+(NSFileManager defaultManager fileExistsAtPath:_path) ifTrue:
+[
+  t addComment:' Test file used by for the test of System -load:  already exist (strange !). I bypass the test. '
+]
+ifFalse:
+[
+  a := {4<>600,Range location:6 length:99,{1,'toto',{{}}},12,true,false,10 iota,{},{true,true,true,false},[:a :b| a+b. _path]}.
+  a save:_path.
+  
+  // Normal use
+  a2 := sys load:_path.
+  NSFileManager defaultManager removeFileAtPath:_path handler:nil.
+  t assert:(a[9 iota] isEqual:a2[9 iota]) & ((a2[9] value:1 value:2) = _path).
+  
+  // The file no more exists
+  r := [sys load:_path] onException:[:e| e].
+  t assert:(r isKindOfClass:NSException).
+  
+  // The file is no more readable (permission modified)
+  // todo
+  
+  // The file is not a valid archive
+  // todo
+].
+
+
+"/////////////////// loadSpace: & saveSpace:"
+
+// Can't test it in a block due to the semantic of loadSpace:. Should be tested manualy (see the sample script in the "manual tests" section)  
+
+
+"/////////////////// log:"
+
+sys log:'ktest: testing the -log: method on class System'.
+sys log:7.
+
+"/////////////////// identifiers"
+t startTest:'identifiers'.
+
+r := sys identifiers.
+
+t assert:(r ! 'sys' ~= r count). // verify that the identifier 'sys' is defined
+
+( sys blockFromString:@(('[' ++ @r) @ ++ ']') ) @value.   // evaluate all the identifiers 
+
+"/////////////////////////////////// DO support /////////////////////////////////////"
+
+doTest := 
+[:doServerPath :do1Name :do2Name| (doServerPath == nil) ifTrue:
+  [
+    t addComment:'DO server application not available. I bypass this test.'.
+  ] 
+  ifFalse:
+  [
+    t startTest:'Basic support'.
+    appLaunched := NSWorkspace sharedWorkspace launchApplication:doServerPath. 
+    "Note that the intent of this instruction is not to lauch the DO server, but just to check if it is already
+    running. The real launch happens at the begining of ktest, in order to give time to the DO server to vend
+    its objects."
+    appLaunched ifFalse:
+    [
+      t addComment:'For an unknown reason, I am unable to launch the DO server application.'
+      t assert:0. 
+    ]
+    ifTrue:
+    [
+      |l enclosure pa ps pn|
+    
+      p1 := do1Name connect.
+      p2 := do2Name connect.
+      
+      t assert:p1 = 'hello'.
+      t assert:p1 isProxy not. "Because, by default, NSStrings are passed by value"
+      t assert:(nil == p2) not.
+      t assert:p2 isProxy.
+      
+      t assert:p2 getValue = 0.
+      p2 incr. p2 incr. p2 incr.
+      t assert:p2 getValue = 3.
+      
+      t assert:(p2 echoInt:7867) = 7867.
+      t assertError:[p2 echoInt:'foo'].
+      
+      t assertError:[p2 ___thisMethodDoesNotExists___].
+      
+      p2 perform:#value: on:[:arg| l := arg] with:'good morning'. "test callback"
+      t assert:l = 'good morning'.
+      
+      "//////////////////"
+      t startTest:'-classOrMetaclass, +classOrMetaclass'.
+      t assert:(t testFSNSDistantObjectClassOrMetaclass:p2).
+      
+      "///////////////////"
+      t startTest:'=, ~=' .
+      
+      localDOCustom := DOCustom alloc init.
+      localDOCustom setValue:9.
+      p2 setValue:9.
+      
+      t assert:p2 = localDOCustom.
+      t assert:(p2 ~= localDOCustom) not.
+      t assert:localDOCustom = p2.
+      t assert:(localDOCustom ~= p2) not.
+      
+      p2 setValue:10.
+      
+      t assert:(p2 = localDOCustom) not.
+      t assert:p2 ~= localDOCustom.
+      t assert:(localDOCustom = p2) not.
+      t assert:localDOCustom ~= p2.
+      
+      "///////////////////"
+      t startTest:'==, ~~' .
+      
+      t assert:p2 == p2. 
+      t assert:(p2 ~~ p2) not.
+      t assert:(p2 == 8) not.
+      t assert:p2 ~~ 8.
+      t assert:(p2 == nil) not.
+      t assert:(nil == p2) not.
+      t assert:p2 ~~ nil.
+      
+      "///////////////////"
+      t startTest:'enclose'.
+  
+      enclosure := p2 enclose.
+      t assert:(enclosure isKindOfClass:Array).
+      t assert:(enclosure at:0) == p2.
+      
+      "///////////////////"
+      t startTest:'enclose:'.
+  
+      enclosure := p2 enclose:3.
+      t assert:(enclosure isKindOfClass:Array).
+      t assert:enclosure count = 3.
+      t assert:(enclosure at:0) == p2.
+      t assert:(enclosure at:1) == p2.
+      t assert:(enclosure at:2) == p2.
+  
+      enclosure := p2 enclose:2.3.
+      t assert:(enclosure isKindOfClass:Array).
+      t assert:enclosure count = 2.
+      t assert:(enclosure at:0) == p2.
+      t assert:(enclosure at:1) == p2.
+  
+      t assertError:[p2 enclose:Array maxCount + 1].
+      t assertError:[p2 enclose:-1].
+      t assertError:[p2 enclose:nil].
+      t assertError:[p2 enclose:'hello'].
+  
+      "///////////////////"
+      t startTest:'printString'.
+      
+      t assert:p2 printString = ('a proxy for ' ++ p2 description).   
+  
+      "///////////////////"
+      t startTest:'byref'.
+      
+      pa := p2 getNSArrayByRef.
+      t assert:pa isProxy.
+      t assert:(pa isKindOfClass:NSArray).
+      
+      p2 quit.
+    ]
+  ]
+].
+
+FSTest1DOServerPath := NSBundle mainBundle pathForResource:'FSTest1' ofType:'app'.
+FSTest2DOServerPath := NSBundle mainBundle pathForResource:'FSTest2' ofType:'app'.
+
+t startCategory:'DO support with DOserver not linked to FScriptFramework'.
+doTest value:FSTest1DOServerPath value:'FSTest1_o1' value:'FSTest1_o2'.
+
+t startCategory:'DO support with DOserver linked to FScriptFramework'.
+doTest value:FSTest2DOServerPath value:'FSTest2_o1' value:'FSTest2_o2'.
+
+"////////////////////////////////////////////////////////////////////////"
+
+t finish.
+t report.
+]
+
+
+

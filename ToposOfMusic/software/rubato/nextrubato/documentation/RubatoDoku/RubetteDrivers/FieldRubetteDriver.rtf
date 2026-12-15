@@ -1,0 +1,983 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13360
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 FieldRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 MathRubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 Supplies the global performance score to the Mathematica Kernel and receives a corresponding physical score which is calculated according to the settings and field modifications specified by the user. The derived fields from the performance score and the modifications made by the user can be displayed in a field view panel. The user can choose between one, two or three dimensional sights and also determines the axis to be shown. \
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b axis1Menu
+\b0 ;\
+id 
+\b axis2Menu
+\b0 ;\
+id 
+\b axis3Menu
+\b0 ;\
+id 
+\b dimensionMenu
+\b0 ;\
+id 
+\b viewSelectionMatrix
+\b0 ;\
+id 
+\b colourSwitch
+\b0 ;\
+id 
+\b fieldSwitch
+\b0 ;\
+id 
+\b kernelSwitch
+\b0 ;\
+id 
+\b curvesSwitch
+\b0 ;\
+id 
+\b viewSelectionField
+\b0 ;\
+id 
+\b myFieldEditorPanel
+\b0 ;\
+id 
+\b myFieldViewPanel
+\b0 ;\
+id 
+\b myIntegratorPanel
+\b0 ;\
+id 
+\b myPerformancePrefsPanel
+\b0 ;\
+id 
+\b myGraphicPrefsPanel
+\b0 ;\
+id 
+\b performanceScore
+\b0 ;\
+id 
+\b myPhysicalScoreText
+\b0 ;\
+int 
+\b dimension
+\b0 ;\
+int 
+\b axis1Tag
+\b0 ;\
+int 
+\b axis2Tag
+\b0 ;\
+int 
+\b axis3Tag
+\b0 ;\
+int 
+\b switches
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 axis1Menu	Pop up menu for the first field view axis. Tag (1¼6) of the selected menu cell determines the selected parameter (E, H, L, D, G, C).\
+
+\fs16 \
+
+\fs28 axis2Menu	Pop up menu for the second field view axis. Tag (1¼6) of the selected menu cell determines the selected parameter (E, H, L, D, G, C).\
+
+\fs16 \
+
+\fs28 axis3Menu	Pop up menu for the third field view axis. Tag (1¼6) of the selected menu cell determines the selected parameter (E, H, L, D, G, C).\
+
+\fs16 \
+
+\fs28 dimensionMenu	Pop up menu for the selection of the number of dimensions for the field view. Tag of the selected menu cell equals dimension (1¼3).\
+
+\fs16 \
+
+\fs28 viewSelectionMatrix	
+\b id
+\b0  of the Matrix object containing the switches.\
+
+\fs16 \
+
+\fs28 colourSwitch	Switch object determines if colour is shown in the field view.\
+
+\fs16 \
+
+\fs28 fieldSwitch	Switch object determines if field is shown in the field view.\
+
+\fs16 \
+
+\fs28 kernelSwitch	Switch object determines if kernel is shown in the field view.\
+
+\fs16 \
+
+\fs28 curvesSwitch	Switch object determines if curves are shown in the field view.\
+
+\fs16 \
+
+\fs28 viewSelectionField	Reflects the view selection string. Obsolete.\
+
+\fs16 \
+
+\fs28 myFieldEditorPanel	
+\b id
+\b0  of the Field Editor Panel.\
+
+\fs16 \
+
+\fs28 myFieldViewPanel	
+\b id
+\b0  of the Field View Panel.\
+
+\fs16 \
+
+\fs28 myIntegratorPanel	
+\b id
+\b0  of the field Integrator Panel.\
+
+\fs16 \
+
+\fs28 myPerformancePrefsPanel	
+\b id
+\b0  of the Performance Preferences Panel.\
+
+\fs16 \
+
+\fs28 myGraphicPrefsPanel	
+\b id
+\b0  of the Graphic Preferences Panel.\
+
+\fs16 \
+
+\fs28 performanceScore	The global performance score predicate.\
+
+\fs16 \
+
+\fs28 myPhysicalScoreText	Text object containing the current physical score data as text.\
+
+\fs16 \
+
+\fs28 dimension	Number of dimensions to be shown in the field view.\
+
+\fs16 \
+
+\fs28 axis1Tag	Selected parameter for the first axis (1¼6 corr. E¼C).\
+
+\fs16 \
+
+\fs28 axis2Tag	Selected parameter for the second axis (1¼6).\
+
+\fs16 \
+
+\fs28 axis3Tag	Selected parameter for the third axis (1¼6).\
+
+\fs16 \
+
+\fs28 switches	Bit field reflecting the states of the colour, field, kernel and curves switches.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  insertCustomMenuCells\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	+ rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	+ nibFileName\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  readCustomData\
+	
+\f1 -
+\f0  writeCustomData\
+
+\fs16 \
+
+\fs28 Setting Rubette's preferences	
+\f1 -
+\f0  setAxis:\
+	
+\f1 -
+\f0  setDimensions:\
+	
+\f1 -
+\f0  setSwitches:\
+
+\fs16 \
+
+\fs28 Managing OTPalette communication\
+	
+\f1 -
+\f0  writeCustomMathStream:\
+	
+\f1 -
+\f0  sendViewSelection:\
+
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  hideWindow:\
+	
+\f1 -
+\f0  showWindow:\
+	
+\f1 -
+\f0  showGraphicPrefs:\
+	
+\f1 -
+\f0  showIntegrator:\
+	
+\f1 -
+\f0  showPerformancePrefs:\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 nibFileName\
+
+\f0\b0\fi-760\li3240 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "FieldRubette.nib".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b nibFileName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "Field".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version of the FieldRubette as string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteVersion (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 customAwakeFromNib\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Calls ± setDimensions with nil. Restores the window frames of 
+\i myFieldViewPanel
+\i0  and 
+\i myFieldEditorPanel
+\i0  and sends them the 
+\b ± setBecomeKeyOnlyIfNeeded:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\b ± performClose:
+\b0  message to the FieldRubette's custom panels 
+\i myFieldEditorPanel
+\i0 , 
+\i myFieldViewPanel, myGraphicPrefsPanel
+\i0 , 
+\i myIntegratorPanel
+\i0 , 
+\i myPerformancePrefsPanel
+\i0  and frees them.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hideWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b hideWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method and sends an 
+\b ± orderOut:
+\b0  message to 
+\i myFieldEditorPanel
+\i0 , 
+\i myFieldViewPanel, myGraphicPrefsPanel
+\i0 , 
+\i myIntegratorPanel
+\i0 , 
+\i myPerformancePrefsPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method. It sets up the FieldRubette's custom menu cells and their action methods as follows:\
+
+\fs16 \
+
+\pard\tx6020\tx8860\tx11760\f2\b\fs28\li2480\fc1\cf1 Menu Cell's name	Action method	Key Equivalent	Target\
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªField View¼º	orderFront:	0	myFieldViewPanel\
+ªField Editor¼º	orderFront:	0	myFieldEditorPanel\
+ªGraphic Preferences¼º	showGraphicPrefs:	0	self\
+ªIntegrator¼º	showIntegrator:	0	self\
+ªPerformance Pref¼º	showPerformancePrefs:	0	self\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells (RubetteDriver
+{{\NeXTHelpLink5124 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -insertCustomMenuCells;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± addItem:action:keyEquivalent: (Menu), ± setTarget: (ActionCell)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Gets the global performance score predicate from the manager's rubetteList and the copies FieldRubette's physical score predicate value to 
+\i myPhysicalScoreText
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b readRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 sendViewSelection:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b sendViewSelection:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method.\
+
+\fs16 \
+
+\fs28 If the selected combination of preferences for the drawing of the calculated field is executable, a command string of the form\
+
+\fs16 \
+
+\f3\fs20 	"ViewSelection=\{", \
+	    tagoli,\
+	    ", ",\
+	    axis1Tag,\
+	    ", ",\
+	    axis2Tag,\
+	    ", ",\
+	    axis3Tag,\
+	    "\}\\n"\
+
+\f0\fs16 \
+
+\fs28 is sent to the Mathematica Kernel through 
+\i myInputMathProcessor
+\i0 . Else the method displays an alert panel to the user, informing her of the impossibility to draw the current view selection, together with a request to make a new view selection. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setAxis:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setAxis:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method for the axis popup menus.\
+
+\fs16 \
+
+\fs28 If 
+\i sender
+\i0  responds to 
+\b ± selectedCell
+\b0 , enables all menu cells of 
+\i axis2Menu
+\i0  and 
+\i axis3Menu
+\i0 , determines whether sender is the item list of 
+\i axis1Menu
+\i0 , 
+\i axis2Menu
+\i0  or 
+\i axis3Menu
+\i0  and sets the corresponding 
+\i axis
+\i0 n
+\i Tag
+\i0  to the tag of the 
+\i sender's
+\i0  selected cell. Then it handles disabling of the menu cells of 
+\i axis2Menu
+\i0  and 
+\i axis3Menu
+\i0 .\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	DIRTY IMPLEMENTATION.\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDimensions:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDimensions:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method for the dimension popup menu.\
+
+\fs16 \
+
+\fs28 If 
+\i sender
+\i0  responds to 
+\b ± selectedCell
+\b0 , sets the 
+\i dimension
+\i0  to the tag value of 
+\i sender's
+\i0  selected cell. Disables and enables the axis menus and field, kernel, curves and colour switches, depending on the selected dimension. Sends a 
+\b ± setSwitches:
+\b0  message to 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .
+\fs16 \
+\
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b setSwitches:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setSwitches:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setSwitches:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method.\
+
+\fs16 \
+
+\fs28 Sets or clears bits in the 
+\i switches
+\i0  variable, according to the state of the field, kernel, curves and colour switches. The bit masks are:\
+
+\fs16 \
+
+\f3\fs20 #define COLOUR_MASK  4\
+#define FIELD_MASK   8\
+#define CURVES_MASK 16\
+#define KERNEL_MASK 32\
+
+\f0\fs16 \
+
+\fs28 This method should be called before the state of the switches is retrieved from the switches variable or after any of the switches changed state. Thus it should be the action for the  field, kernel, curves and colour switches. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showGraphicPrefs:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showGraphicPrefs:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myGraphicPrefsPanel
+\i0 .  If 
+\i myGraphicPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showIntegrator:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showIntegrator:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myIntegratorPanel
+\i0 .  If 
+\i myIntegratorPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± setBecomeKeyOnlyIfNeeded:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showPerformancePrefs:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showPerformancePrefs:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myPerformancePrefsPanel
+\i0 .  If 
+\i myPerformancePrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± setBecomeKeyOnlyIfNeeded:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method. Sends a 
+\b ± orderFront:
+\b0  message to 
+\i myFieldViewPanel
+\i0  and 
+\i myIntegratorPanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hideWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the text of 
+\i myPhysicalScoreText
+\i0  to the FieldRubette's physical score predicate. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b writeRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomMathStream:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomMathStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the value of the global performance score predicate to 
+\i stream
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomMathStream: (MathRubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

@@ -1,0 +1,377 @@
+{\rtf0\ansi\paperw16228 \paperh18648 \margl-907 \margr0 \margt0 \margb0 {\fonttbl\f0\fswiss Helvetica;\f1\froman Times;\f2\fmodern Courier;\f3\ftech Symbol;}
+{\stylesheet
+{\s0 \li1360 \fi0 \ri1007 \ql   AdoptedProtocols;}
+{\s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250   Body;}
+{\s2 \li2494 \fi0 \ri1007 \ql \tx2872 \tx3250 \tx3642   BodyIndented;}
+{\s3 \li2494 \fi-378 \ri1007 \ql \tx2494 \tx2872 \tx3250   BulletLong;}
+{\s4 \li2494 \fi-378 \ri1007 \ql   BulletShort;}
+{\s5 \li1360 \fi0 \ri1007 \ql   ClassDescription;}
+{\s6 \li1360 \fi0 \ri1007 \ql   ClassMethods;}
+{\s7 \li2116 \fi0 \ri1007 \ql   ClassName;}
+{\s8 \li2494 \fi0 \ri1007 \ql   CodeExamp;}
+{\s9 \li2872 \fi0 \ri1007 \ql   CodeExamp2;}
+{\s10 \li4888 \fi-2771 \ri1007 \ql \tx4888   ConformsTo;}
+{\s11 \li4888 \fi-2771 \ri1007 \ql   DeclaredIn;}
+{\s12 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180   FirstVar/TypeLine1;}
+{\s13 \li0 \fi0 \ri0 \ql \tx-25 \tx8290 \tx9172   Footer;}
+{\s14 \li1360 \fi0 \ri1007 \ql   Heading;}
+{\s15 \li4888 \fi-2771 \ri1007 \ql \tx4888   InheritsFrom;}
+{\s16 \li1360 \fi0 \ri1007 \ql   InstanceMethods;}
+{\s17 \li2116 \fi0 \ri1007 \ql \tx2872   InstanceVar;}
+{\s18 \li1360 \fi0 \ri1007 \ql   InstanceVarHead;}
+{\s19 \li3250 \fi-756 \ri1007 \ql   MethodDesc;}
+{\s20 \li2494 \fi-378 \ri1007 \ql \tx7156   MethodHead;}
+{\s21 \li2494 \fi-378 \ri1007 \ql   MethodHeadFirst;}
+{\s22 \li1360 \fi0 \ri1007 \ql   MethodsImp...;}
+{\s23 \li1360 \fi0 \ri1007 \ql   MethodTypes;}
+{\s24 \li2116 \fi0 \ri1007 \ql   Note;}
+{\s25 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250   SeeAlso;}
+{\s26 \li2116 \fi0 \ri1007 \ql   SubHeading;}
+{\s27 \li2494 \fi0 \ri1007 \ql \tx6148 \tx10180   TableBody1;}
+{\s28 \li6148 \fi-3654 \ri1007 \ql \tx6148 \tx10432   TableBody2;}
+{\s29 \li2494 \fi0 \ri1007 \ql \tx6148 \tx10180   TableHead;}
+{\s30 \li6652 \fi-503 \ri1007 \ql \tx9676 \tx10180   Var/Type;}
+{\s31 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180   Var/TypeLine1;}
+{\s32 \li2116 \fi-2015 \ri1007 \ql \tx806 \tx2116   Warning;}
+}
+\li0 \fi0 \ri0 \ql \sb0 \f1 \fs24 
+Release 0.9 Beta  Copyright \f3 \'e3\f1 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \f1 \fs28 \fs16 \
+\fs28 \
+\fs16 \
+\fs28 \fs16 \fs28 \
+\fs16 \
+\fs28 \pard \s7 \li2116 \fi0 \ri1007 \ql \f0 \b \fs56 PredicateInspector\
+\pard \s15 \li4888 \fi-2771 \ri1007 \ql \tx4888 \f1 \b0 \fs28 \fs16 \
+\
+\
+\
+\
+\
+\fs28 \f0 \b \fs28 Inherits From:	\b0 \fs28 \f1 Object\
+\fs16 \
+\fs28 \s11 \fi-2771 \fs16 \fs28 \f0 \b \fs28 Declared In:\b0 \fs28 \f1	\
+\fs16 \
+\fs28 \pard \s5 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\fs36 Class Description\
+\fs16 \
+\fs36 \pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \f1 \b0 \fs28 \fs16 \fs28 No Description.\
+\fs16 \
+\fs28 \pard \s18 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\fs36 Instance Variables\
+\fs16 \
+\fs36 \pard \s17 \li2116 \fi0 \ri1007 \ql \tx2872 \f1 \b0 \fs28 id \b manager\b0 ;\
+id \b selected\b0 ;\
+id \b patient\b0 ;\
+id \b savedPatient\b0 ;\
+BOOL \b patientChanged\b0 ;\
+BOOL \b patientEdited\b0 ;\
+BOOL \b inspectorChanged\b0 ;\
+BOOL \b patientNew\b0 ;\
+BOOL \b isAwake\b0 ;\
+id \b inspectorPanel\b0 ;\
+id \b valueInspector\b0 ;\
+id \b inspectorBox\b0 ;\
+id \b typeMenu\b0 ;\
+int \b typeTag\b0 ;\
+id \b nameField\b0 ;\
+id \b typeField\b0 ;\
+id \b insertButton\b0 ;\
+id \b removeButton\b0 ;\
+id \b loadedButton\b0 ;\
+id \b revertButton\b0 ;\
+\pard \s12 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180 \fs16 \
+\
+\
+\fs28 manager	No description.\
+\fs16 \
+\fs28 selected	No description.\
+\fs16 \
+\fs28 patient	No description.\
+\fs16 \
+\fs28 savedPatient	No description.\
+\fs16 \
+\fs28 patientChanged	No description.\
+\fs16 \
+\fs28 patientEdited	No description.\
+\fs16 \
+\fs28 inspectorChanged	No description.\
+\fs16 \
+\fs28 patientNew	No description.\
+\fs16 \
+\fs28 isAwake	No description.\
+\fs16 \
+\fs28 inspectorPanel	No description.\
+\fs16 \
+\fs28 valueInspector	No description.\
+\fs16 \
+\fs28 inspectorBox	No description.\
+\fs16 \
+\fs28 typeMenu	No description.\
+\fs16 \
+\fs28 typeTag	No description.\
+\fs16 \
+\fs28 nameField	No description.\
+\fs16 \
+\fs28 typeField	No description.\
+\fs16 \
+\fs28 insertButton	No description.\
+\fs16 \
+\fs28 removeButton	No description.\
+\fs16 \
+\fs28 loadedButton	No description.\
+\fs16 \
+\fs28 revertButton	No description.\
+\fs16 \
+\pard \s23 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\
+\fs36 Method Types\
+\fs16 \
+\fs36 \pard \s31 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180 \f1 \b0 \fs28 \fs16 \fs28 	{\f3 -} addPredicate:\
+	{\f3 -} awakeFromNib\
+	{\f3 -} changeIt\
+	{\f3 -} deselect:\
+	{\f3 -} displayPredicate:\
+	{\f3 -} doCanChangeType:\
+	{\f3 -} doChangeType:\
+	{\f3 -} loadDefaultInspector\
+	{\f3 -} manager\
+	{\f3 -} newPredicate:\
+	{\f3 -} patient\
+	{\f3 -} removePredicate:\
+	{\f3 -} revert:\
+	{\f3 -} selected\
+	{\f3 -} setManager:\
+	{\f3 -} setName:\
+	{\f3 -} setPredEdited:\
+	{\f3 -} setSelected:\
+	{\f3 -} showInspectorPanel:\
+	{\f3 -} showName\
+	{\f3 -} showType\
+\pard \s6 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\
+\fs36 Instance Methods\
+\fs16 \
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 addPredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b addPredicate:\b0\i sender˘\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 awakeFromNib\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b awakeFromNib\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 changeIt\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  (BOOL)\b changeIt\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 deselect:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b deselect:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 displayPredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b displayPredicate:\b0\i sender˘\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 doCanChangeType:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b doCanChangeType:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 doChangeType:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b doChangeType:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 loadDefaultInspector\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b loadDefaultInspector\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 manager\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b manager\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 newPredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b newPredicate:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 patient\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b patient\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 removePredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b removePredicate:\b0\i sender˘\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 revert:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b revert:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 selected\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b selected\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setManager:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setManager:\b0\i aManager\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setName:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setName:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setPredEdited:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setPredEdited:\b0(BOOL)\i flag\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setSelected:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setSelected:\b0\i  aPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 showInspectorPanel:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b showInspectorPanel:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 showName\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b showName\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 showType\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b showType\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\

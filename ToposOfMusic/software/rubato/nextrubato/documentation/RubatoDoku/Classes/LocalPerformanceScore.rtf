@@ -1,0 +1,2215 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw15620
+\paperh13960
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0  Copyright 
+\f1 „
+\f0 1996 by Oliver Zahorka and Guerino Mazzola  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 LocalPerformanceScore\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 RefCountObject\
+
+\fs16 \
+
+\f2\b\fs28 Conforms To:
+\f0\b0 	Inspectable\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b myName
+\b0 ;\
+id 
+\b myMother
+\b0 ;\
+id 
+\b myDaughters
+\b0 ;\
+id 
+\b myInstrument
+\b0 ;\
+id 
+\b myInitialSet
+\b0 ;\
+BOOL 
+\b myHierarchy[64]
+\b0 ;\
+LPS_Frame 
+\b myFrame[MAX_SPACE_DIMENSION]
+\b0 ;\
+id 
+\b myKernel
+\b0 ;\
+id 
+\b myPerformanceKernel
+\b0 ;\
+id 
+\b myPerformanceTable
+\b0 ;\
+id 
+\b curEvent
+\b0 ;\
+double 
+\b curField[MAX_SPACE_DIMENSION]
+\b0 ;\
+int 
+\b myPerformanceDepth
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myName	
+\b id
+\b0  of a String object holding the name.\
+
+\fs16 \
+
+\fs28 myMother	
+\b id
+\b0  of the instance's Mother, a LocalPerformanceScore object.\
+
+\fs16 \
+
+\fs28 myDaughters	
+\b id
+\b0  of a RefCountList of the Daughter instances.\
+
+\fs16 \
+
+\fs28 myInstrument	No description.\
+
+\fs16 \
+
+\fs28 myInitialSet	
+\b id
+\b0  of an LPSInitalSet object.\
+
+\fs16 \
+
+\fs28 myHierarchy[64]	No description.\
+
+\fs16 \
+
+\fs28 myFrame[]	The LPS origin and end values for the coordinates E, H, L, D, G, C. Array of LPS_frame structures of lenght MAX_SPACE_DIMENSION.\
+
+\fs16 \
+
+\fs28 myKernel	
+\b id
+\b0  of a RefCountList of MatrixEvent objects. Contains the symbolic events.\
+
+\fs16 \
+
+\fs28 myPerformanceKernel	
+\b id
+\b0  of a RefCountList of MatrixEvent objects. Contains the performed events.\
+
+\fs16 \
+
+\fs28 myPerformanceTable	
+\b id
+\b0  of a HashTable of MatrixEvent objects. Relates the events of 
+\i myKernel
+\i0  and 
+\i myPerfromanceKernel
+\i0 .\
+
+\fs16 \
+
+\fs28 curEvent	
+\b id
+\b0  holding the current MatrixEvent object, used for calculation optimization. \
+
+\fs16 \
+
+\fs28 curField[]	Calculation optimization variable holding the currently calculated field at the position of curEvent. Array of 
+\b double
+\b0  of lenght MAX_SPACE_DIMENSION.\
+
+\fs16 \
+
+\fs28 myPerformanceDepth	
+\b int
+\b0  for descendence limit when performing along the Stemma.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing the class	+ initialize\
+
+\fs10 \
+
+\fs28 Creating, copying, and freeing instances\
+	
+\f1 -
+\f0  copyFromZone:\
+	
+\f1 -
+\f0  free\
+
+\fs10 \
+
+\fs28 Initializing a new instance	
+\f1 -
+\f0  init\
+	
+\f1 -
+\f0  initWithFrame:\
+	
+\f1 -
+\f0  initWithFrame:\
+	
+\f1 -
+\f0  initWithFrame:andBPInitialSetWithBasisSpace:\
+
+\fs10 \
+
+\fs28 Get the Inspector user interface	+ inspectorNibFile\
+	
+\f1 -
+\f0  inspectorNibFile\
+
+\fs10 \
+
+\fs28 Managing the LPS name	
+\f1 -
+\f0  nameString\
+	
+\f1 -
+\f0  setNameString:\
+	
+\f1 -
+\f0  getNameString\
+
+\fs10 \
+
+\fs28 Managing the LPS Frame	
+\f1 -
+\f0  extendFrameTo:\
+	
+\f1 -
+\f0  extendFrameToEvent:\
+	
+\f1 -
+\f0  extendFrameToInitialSet:\
+	
+\f1 -
+\f0  extendFrameToKernel:\
+	
+\f1 -
+\f0  extendFrameToSimplex:\
+	
+\f1 -
+\f0  frame\
+	
+\f1 -
+\f0  frameAt:\
+	
+\f1 -
+\f0  setFrame:at:\
+	
+\f1 -
+\f0  frameContains:\
+
+\fs10 \
+
+\fs28 Access to instance variables	
+\f1 -
+\f0  instrument\
+	
+\f1 -
+\f0  setInstrument:\
+	
+\f1 -
+\f0  kernel\
+	
+\f1 -
+\f0  setKernel:\
+	
+\f1 -
+\f0  mother\
+	
+\f1 -
+\f0  setMother:\
+
+\fs10 \
+
+\fs28 Access & creation of daughters	
+\f1 -
+\f0  abandonDaughter:\
+	
+\f1 -
+\f0  daughterAt:\
+	
+\f1 -
+\f0  daughterCount\
+	
+\f1 -
+\f0  killDaughter:\
+	
+\f1 -
+\f0  makeDaughterWithOperator:\
+	
+\f1 -
+\f0  mutateWithOperator:\
+
+\fs10 \
+\
+
+\fs28 Operator information	
+\f1 -
+\f0  operator\
+	
+\f1 -
+\f0  operatorIndex\
+	
+\f1 -
+\f0  setOperatorIndex:\
+	
+\f1 -
+\f0  operatorString\
+
+\fs10 \
+
+\fs28 Calculation maintenance & optimization\
+	
+\f1 -
+\f0  calculateForEvent:\
+	
+\f1 -
+\f0  hashTableSize\
+	- insertKeyEvent:andPeformance:\
+	
+\f1 -
+\f0  invalidate\
+
+\fs10 \
+
+\fs28 Execute performance calculation	
+\f1 -
+\f0  doPerform\
+
+\fs10 \
+
+\fs28 Managing performance	
+\f1 -
+\f0  collectLeaves\
+	
+\f1 -
+\f0  collectLeavesAt:\
+	
+\f1 -
+\f0  makePerformedLPSList\
+	
+\f1 -
+\f0  performanceDepth\
+	
+\f1 -
+\f0  setPerformanceDepth:\
+
+\fs10 \
+
+\fs28 Performed Event access	
+\f1 -
+\f0  performedEventAt:\
+	
+\f1 -
+\f0  performanceKernel\
+
+\fs10 \
+
+\fs28 Event calculation	
+\f1 -
+\f0  calcEventComponent:at:\
+	
+\f1 -
+\f0  initialSetPerformanceOfEvent:andInitialSet:\
+
+\fs10 \
+
+\fs28 Field calculation	
+\f1 -
+\f0  calcFieldComponent:at:\
+	
+\f1 -
+\f0  calcPerformanceField:at:\
+	
+\f1 -
+\f0  performanceFieldAt:\
+	
+\f1 -
+\f0  performanceFieldPointerAt:\
+
+\fs10 \
+
+\fs28 InitialSet and Hierarchy access and maintenance\
+	
+\f1 -
+\f0  containsDefaultInitialSet:\
+	
+\f1 -
+\f0  initialSet\
+	
+\f1 -
+\f0  setInitialSet:\
+
+\fs10 \
+
+\fs28 	
+\f1 -
+\f0  fundamentOfSpace:\
+	
+\f1 -
+\f0  hasReducibleSpace:\
+	
+\f1 -
+\f0  hierarchy\
+	
+\f1 -
+\f0  setHierarchy:\
+	
+\f1 -
+\f0  hierarchyAt:\
+	
+\f1 -
+\f0  setHierarchyAt:to:\
+	
+\f1 -
+\f0  hierarchyClosureOfSpace:\
+	
+\f1 -
+\f0  hierarchyInteriorOfSpace:\
+	
+\f1 -
+\f0  hierarchyTop\
+	
+\f1 -
+\f0  hierarchyTopAt:\
+	
+\f1 -
+\f0  isDecomposableSpace:\
+	
+\f1 -
+\f0  isFundamentalSpace:\
+
+\fs10 \
+
+\fs28 Archiving	
+\f1 -
+\f0  read:\
+	
+\f1 -
+\f0  write:\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 initialize\
+
+\f0\b0\fi-760\li3240 + 
+\b initialize
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes the the class object and sets it's version number. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b initialize (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 inspectorNibFile\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char*)
+\b inspectorNibFile
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name of the NIB file conatining the user interface objects to be placed in the custom view of the GenericObjectInspector
+{{\NeXTHelpLink3834 \markername ;\linkFilename ../PredicateClasses/GenericInspector.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0  object.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 abandonDaughter:\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b abandonDaughter:
+\b0\i aDaughter
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcEventComponent:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b calcEventComponent:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 at:
+\b0\i anEventH
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcFieldComponent:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b calcFieldComponent:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 at:
+\b0\i anEventÿ
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcPerformanceField:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b calcPerformanceField:
+\b0 (double *)
+\i field
+\i0 \
+
+\b\fi0 at:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calculateForEvent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b calculateForEvent:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 collectLeaves\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b collectLeaves
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 collectLeavesAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b collectLeavesAt:
+\b0 (int)
+\i depth
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 containsDefaultInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b containsDefaultInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 copyFromZone:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b copyFromZone:
+\b0 (NXZone*)
+\i zone
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 daughterAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b daughterAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 daughterCount\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b daughterCount
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doPerform\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doPerform
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 extendFrameTo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b extendFrameTo:
+\b0\i anObject
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 extendFrameToEvent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b extendFrameToEvent:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 extendFrameToInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b extendFrameToInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 extendFrameToKernel:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b extendFrameToKernel:
+\b0\i  aKernel
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 extendFrameToSimplex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b extendFrameToSimplex:
+\b0\i aSimplex
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 frame\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (LPS_Frame *)
+\b frame
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 frameAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (LPS_Frame *)
+\b frameAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 frameContains:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b frameContains:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 fundamentOfSpace:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (spaceIndex)
+\b fundamentOfSpace:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getNameString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getNameString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasReducibleSpace:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasReducibleSpace:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hashTableSize\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b hashTableSize
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hierarchy\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL *)
+\b hierarchy
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hierarchyAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hierarchyAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hierarchyClosureOfSpace:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (spaceIndex)
+\b hierarchyClosureOfSpace:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hierarchyInteriorOfSpace:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (spaceIndex)
+\b hierarchyInteriorOfSpace:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hierarchyTop\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (spaceIndex)
+\b hierarchyTop
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hierarchyTopAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hierarchyTopAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initWithFrame:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initWithFrame:
+\b0 (LPS_Frame *)
+\i aFrame
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initWithFrame:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initWithFrame:
+\b0 (LPS_Frame *)
+\i aFrame andDefaultInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initWithFrame:andBPInitialSetWithBasisSpace:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initWithFrame:
+\b0 (LPS_Frame *)
+\i aFrame
+\i0 \
+
+\b\fi0 andBPInitialSetWithBasisSpace:
+\b0 (spaceIndex)
+\i basisSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initialSet\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initialSet
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initialSetPerformanceOfEvent:andInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initialSetPerformanceOfEvent:
+\b0\i anEvent
+\i0 \
+
+\b\fi0 andInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the performed MatrixEvent object that corresponds to the symbolic Event 
+\i anEvent,
+\i0  as it is calculated by the receiver with 
+\i anInitialSet
+\i0 . The performed event is also inserted in hte receiver's 
+\i myPerformanceTable
+\i0 . This method is for internal use only, if you want to get a peformed event, use the 
+\f1 -
+\f0  
+\b performedEventAt:
+\b0  method.
+\fs16 \
+\
+
+\fs28 The returned MatrixEvent should be sent a 
+\f1 -
+\f0\b  ref
+\b0  message if it is stored in a variable or list. Every 
+\f1 -
+\f0\b  ref
+\b0  message must be balanced with a 
+\f1 - 
+\f0\b free
+\b0  message, as the object is not referenced anymore by the caller. If you need the returned object for anything else than accessing its values, i.e. if you want to use it in further matrix calculations or alter its values, you should use an independent clone.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b performedEventAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 inspectorNibFile\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char*)
+\b inspectorNibFile
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name of the NIB file conatining the user interface objects to be placed in the custom view of the GenericObjectInspector
+{{\NeXTHelpLink8019 \markername ;\linkFilename ../PredicateClasses/GenericInspector.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0  object. Calls the class methods + 
+\b inspectorNibFile.
+\b0 \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b inspectorNibFile
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertKeyEvent:andPerformance:\
+\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertKeyEvent:
+\b0\i\fc1\cf1 keyEvent
+\b\i0\fc0\cf0  andPerformance:
+\b0\i\fc1\cf1 perfEvent
+\b\i0\fc0\cf0 \
+
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Inserts 
+\i\fc1\cf1 keyEvent
+\i0\fc0\cf0  and the associated 
+\i perfEvent
+\i0  in 
+\i myPerformanceTable
+\i0  and returns 
+\b self
+\b0 . If 
+\i keyEvent
+\i0  is not contianed in 
+\i myKernel
+\i0 , a clone of it is inserted. If 
+\i keyEvent
+\i0  is already in 
+\i myPerformanceTable
+\i0 , it is associated with the new value 
+\i perfEvent
+\i0 , and the old value is freed. \
+
+\fs16 \
+
+\fs28 This method is used by the LocalPerformanceScore instances for internal calculation optimization maintenance. You should never invoke this method directly.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertKey:value: (HashTable)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 instrument\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b instrument
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 invalidate\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b invalidate
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isDecomposableSpace:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isDecomposableSpace:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isFundamentalSpace:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isFundamentalSpace:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 kernel\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b kernel
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 killDaughter:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b killDaughter:
+\b0\i aDaughter
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 makeDaughterWithOperator:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b makeDaughterWithOperator:
+\b0\i anOperator÷∞
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 makePerformedLPSList\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b makePerformedLPSList
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 mother\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b mother
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 mutateWithOperator:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b mutateWithOperator:
+\b0\i anOperator»H
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 nameString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b nameString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 operator\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b operator
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 operatorIndex\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b operatorIndex
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 operatorString\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char*)
+\b operatorString
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performanceDepth\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b performanceDepth
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performanceFieldAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b performanceFieldAt:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performanceFieldPointerAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double *)
+\b performanceFieldPointerAt:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performanceKernel\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b performanceKernel
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performedEventAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b performedEventAt:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the performed MatrixEvent object that corresponds to the symbolic Event 
+\i anEvent
+\i0 . If a corresponding performance is not found in 
+\i myPerformanceTable
+\i0  it is calculated via 
+\f1 -
+\f0\b  initialSetPerformanceOfEvent: andInitialSet:
+\b0  and returned.\
+
+\fs16 \
+
+\fs28 This is the preferred method to obtain any performed events.\
+
+\fs16 \
+
+\fs28 The returned MatrixEvent should be sent a 
+\f1 -
+\f0\b  ref
+\b0  message if it is stored in a variable or list. Every 
+\f1 -
+\f0\b  ref
+\b0  message must be balanced with a 
+\f1 -
+ 
+\f0\b free
+\b0  message, as the object is not referenced anymore by the caller. If you need the returned object for anything else than accessing its values, i.e. if you want to use it in further matrix calculations or alter its values, you should use an independent clone.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0\b  
+\fc1\cf1 initialSetPerformanceOfEvent
+\fc0\cf0 :andInitialSet:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 read:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b read:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Reads the LocalPerformanceScore from the typed stream 
+\i stream
+\i0 .\
+
+\fs14 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b write:
+\b0 , 
+\f1 -
+\f0  
+\b read (Object)
+\b0 , 
+\f1 -
+\f0  
+\b write: (Object)\
+
+\pard\tx7140\f2\fs16\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFrame:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFrame:
+\b0 (LPS_Frame *)
+\i aFrame
+\i0 \
+
+\b\fi0 at:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setHierarchy:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setHierarchy:
+\b0 (BOOL *)
+\i aHierarchy
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setHierarchyAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setHierarchyAt:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (BOOL)
+\i flag
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setInstrument:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setInstrument:
+\b0\i anInstrument
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setKernel:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setKernel:
+\b0\i aKernel
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setMother:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setMother:
+\b0\i aMother
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setNameString:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setNameString:
+\b0 (const char *)
+\i aName
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setOperatorIndex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setOperatorIndex:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setPerformanceDepth:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setPerformanceDepth:
+\b0 (int)
+\i depth
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 write:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b write:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the LocalPerformanceScore to the typed stream 
+\i stream
+\i0 .  Returns 
+\b self
+\b0 .\
+
+\fs14 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b read:
+\b0 , 
+\f1 -
+\f0  
+\b write: (Object)
+\b0 , 
+\f1 -
+\f0  
+\b read (Object)\
+
+\pard\tx7140\f2\fs16\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

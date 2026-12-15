@@ -1,0 +1,802 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13060
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta  Copyright 
+\f1 „
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 ValuePredicate\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 Predicate\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 The ValuePredicate class is designed to represent simple predicates of string, number and boolean types. Its value retrieval behaviour is similar to that of the Cell class. The value itself is maintained by an object of the String class, which is owned by the ValuePredicate's instance. The value conversion–between character strings, integer and floating numbers and booleans–behaviour implemented in the String class is also used for the value conversion of the ValuePredicate class.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\f1 	-
+\f0  copyFromZone:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Initializing a new instance	
+\f1 -
+\f0  init\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Archiving	
+\f1 -
+\f0  read:\
+	
+\f1 -
+\f0  write:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Managing the predicate's type	
+\f1 -
+\f0  canChangeType:\
+	
+\f1 -
+\f0  changeType:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Class specific methods	
+\f1 -
+\f0  makeString:withDelimiters:andIndent:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Write textual representation to a stream\
+	
+\f1 -
+\f0  writeToStream:withDelimiters:andIndent:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Managing values by object id	
+\f1 -
+\f0  count\
+	
+\f1 -
+\f0  indexOfValue:\
+	
+\f1 -
+\f0  setValue:\
+	
+\f1 -
+\f0  getValue\
+\
+Accessing values	
+\f1 -
+\f0  setBoolValue:\
+	
+\f1 -
+\f0  boolValue\
+
+\f1 	-
+\f0  setDoubleValue:\
+	
+\f1 -
+\f0  doubleValue\
+	
+\f1 -
+\f0  setFloatValue:\
+	
+\f1 -
+\f0  floatValue\
+	
+\f1 -
+\f0  setFractValue:\
+	
+\f1 -
+\f0  fractValue\
+	
+\f1 -
+\f0  setIntValue:\
+	
+\f1 -
+\f0  intValue\
+	
+\f1 -
+\f0  setStringValue:\
+	
+\f1 -
+\f0  stringValue\
+	
+\f1 -
+\f0  getStringValue\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Testing predicates by index	
+\f1 -
+\f0  hasPredicateAt:\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 boolValue\
+
+\f1\b0\fi-760\li3240 -
+\f0   (BOOL)
+\b boolValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 canChangeType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b canChangeType:
+\b0 (const char *)
+\i toType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 changeType:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b changeType:
+\b0 (const char *)
+\i toType
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 copyFromZone:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b copyFromZone:
+\b0 (NXZone *)
+\i zone
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new instance that's an exact copy of the receiver.  Memory for the new instance is allocated from 
+\i zone
+\i0 .\
+
+\fs16 \
+
+\fs28 This method creates one new ValuePredicate instance by calling the inherited method.  It also sends the 
+\f1 -
+\f0  
+\b copyFromZone: 
+\b0 message to the String object pointed to by 
+\i myValue
+\i0 .
+\fs16 \
+\
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b copy (Object)
+\b0 , 
+\f1 -
+\f0  
+\b zone (Object), 
+\f1\b0 -
+\f0   
+\b copyFromZone: (GenericPredicate)\
+
+\pard\tx7140\f2\fs16\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doubleValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b doubleValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 floatValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (float)
+\b floatValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends the String object in 
+\i myValue
+\i0  a 
+\f1 - 
+\f0\b free
+\b0  message.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getStringValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getStringValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b free (Object, GenericPredicate)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasPredicateAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasPredicateAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the reciever's name to type_Empty, it's type to type_String, allocates and initializes a String object and sets 
+\i myValue
+\i0  to point to it.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b init (Predicate)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 intValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b intValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 makeString:withDelimiters:andIndent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b makeString:
+\b0\i aString
+\i0 \
+
+\b\fi0 withDelimiters:
+\b0\i delimiters
+\i0 \
+
+\b andIndent:
+\b0 (int)
+\i indentCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	METHOD IS OBSOLETE. USE THE CORRESPONDING STREAM METHOD. THIS METHOD WILL EVENTUALLY BE DROPPED FROM THE PROTOCOL!
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 read:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b read:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to super. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b read: (Predicate)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setBoolValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setBoolValue:
+\b0 (BOOL)
+\i aBool
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDoubleValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDoubleValue:
+\b0 (double)
+\i aDouble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setFloatValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setFloatValue:
+\b0 (float)
+\i aFloat
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setIntValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setIntValue:
+\b0 (int)
+\i aInt
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setStringValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setStringValue:
+\b0 (const char *)
+\i aString
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setValue:
+\b0\i  aValue
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 stringValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char *)
+\b stringValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 write:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b write:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to super. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b write: (Predicate)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeToStream:withDelimiters:andIndent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeToStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\b\fi0 withDelimiters:
+\b0\i delimiters
+\i0 \
+
+\b andIndent:
+\b0 (int)
+\i indentCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes the receiver's textual representation of type, name, form and data structure to 
+\i stream
+\i0 . If 
+\i stream
+\i0  is not a valid NXStream the method does nothing. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 Since 
+\i stream
+\i0  is not emptied before writing to it, any characters are appended at the end of previously written text. After a call to this method, 
+\i stream's
+\i0  buffer should be forced to be written to 
+\i stream
+\i0  by calling NXFlush(). Also, if after writing to it, the stream will be accessed from the beginning, make a call to NXSeek() first. Set the arguments as follows:\
+
+\fs16 \
+
+\f3\fs20 	NXSeek(stream, 0L, NX_FROMSTART);\
+
+\f0\fs16 \
+
+\fs28 The textual representation is formatted according to 
+\i delimiters
+\i0 . The number passed in 
+\i indentCount
+\i0  is used to represent the depth structure of the receiver's value data structure by tabulator indentation. The deeper a predicate is nested, the more it is shifted to the right with tabs. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 NXFlush()
+\b0  (CommonFunctions
+{{\NeXTHelpLink4828 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/03_Common/Functions/CommonFunctions.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0 ), 
+\b NXSeek()
+\b0  (CommonFunctions
+{{\NeXTHelpLink4857 \markername ;\linkFilename /NextLibrary/Documentation/NextDev/GeneralRef/03_Common/Functions/CommonFunctions.rtf;\linkMarkername ;}
+¨}\pard\tx2480\tx2860\tx3240\f0\b0\i0\ulnone\fs28\li2100\fc0\cf0 )
+\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

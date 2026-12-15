@@ -1,0 +1,1004 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13060
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 0.9 Beta.  Copyright 
+\f1 ã
+\f0 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 PrimaVistaRubetteDriver\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 MathRubetteDriver\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 id 
+\b myArpeggioPrefsPanel
+\b0 ;\
+id 
+\b myArticulationPrefsPanel
+\b0 ;\
+id 
+\b myDynamicPrefsPanel
+\b0 ;\
+id 
+\b myOrnamentPrefsPanel
+\b0 ;\
+id 
+\b myTempoPrefsPanel
+\b0 ;\
+id 
+\b myTuningPrefsPanel
+\b0 ;\
+id 
+\b myOtherPrefsPanel
+\b0 ;\
+id 
+\b myPVPScorePanel
+\b0 ;\
+id 
+\b myPerformanceScorePanel
+\b0 ;\
+id 
+\b myOrnamentTypesPanel
+\b0 ;\
+id 
+\b myNormalisationPanel
+\b0 ;\
+id 
+\b myOperatorWS
+\b0 ;\
+id 
+\b myMainWS
+\b0 ;\
+id 
+\b myDefaultPSWS
+\b0 ;\
+id 
+\b myPerfScoreText
+\b0 ;\
+id 
+\b predLHS
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myArpeggioPrefsPanel	
+\b id
+\b0  of the Arpeggio Preferences Panel.\
+
+\fs16 \
+
+\fs28 myArticulationPrefsPanel	
+\b id
+\b0  of the Articulation Preferences Panel.\
+
+\fs16 \
+
+\fs28 myDynamicPrefsPanel	
+\b id
+\b0  of the Dynamic Preferences Panel.\
+
+\fs16 \
+
+\fs28 myOrnamentPrefsPanel	
+\b id
+\b0  of the Ornament Preferences Panel.\
+
+\fs16 \
+
+\fs28 myTempoPrefsPanel	
+\b id
+\b0  of the Tempo Preferences Panel.\
+
+\fs16 \
+
+\fs28 myTuningPrefsPanel	
+\b id
+\b0  of the Tuning Preferences Panel.\
+
+\fs16 \
+
+\fs28 myOtherPrefsPanel	
+\b id
+\b0  of the Other Preferences Panel.\
+
+\fs16 \
+
+\fs28 myPVPScorePanel	
+\b id
+\b0  of the PrimaVista Performance Score Panel.\
+
+\fs16 \
+
+\fs28 myPerformanceScorePanel	
+\b id
+\b0  of the Performance Score Panel.\
+
+\fs16 \
+
+\fs28 myOrnamentTypesPanel	
+\b id
+\b0  of the Ornament Types Panel.\
+
+\fs16 \
+
+\fs28 myNormalisationPanel	
+\b id
+\b0  of the Normalisation Panel.\
+
+\fs16 \
+
+\fs28 myOperatorWS	
+\b id
+\b0  of the Operator Worksheet window. Used for development only.\
+
+\fs16 \
+
+\fs28 myMainWS	
+\b id
+\b0  of the Main Worksheet window. Used for development only.\
+
+\fs16 \
+
+\fs28 myDefaultPSWS	
+\b id
+\b0  of the Default Perfromance Score Worksheet window. Used for development only.\
+
+\fs16 \
+
+\fs28 myPerfScoreText	Text object containing the current Performance Score data as text.\
+
+\fs16 \
+
+\fs28 predLHS	Pop up menu for the assignment definition of the found predicates. Tag (0, 1) of the selected menu cell determines the selected LHS string ("predMath=", "PVPredicate=") used for the assignment of the prima vista predicates' textual representation.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Freeing instances	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Setting up the custom menu	
+\f1 -
+\f0  insertCustomMenuCells\
+
+\fs16 \
+
+\fs28 Identifying Rubettes	+ rubetteName\
+	+ rubetteVersion\
+
+\fs16 \
+
+\fs28 Getting the Rubette's NIB file	+ nibFileName\
+
+\fs16 \
+
+\fs28 Read and write Rubette's results, defaults etc.\
+	
+\f1 -
+\f0  readCustomData\
+	
+\f1 -
+\f0  writeCustomData\
+
+\fs16 \
+
+\fs28 Managing OTPalette communication\
+	
+\f1 -
+\f0  writeCustomMathStream:\
+	± writePerformanceScore\
+\
+
+\fs16 \
+
+\fs28 Managing the windows	
+\f1 -
+\f0  hideWindow:\
+	
+\f1 -
+\f0  showWindow:\
+	
+\f1 -
+\f0  showArpeggio:\
+	
+\f1 -
+\f0  showArticulation:\
+	
+\f1 -
+\f0  showDynamics:\
+	
+\f1 -
+\f0  showOrnaments:\
+	
+\f1 -
+\f0  showOthers:\
+	
+\f1 -
+\f0  showTempo:\
+	
+\f1 -
+\f0  showTuning:\
+	
+\f1 -
+\f0  showWindow:\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  customAwakeFromNib\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 nibFileName\
+
+\f0\b0\fi-760\li3240 + (const char*)
+\b nibFileName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "PrimaVistaRubette.nib".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b nibFileName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteName\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteName
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns "PrimaVista".\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteName (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rubetteVersion\
+
+\pard\f0\b0\fi-760\li3240\fc0\cf0 + (const char *)
+\b rubetteVersion
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the version of the PrimaVistaRubette as string.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0 + 
+\b rubetteVersion (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 customAwakeFromNib\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b customAwakeFromNib
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Restores the last saved window frames of 
+\i myPerformanceScorePanel, myPVPScorePanel, myOrnamentTypesPanel
+\i0  and 
+\i myNormalisationPanel
+\i0  and sends them the 
+\b ± setBecomeKeyOnlyIfNeeded:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b awakeFromNib (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sends a 
+\b ± performClose:
+\b0  message to the MetroRubette's custom panels 
+\i myArpeggioPrefsPanel,    myArticulationPrefsPanel, myDynamicPrefsPanel, myOrnamentPrefsPanel, myTempoPrefsPanel, myTuningPrefsPanel, myOtherPrefsPanel, myPVPScorePanel, myPerformanceScorePanel, myOrnamentTypesPanel, myNormalisationPanel, myOperatorWS, myMainWS, myDefaultPSWS 
+\i0 and frees them.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b free (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b free (Object)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hideWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b hideWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method and sends an 
+\b ± orderOut:
+\b0  message to 
+\i myArpeggioPrefsPanel,    myArticulationPrefsPanel, myDynamicPrefsPanel, myOrnamentPrefsPanel, myTempoPrefsPanel, myTuningPrefsPanel, myOtherPrefsPanel, myPVPScorePanel, myPerformanceScorePanel, myOrnamentTypesPanel, myNormalisationPanel, myOperatorWS, myMainWS, myDefaultPSWS
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCustomMenuCells\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCustomMenuCells
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 This method is called from within the 
+\b ±setUpMenu
+\b0  method. It sets up the PrimaVistaRubette's custom menu cells and their action methods as follows:\
+
+\fs16 \
+
+\pard\tx6020\tx8860\tx11760\f2\b\fs28\li2480\fc1\cf1 Menu Cell's name	Action method	Key Equivalent	Target\
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªArpeggio & Ties¼º	showArpeggio	0	self\
+ªArticulation¼º	showArticulation	0	self\
+ªDynamics¼º	showDynamics	0	self\
+ªOrnaments¼º	showOrnaments	0	self\
+ªTempo¼º	showTempo	0	self\
+ªTuning¼º	showTuning	0	self\
+ªOther Prefs¼º	showOthers	0	self\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªOrnament Types¼º	orderFront	0	myOrnamentTypesPanel\
+ªNormalization¼º	orderFront	0	myNormalisationPanel\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªPV Performance Score¼º	orderFront	0	myPVPScorePanel\
+ªPerformance Score¼º	orderFront	0	myPerformanceScorePanel\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6020\tx9820\tx11760\fs28\li2480\fc1\cf1 ªOperator WS¼º	orderFront	0	myOperatorWS\
+ªMain WS¼º	orderFront	0	myMainWS\
+ªDefaults WS¼º	orderFront	0	myDefaultPSWS\
+\
+
+\fs16\fc0\cf0 \
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b insertCustomMenuCells (RubetteDriver
+{{\NeXTHelpLink4835 \markername ;\linkFilename ../Classes/RubetteDriver.rtf;\linkMarkername -insertCustomMenuCells;}
+¬}\pard\tx2480\tx2860\tx3240\f0\b\i0\ulnone\fs28\li2100\fc0\cf0 ), ± addItem:action:keyEquivalent: (Menu), ± setTarget: (ActionCell)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 readCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b readCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Gets the global performance score predicate from the manager's rubetteList and copies its value to 
+\i myPerfScoreText
+\i0 . If the initialize processors are done initializing the PrimaVistaRubette, the 
+\b ± writePerformanceScore
+\b0  method is executed. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0 ± writePerformanceScore, 
+\f1\b0 -
+\f0   
+\b readCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b readRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showArpeggio:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showArpeggio:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myArpeggioPrefsPanel
+\i0 .  If 
+\i myArpeggioPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± orderFront:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showArticulation:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showArticulation:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myArticulationPrefsPanel
+\i0 .  If 
+\i myArticulationPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± orderFront:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showDynamics:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showDynamics:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myDynamicPrefsPanel
+\i0 .  If 
+\i myDynamicPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± orderFront:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showOrnaments:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showOrnaments:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myOrnamentPrefsPanel
+\i0 .  If 
+\i myOrnamentPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± orderFront:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showOthers:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showOthers:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myOtherPrefsPanel
+\i0 .  If 
+\i myOtherPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± orderFront:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showTempo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showTempo:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myTempoPrefsPanel
+\i0 .  If 
+\i myTempoPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± orderFront:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showTuning:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showTuning:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Displays 
+\i myTuningPrefsPanel
+\i0 .  If 
+\i myTuningPrefsPanel
+\i0  is 
+\b nil
+\b0 , it is loaded from its NIB file, its window frame is restored and it is sent a 
+\b ± orderFront:
+\b0  message. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b showWindow:, 
+\f1\b0 -
+\f0   
+\b showWindow: (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 showWindow:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b showWindow:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Makes a call to the inherited method. Sends a 
+\b ± orderFront:
+\b0  message to 
+\i myArpeggioPrefsPanel,    myArticulationPrefsPanel, myDynamicPrefsPanel, myOrnamentPrefsPanel, myTempoPrefsPanel, myTuningPrefsPanel, myOtherPrefsPanel, myPVPScorePanel, myPerformanceScorePanel
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b hideWindow:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomData\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomData
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28  Writes the text of 
+\i myPerfScoreText
+\i0  to the global performance score predicate. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomData (RubetteDriver), 
+\f1\b0 -
+\f0   
+\b writeRubetteData (RubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writeCustomMathStream:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writeCustomMathStream:
+\b0 (NXStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Writes to 
+\i stream
+\i0  the found predicates textual representation, formatted according to the Kernel's requirements for predMath or PVPredicate assignment values. Desired format is determined by the 
+\i predLHS
+\i0  pop up menu.\
+
+\fs16 \
+
+\fs28 Method allocates a PredicateDelimiter object and initialzes it as follows:\
+
+\fs16 \
+
+\f3\fs20     [delimiter withType:NO];\
+    [delimiter withName:NO];\
+    [delimiter withValue:YES];\
+    [delimiter setNew:""];\
+    [delimiter setIndent:""];\
+    [delimiter setStart:""];\
+    [delimiter setEnd:""];\
+    [delimiter setFieldStart:""];\
+    [delimiter setFieldEnd:""];\
+    [delimiter setFieldDelimiter:","];\
+
+\f0\fs16 \
+
+\fs28 If the found predicates are to be interpreted as raw sound events, the method writes a list of all available parameter valuesÐout of the set \{E, H, L, D, G, C\}Ðto 
+\i stream
+\i0 . The values for the predicates \{1¼n\} are written as formatted below:\
+
+\fs16 \
+
+\f3\fs20 	predMath=\{\{E1, H1, L1, D1, G1, C1\}, \{E2, H2, L2, D2, G2, C2\},¼, \{En, Hn, Ln, Dn, Gn, Cn\}\}\
+
+\f0\fs16 \
+
+\fs28 If the found predicates are to be interpreted as plain prima vista predicates, the method behaves as described above but also writes any additional parameter values to 
+\i stream
+\i0 .\
+
+\fs16 \
+
+\pard\tx3920\f2\b\fs28\fi-1820\li3920\fc1\cf1 WARNING:
+\f0\b0 	
+\fc0\cf0 DIRTY IMPLEMENTATION.\
+	Variable aType (String) is NOT USED. The PredicateDelimiter object is NOT USED at all. The PredicateDelimiter object is NOT FREED (!).\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b writeCustomMathStream: (MathRubetteDriver)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 writePerformanceScore\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b writePerformanceScore
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Uses 
+\i myInputMathProcessor
+\i0  to set the Kernel's "PerformanceScore" variable to the content of 
+\i myPerfScoreText
+\i0  or to empty ("\{\}") if no text is available. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b readCustomData
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

@@ -1,0 +1,1017 @@
+{\rtf0\ansi{\fonttbl\f2\fnil Times-Roman;\f1\ftech Symbol;\f0\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh13060
+\margl120
+\margr0
+\f2\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0  Copyright 
+\f1 ã
+\f2 1996 by Oliver Zahorka and Guerino Mazzola  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f0\b\fs56\li2100\fc0\cf0 TempoOperator\
+
+\pard\tx4880\f2\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f0\b\fs28 Inherits From:	
+\f2\b0 GenericFieldOperator\
+
+\fs16 \
+
+\f0\b\fs28 Declared In:
+\f2\b0 	\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f2\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f2\b0\fs28\li2100\fc0\cf0 double 
+\b myAverageTempo
+\b0 ;\
+int 
+\b myIntegrationSteps
+\b0 ;\
+int 
+\b myApproximationSteps
+\b0 ;\
+double 
+\b myScaleValue
+\b0 ;\
+BOOL 
+\b isCalculated
+\b0 ;\
+int 
+\b myIntegrationMethod
+\b0 ;\
+id 
+\b myCurrentOrigin
+\b0 ;\
+id 
+\b myCurrentOriginSimplex
+\b0 ;\
+double 
+\b myCurrentOriginPerformance
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myAverageTempo	No description.\
+
+\fs16 \
+
+\fs28 myIntegrationSteps	No description.\
+
+\fs16 \
+
+\fs28 myApproximationSteps	No description.\
+
+\fs16 \
+
+\fs28 myScaleValue	No description.\
+
+\fs16 \
+
+\fs28 isCalculated	No description.\
+
+\fs16 \
+
+\fs28 myIntegrationMethod	No description.\
+
+\fs16 \
+
+\fs28 myCurrentOrigin	No description.\
+
+\fs16 \
+
+\fs28 myCurrentOriginSimplex	No description.\
+
+\fs16 \
+
+\fs28 myCurrentOriginPerformance	No description.\
+
+\fs16 \
+
+\pard\f0\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f2\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing and freeing instances	
+\f1 -
+\f2  init\
+	
+\f1 -
+\f2  free\
+
+\fs10 \
+
+\fs28 Get the Inspector user interface	+ inspectorNibFile\
+
+\fs10 \
+
+\fs28 Operator application	+ applyTo:\
+
+\fs10 \
+
+\fs28 Calculation maintenance & optimization\
+	
+\f1 -
+\f2  currentOriginSimplex\
+
+\fs10 \
+
+\fs28 Approximate Tempo calculation	
+\f1 -
+\f2  approxIntegralAt:\
+	
+\f1 -
+\f2  approxIntegralFor:\
+	
+\f1 -
+\f2  approximationWeightAt:\
+
+\f1 	-
+\f2  calcScale\
+	
+\f1 -
+\f2  error\
+	
+\f1 -
+\f2  scale\
+
+\fs10 \
+
+\fs28 Access to instance variables	
+\f1 -
+\f2  adaptation\
+	
+\f1 -
+\f2  setAdaptation:\
+	
+\f1 -
+\f2  approximationSteps\
+	
+\f1 -
+\f2  setApproximationSteps:\
+	
+\f1 -
+\f2  averageTempo\
+	
+\f1 -
+\f2  setAverageTempo:\
+	
+\f1 -
+\f2  integrationMethod\
+	
+\f1 -
+\f2  setIntegrationMethod:\
+	
+\f1 -
+\f2  integrationSteps\
+	
+\f1 -
+\f2  setIntegrationSteps:\
+
+\fs10 \
+
+\fs28 Event calculation	
+\f1 -
+\f2  calcAdaptEventComponent:at:\
+	
+\f1 -
+\f2  calcEventComponent:at:\
+	
+\f1 -
+\f2  onsetComponentOf:\
+	
+\f1 -
+\f2  onsetComponentOfOnset:\
+	
+\f1 -
+\f2  onsetEvent:\
+	
+\f1 -
+\f2  performanceOfEvent:andInitialSet:\
+
+\fs10 \
+
+\fs28 Initial performance calculation	
+\f1 -
+\f2  calcInitPerfOfEvent:atCustomInitialSet:\
+
+\fs10 \
+
+\fs28 Field calculation	
+\f1 -
+\f2  calcPerformanceField:at:\
+
+\fs10 \
+
+\fs28 Archiving	
+\f1 -
+\f2  read:\
+	
+\f1 -
+\f2  write:\
+
+\pard\f0\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Class Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 applyTo:\
+
+\f2\b0\fi-760\li3240 + 
+\b applyTo:
+\b0\i anLPS
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 inspectorNibFile\
+
+\pard\f2\b0\fi-760\li3240\fc0\cf0 + (const char*)
+\b inspectorNibFile
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the name of the NIB file conatining the user interface objects to be placed in the custom view of the GenericObjectInspector
+{{\NeXTHelpLink1943 \markername ;\linkFilename ../PredicateClasses/GenericInspector.rtf;\linkMarkername ;}
+¬}\pard\tx2480\tx2860\tx3240\f2\b0\i0\ulnone\fs28\li2100\fc0\cf0  object.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs36\li1360\fc0\cf0 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 adaptation\
+
+\f1\b0\fi-760\li3240 -
+\f2   (BOOL)
+\b adaptation
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 approxIntegralAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b approxIntegralAt:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 approxIntegralFor:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b approxIntegralFor:
+\b0 (double)
+\i scaling
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 approximationSteps\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (int)
+\b approximationSteps
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 approximationWeightAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b approximationWeightAt:
+\b0\i anEvent„
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 averageTempo\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b averageTempo
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcAdaptEventComponent:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b calcAdaptEventComponent:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 at:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcEventComponent:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b calcEventComponent:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 at:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcInitPerfOfEvent:atCustomInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b calcInitPerfOfEvent:
+\b0\i anEvent
+\i0 \
+
+\b\fi0 atCustomInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcPerformanceField:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b calcPerformanceField:
+\b0 (double *)
+\i field
+\i0 \
+
+\b\fi0 at:
+\b0\i anEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calcScale\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b calcScale
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 currentOriginSimplex\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b currentOriginSimplex
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 error\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b error
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 integrationMethod\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (int)
+\b integrationMethod
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 integrationSteps\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (int)
+\b integrationSteps
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 onsetComponentOf:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b onsetComponentOf:
+\b0\i onsEvent
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 onsetComponentOfOnset:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b onsetComponentOfOnset:
+\b0 (double)
+\i onset
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 onsetEnd\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b onsetEnd
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 onsetEvent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b onsetEvent:
+\b0 (double)
+\i E
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 onsetOrigin\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b onsetOrigin
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 performanceOfEvent:pandInitialSet:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b performanceOfEvent:p
+\b0\i anEvent
+\i0 \
+
+\b\fi0 andInitialSet:
+\b0\i anInitialSet
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 read:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b read:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 scale\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   (double)
+\b scale
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setAdaptation:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setAdaptation:
+\b0 (BOOL)
+\i adaptation
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setApproximationSteps:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setApproximationSteps:
+\b0 (int)
+\i approx
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setAverageTempo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setAverageTempo:
+\b0 (double)
+\i tempo
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setIntegrationMethod:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setIntegrationMethod:
+\b0 (int)
+\i aMethod
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setIntegrationSteps:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b setIntegrationSteps:
+\b0 (int)
+\i steps
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 write:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f2   
+\b write:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f0\b\fs28 See also:  
+\f2\b0\fs16 \
+
+\pard\tx7140\f0\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

@@ -1,0 +1,3114 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh12580
+\margl120
+\margr0
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0  Copyright 
+\f1 ã
+\f0 1995 by Oliver Zahorka and Guerino Mazzola. All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 MathMatrix\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 RefCountObject\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 MathMatrix is a class used for the representation and calculation of mathematical matrices. The MathMatrix class together with its subclasses incorporates useful mathematical operations on matrices.\
+\
+
+\pard\tx2100\tx2480\tx2860\tx3240\fi-2100\li2100\fc0\cf0 IMPORTANT	The row and column indices begin at 1Ðas usual in mathematics.\
+
+\pard\tx2480\tx2860\tx3240\li2100\fc0\cf0  
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 unsigned int 
+\b myRows
+\b0 ;\
+unsigned int 
+\b myCols
+\b0 ;\
+double 
+\b myValue
+\b0 ;\
+id 
+\b myCoefficients
+\b0 ;\
+id 
+\b myCoeffClass
+\b0 ;\
+BOOL 
+\b isTransposed
+\b0 ;\
+BOOL 
+\b isRegular
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 myRows	Number of rows in the MathMatrix.\
+
+\fs16 \
+
+\fs28 myCols	Number of columns in the MathMatrix.\
+
+\fs16 \
+
+\fs28 myValue	Value of the MathMatrix. Used if no coefficients are available.\
+
+\fs16 \
+
+\fs28 myCoefficients	List of the matrix coefficients.\
+
+\fs16 \
+
+\fs28 myCoeffClass	Class object of the coefficients.\
+
+\fs16 \
+
+\fs28 isTransposed	Indicates whether the coefficients of a MathMatrix instance are to be accessed as if it was transposed.\
+
+\fs16 \
+
+\fs28 isRegular	Not Used.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Copying and freeing a MathMatrix\
+	
+\f1 -
+\f0  clone\
+	
+\f1 -
+\f0  cloneFromZone:\
+	
+\f1 -
+\f0  copyFromZone:\
+	
+\f1 -
+\f0  emancipate\
+	
+\f1 -
+\f0  free\
+
+\fs16 \
+
+\fs28 Initializing a MathMatrix	
+\f1 -
+\f0  init\
+	
+\f1 -
+\f0  initElementaryMatrixWithRows:Cols:andValue:at::\
+	
+\f1 -
+\f0  initIdentityMatrixOfWidth:\
+	
+\f1 -
+\f0  initRows:Cols:andValue:withCoefficients:\
+	
+\f1 - 
+\f0 setCoeffClass:\
+	
+\f1 - 
+\f0 coeffClass\
+
+\fs16 \
+
+\fs28 Value access	
+\f1 -
+\f0  doubleValue\
+	
+\f1 -
+\f0  doubleValueAt:\
+	
+\f1 -
+\f0  doubleValueAt::\
+	
+\f1 -
+\f0  setDoubleValue:\
+	
+\f1 -
+\f0  setDoubleValue:at::\
+	
+\f1 -
+\f0  setDoubleValue:at:\
+
+\fs16 \
+
+\fs28 Submatrix access	
+\f1 -
+\f0  colMatrixAt:asCopy:\
+	
+\f1 -
+\f0  colOfIndex:\
+	
+\f1 -
+\f0  colSelectorFrom:to:\
+	
+\f1 -
+\f0  matrixAt:\
+	
+\f1 -
+\f0  matrixAt::\
+	
+\f1 -
+\f0  minorMatrixAt:asCopy:\
+	
+\f1 -
+\f0  minorMatrixAt:asCopy:\
+	
+\f1 -
+\f0  putMatrix:at:\
+	
+\f1 -
+\f0  putMatrix:at::\
+	
+\f1 -
+\f0  replaceMatrixAt::with:\
+	
+\f1 -
+\f0  replaceMatrixAt:with:\
+	
+\f1 -
+\f0  rowMatrixAt:asCopy:\
+	
+\f1 -
+\f0  rowOfIndex:\
+	
+\f1 -
+\f0  rowSelectorFrom:to:\
+
+\fs16 \
+
+\fs28 Conversion to other Matrices	
+\f1 -
+\f0  convertToElementaryMatrixWithValue:at:\
+	
+\f1 -
+\f0  convertToIdentityMatrixOfWidth:\
+	
+\f1 -
+\f0  convertToRealMatrix\
+
+\f1 	-
+\f0  setToCopyOfMatrix:\
+	
+\f1 -
+\f0  setToEmptyCopyOfMatrix:\
+	
+\f1 -
+\f0  setToMatrix:\
+
+\fs16 \
+
+\fs28 Index Conversion	
+\f1 -
+\f0  indexAt::\
+	
+\f1 -
+\f0  transIndex:\
+
+\fs16 \
+
+\fs28 Laying out the MathMatrix	
+\f1 -
+\f0  addCol\
+	
+\f1 -
+\f0  addRow\
+	
+\f1 -
+\f0  coefficients\
+	
+\f1 -
+\f0  columns\
+	
+\f1 -
+\f0  getNumRows:numCols:\
+	
+\f1 -
+\f0  getRow:andCol:ofIndex:\
+	
+\f1 -
+\f0  getRow:andCol:ofMatrix:\
+	
+\f1 -
+\f0  hasCoefficients\
+
+\f1 	-
+\f0  insertCol:at:\
+	
+\f1 -
+\f0  insertColAt:\
+	
+\f1 -
+\f0  insertRow:at:\
+	
+\f1 -
+\f0  insertRowAt:\
+	
+\f1 -
+\f0  modifyColsTo:\
+	
+\f1 -
+\f0  modifyRowsTo:\
+	
+\f1 -
+\f0  removeColAt:\
+	
+\f1 -
+\f0  removeRowAt:\
+	
+\f1 -
+\f0  rows\
+	
+\f1 -
+\f0  setColumns:\
+	
+\f1 -
+\f0  setRows:\
+	
+\f1 -
+\f0  takeDoubleValueFrom:\
+	\
+
+\fs16 \
+
+\fs28 State and Format Information	
+\f1 -
+\f0  isEmancipated\
+	
+\f1 -
+\f0  isNumeric\
+	
+\f1 -
+\f0  isWellDressed\
+	
+\f1 -
+\f0  hasNumericFormat\
+	\
+
+\fs16 \
+
+\fs28 Calculations	
+\f1 -
+\f0  adjoint\
+	
+\f1 -
+\f0  affineDifference\
+	
+\f1 -
+\f0  determinant\
+	
+\f1 -
+\f0  differenceTo:\
+	
+\f1 -
+\f0  inverse\
+	
+\f1 -
+\f0  minorAt:\
+	
+\f1 -
+\f0  minorAt:\
+	
+\f1 -
+\f0  powerOfExponent:\
+	
+\f1 -
+\f0  productWith:\
+	
+\f1 -
+\f0  quadraticForm\
+
+\f1 	-
+\f0  rank\
+	
+\f1 -
+\f0  scaleWith:\
+	
+\f1 -
+\f0  strip\
+	
+\f1 -
+\f0  subMatrixFrom:\
+	
+\f1 -
+\f0  subMatrixOfRowSel:andColSel:asCopy:\
+	
+\f1 -
+\f0  sumWith:\
+	
+\f1 -
+\f0  taylorOfExponent:\
+	
+\f1 -
+\f0  transpose\
+	
+\f1 -
+\f0  undress\
+
+\fs16 \
+
+\fs28 Emancipative Calculations	
+\f1 -
+\f0  Xadjoint\
+	
+\f1 -
+\f0  XaffineDifference\
+	
+\f1 -
+\f0  XdifferenceTo:\
+	
+\f1 -
+\f0  Xinverse\
+	
+\f1 -
+\f0  XpowerOfExponent:\
+	
+\f1 -
+\f0  XproductWith:\
+	
+\f1 -
+\f0  XquadraticForm\
+
+\f1 	-
+\f0  XscaleWith:\
+	
+\f1 -
+\f0  XsumWith:\
+	
+\f1 -
+\f0  XtaylorOfExponent:\
+
+\fs16 \
+
+\fs28 Performing Calculations	
+\f1 -
+\f0  calculate\
+	
+\f1 -
+\f0  isCalculated\
+	
+\f1 -
+\f0  undo\
+
+\fs16 \
+
+\fs28 Archiving	
+\f1 -
+\f0  read:\
+	
+\f1 -
+\f0  write:\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 addCol\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b addCol
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Adds a new column beyond the last current column by calling 
+\f1 - 
+\f0\b insertColAt:
+\b0  with the number of columns plus 1 as argument. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b insertColAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 addRow\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b addRow
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Adds a new row beyond the last current row by calling 
+\f1 - 
+\f0\b insertRowAt:
+\b0  with the number of rows plus 1 as argument. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b insertRowAt:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 adjoint\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b adjoint
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 affineDifference\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b affineDifference
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 calculate\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b calculate
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 clone\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b clone
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 cloneFromZone:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b cloneFromZone:
+\b0 (NXZone*)
+\i zone
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 coeffClass\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b coeffClass
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the Class object used for the instantiation of new coefficients.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f2\b  
+\f0 setCoeffClass:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 coefficients\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b coefficients
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 colMatrixAt:asCopy:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b colMatrixAt:
+\b0 (int)
+\i fromCol
+\i0 \
+
+\b\fi0 asCopy:
+\b0 (BOOL)
+\i flag
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 colOfIndex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b colOfIndex:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 colSelectorFrom:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char*)
+\b colSelectorFrom:
+\b0 (int)
+\i low
+\i0 \
+
+\b\fi0 to:
+\b0 (int)
+\i high
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 columns\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (unsigned int)
+\b columns
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the number of columns according to the transposition state of the MathMatrix.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b rows
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 convertToElementaryMatrixWithValue:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b convertToElementaryMatrixWithValue:
+\b0 (double)
+\i value
+\i0 \
+
+\b\fi0 at:
+\b0 (int)
+\i row:(int)col
+\i0 \
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 convertToIdentityMatrixOfWidth:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b convertToIdentityMatrixOfWidth:
+\b0 (int)
+\i width
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 convertToRealMatrix\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b convertToRealMatrix
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If the receiver has no coefficients, this method allocates a new List object for 
+\i myCoefficients
+\i0  and fills it with 
+\i myRows*myCols
+\i0  coefficients of the 
+\i myCoeffClass
+\i0  class. The coefficients' values are set to 
+\i myValue
+\i0 .\
+
+\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 copyFromZone:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b copyFromZone:
+\b0 (NXZone*)
+\i zone
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 determinant\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b determinant
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 differenceTo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b differenceTo:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doubleValue\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b doubleValue
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doubleValueAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b doubleValueAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doubleValueAt::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b doubleValueAt:
+\b0 (int)
+\i row
+\i0 \
+
+\b\fi0 :
+\b0 (int)
+\i col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 emancipate\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b emancipate
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getNumRows:numCols:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getNumRows:
+\b0 (int *)
+\i rowCount
+\i0 \
+
+\b\fi0 numCols:
+\b0 (int *)
+\i colCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getRow:andCol:ofIndex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getRow:
+\b0 (int *)
+\i row
+\i0 \
+
+\b\fi0 andCol:
+\b0 (int *)
+\i col
+\i0 \
+
+\b ofIndex:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 getRow:andCol:ofMatrix:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b getRow:
+\b0 (int *)
+\i row
+\i0 \
+
+\b\fi0 andCol:
+\b0 (int *)
+\i col
+\i0 \
+
+\b ofMatrix:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasCoefficients\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasCoefficients
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 hasNumericFormat\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b hasNumericFormat
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 indexAt::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (unsigned int)
+\b indexAt:
+\b0 (int)
+\i row
+\i0 \
+
+\b\fi0 :
+\b0 (int)
+\i col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 init\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b init
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes a new allocated MathMatrix object. By default the receiver has 
+\i myRows
+\i0  and 
+\i myCols
+\i0  set to 1, no coefficient list object allocated for 
+\i myCoefficients
+\i0 , the coefficient class 
+\i myCoeffClass
+\i0  is set to the MathMatrix class object, it is not transposed and 
+\i myValue
+\i0  is set to 1.0.\
+
+\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b initElementaryMatrixWithRows:Cols:andValue:at::, 
+\f1\b0 -
+\f0  
+\b initIdentityMatrixOfWidth:, 
+\f1\b0 -
+\f0  
+\b initRows:Cols:andValue:withCoefficients:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initElementaryMatrixWithRows:Cols:andValue:at::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initElementaryMatrixWithRows:
+\b0 (int)
+\i rowCount
+\i0 \
+
+\b\fi0 Cols:
+\b0 (int)
+\i colCount
+\i0 \
+
+\b andValue:
+\b0 (double)
+\i value
+\i0 \
+
+\b at:
+\b0 (int)
+\i row:(int)col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes the receiver as matrix of 
+\i rowCount
+\i0  rows and 
+\i colCount
+\i0  columns by calling 
+\f1 -
+\f0  
+\b initRows:Cols:andValue:withCoefficients:
+\b0  with value 0.0, then resets 
+\i myValue
+\i0  and the coefficient value at 
+\i row/col
+\i0  to 
+\i value
+\i0 .\
+
+\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b init, 
+\f1\b0 -
+\f0  
+\b initIdentityMatrixOfWidth:, 
+\f1\b0 -
+\f0  
+\b initRows:Cols:andValue:withCoefficients:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initIdentityMatrixOfWidth:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initIdentityMatrixOfWidth:
+\b0 (int)
+\i width
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes the receiver as identity matrix of 
+\i width
+\i0  rows and columns by calling 
+\f1 -
+\f0  
+\b initRows:Cols:andValue:withCoefficients:
+\b0  with value 0.0, then resets all diagonal coefficient values to 1.0. Sets 
+\i myValue
+\i0  to 1.0.
+\b \
+
+\b0\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b init, 
+\f1\b0 -
+\f0  
+\b initElementaryMatrixWithRows:Cols:andValue:at::, 
+\f1\b0 -
+\f0  
+\b initRows:Cols:andValue:withCoefficients:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initRows:Cols:andValue:withCoefficients:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initRows:
+\b0 (int)
+\i rowCount
+\i0 \
+
+\b\fi0 Cols:
+\b0 (int)
+\i colCount
+\i0 \
+
+\b andValue:
+\b0 (double)
+\i value
+\i0 \
+
+\b withCoefficients:
+\b0 (BOOL)
+\i cFlag
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes the receiver by calling 
+\f1 -
+\f0\b init
+\b0 . Sets the row and column of the receiver to 
+\i rowCount
+\i0  and 
+\i colCount
+\i0 , if they are positive non-zero values. Sets 
+\i myValue
+\i0  to 
+\i value
+\i0  and calls 
+\f1 -
+\f0\b convertToRealMatrix
+\b0  if 
+\i cFlag
+\i0  is YES. Therefore all coefficient values are initially set to 
+\i value
+\i0 .\
+
+\fs16 \
+
+\fs28 Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b init, 
+\f1\b0 -
+\f0  
+\b initElementaryMatrixWithRows:Cols:andValue:at::, 
+\f1\b0 -
+\f0  
+\b initIdentityMatrixOfWidth:, 
+\f1\b0 -
+\f0  
+\b initRows:Cols:andValue:withCoefficients:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertCol:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertCol:
+\b0\i aColumn
+\i0 \
+
+\b\fi0 at:
+\b0 (int)
+\i col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertColAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertColAt:
+\b0 (int)
+\i col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertRow:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertRow:
+\b0\i aRow
+\i0 \
+
+\b\fi0 at:
+\b0 (int)
+\i row
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 insertRowAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b insertRowAt:
+\b0 (int)
+\i row
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 inverse\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b inverse
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isCalculated\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isCalculated
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isEmancipated\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isEmancipated
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isNumeric\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isNumeric
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isWellDressed\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isWellDressed
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 matrixAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b matrixAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 matrixAt::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b matrixAt:
+\b0 (int)
+\i row
+\i0 \
+
+\b\fi0 :
+\b0 (int)
+\i col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 minorAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b minorAt:
+\b0 (int)
+\i row:(int)col
+\i0 \
+
+\fi0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 minorAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (double)
+\b minorAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 minorMatrixAt:asCopy:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b minorMatrixAt:
+\b0 (int)
+\i row:(int)col asCopy:(BOOL)flag
+\i0 \
+
+\b\fi0 asCopy:
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 minorMatrixAt:asCopy:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b minorMatrixAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 asCopy:
+\b0 (BOOL)
+\i flag
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 modifyColsTo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b modifyColsTo:
+\b0 (int)
+\i col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 modifyRowsTo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b modifyRowsTo:
+\b0 (int)
+\i row
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 powerOfExponent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b powerOfExponent:
+\b0 (int)
+\i exp
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 productWith:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b productWith:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 putMatrix:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b putMatrix: 
+\b0\i newMatrix
+\i0 \
+
+\b\fi0 at:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 putMatrix:at::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b putMatrix: 
+\b0\i newMatrix
+\i0 \
+
+\b\fi0 at:
+\b0 (int)
+\i row
+\i0 \
+
+\b :
+\b0 (int)
+\i col
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 quadraticForm\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b quadraticForm
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rank\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b rank
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 read:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b read:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 removeColAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b removeColAt:
+\b0 (int)\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 removeRowAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b removeRowAt:
+\b0 (int)
+\i row
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 replaceMatrixAt::with:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b replaceMatrixAt:
+\b0 (int)
+\i row
+\i0 \
+
+\b\fi0 :
+\b0 (int)
+\i col
+\i0 \
+
+\b with:
+\b0\i newMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 replaceMatrixAt:with:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b replaceMatrixAt:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\b\fi0 with:
+\b0\i newMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rowMatrixAt:asCopy:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b rowMatrixAt:
+\b0 (int)
+\i fromRow
+\i0 \
+
+\b\fi0 asCopy:
+\b0 (BOOL)
+\i flag
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rowOfIndex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b rowOfIndex:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rowSelectorFrom:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (const char*)
+\b rowSelectorFrom:
+\b0 (int)
+\i low
+\i0 \
+
+\b\fi0 to:
+\b0 (int)
+\i high
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 rows\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (unsigned int)
+\b rows
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the number of rows according to the transposition state of the MathMatrix.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f2\b  
+\f0 columns
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 scaleWith:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b scaleWith:
+\b0 (double)
+\i scalar
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+{\pard\fs28\fi-380\li2480\fc0\cf0{\NeXTHelpMarker10713 \markername NS_DEV_DOCFOR:objc_method:[Matrix-setCellClass:];}
+,}\pard\tx7140\f2\b\i0\ulnone\fs28\fi-380\li2480\fc0\cf0 setCoeffClass:\
+
+\fs6 \
+
+\f1\b0\fs28\fi-760\li3240 -
+\f0  
+\b setCoeffClass:
+\b0\i classId\
+
+\pard\tx2480\tx2860\tx3240\i0\fs14\li2100\fc0\cf0 \
+
+\fs28 Configures a single MathMatrix to use instances of 
+\i classId
+\i0  when creating new coefficients.  
+\i classId
+\i0  should be the 
+\b id
+\b0  of a subclass of MathMatrix, obtained by sending the 
+\b class
+\b0  message to either the MathMatrix subclass object or to an instance of that subclass.  The default coefficient class is MathMatrix.  Returns 
+\b self
+\b0 .\
+
+\fs14 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b coeffClass\
+
+\fs14 \
+
+\pard\f2\fs52\fi-380\li2480\fc0\cf0 \
+
+\pard\tx7140\fs28\fi-380\li2480\fc0\cf0 setColumns:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setColumns:
+\b0 (unsigned int)
+\i newCols
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDoubleValue:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDoubleValue:
+\b0 (double)
+\i aDouble
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDoubleValue:at::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDoubleValue:
+\b0 (double)
+\i value
+\i0 \
+
+\b\fi0 at:
+\b0 (int)
+\i row:(int)col
+\i0 \
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setDoubleValue:at:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setDoubleValue:
+\b0 (double)
+\i value
+\i0 \
+
+\b\fi0 at:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setRows:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setRows:
+\b0 (unsigned int)
+\i newRows
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setToCopyOfMatrix:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setToCopyOfMatrix:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setToEmptyCopyOfMatrix:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setToEmptyCopyOfMatrix:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setToMatrix:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setToMatrix:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 strip\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b strip
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 subMatrixFrom:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b subMatrixFrom:
+\b0 (int)
+\i fromRow:(int)fromCol to:(int)toRow:(int)toCol asCopy:(BOOL)flag
+\i0 \
+
+\fi0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 subMatrixOfRowSel:andColSel:asCopy:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b subMatrixOfRowSel:
+\b0 (const char*)
+\i rowSelector
+\i0 \
+
+\b\fi0 andColSel:
+\b0 (const char*)
+\i colSelector
+\i0 \
+
+\b asCopy:
+\b0 (BOOL)
+\i flag
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 sumWith:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b sumWith:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 takeDoubleValueFrom:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b takeDoubleValueFrom:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 taylorOfExponent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b taylorOfExponent:
+\b0 (int)
+\i exp
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 transIndex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (unsigned int)
+\b transIndex:
+\b0 (unsigned int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 transpose\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b transpose
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 undo\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b undo
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 undress\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b undress
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 write:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b write:
+\b0 (NXTypedStream *)
+\i stream
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 No description.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 Xadjoint\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b Xadjoint
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b adjoint
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b adjoint
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XaffineDifference\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XaffineDifference
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b affineDifference
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b affineDifference
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XdifferenceTo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XdifferenceTo:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b differenceTo:
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b differenceTo:, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 Xinverse\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b Xinverse
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b inverse
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b inverse, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XpowerOfExponent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XpowerOfExponent:
+\b0 (int)
+\i exp
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b powerOfExponent:
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b powerOfExponent:, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XproductWith:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XproductWith:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b productWith:
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b productWith:, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XquadraticForm\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XquadraticForm
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b quadraticForm
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b quadraticForm, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XscaleWith:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XscaleWith:
+\b0 (double)
+\i scalar
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b scaleWith:
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b scaleWith:, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XsumWith:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XsumWith:
+\b0\i aMatrix
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b sumWith:
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b sumWith:, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 XtaylorOfExponent:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b XtaylorOfExponent:
+\b0 (int)
+\i exp
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns a new MathMatrix object containing the resulting matrix only. No references to the original receiver of the message or the operators are kept.\
+
+\fs16 \
+
+\fs28 Method works with a copy of the receiver, sending it the non±destructive 
+\f1 -
+\f0  
+\b taylorOfExponent:
+\b0  message and then makes it independent by sending 
+\f1 -
+\f0  
+\b emancipate
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b taylorOfExponent:, 
+\f1\b0 -
+\f0  
+\b emancipate
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

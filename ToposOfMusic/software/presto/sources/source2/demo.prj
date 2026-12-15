@@ -1,0 +1,71 @@
+D:\PRESTO\DEMO.PRG
+.C[-USCHUTZ -UJUNIOR -DDEMO -DNDEBUG -UGERMAN -DNORCSID -UFTOOLS]
+.C[-Itsslib.subproj]
+.S[-D=SCHUTZ=0 -D=NORCSID=0]
+.L[-S=35000]	; >32k wegen ki_init()
+=
+pcstart.o
+
+protect1.c
+protect2.c
+protect3.c
+protect4.c
+serial.c
+kprint.c	(kmn.h)
+imgdec.c
+ezorna.c
+omulti.c
+drummap.c
+akkorde.o ; .o, damit es nicht jedesmal compiliert wird (laaangsam!)
+akkdisp.c
+kmn.c		;(kmn.h)	; Diese Abhaengigkeiten funktionieren nicht immer
+kicons.c	;(kmn.h)
+text.c
+contdata.c
+multit.c
+
+dialog.c
+undo.c
+takt.c
+block.c
+div.s
+ftools.c
+gisound.s
+graphinp.c
+handle.c
+inter.s		[-S]
+keyinput.c
+kludge.c
+main.c
+mconv.c
+menukeys.c
+mfile.c
+mglob.c         (global.h, musik.h)
+midifile.c
+minit.c
+mkeyb.c
+moper.c
+morna.c
+mperf.c
+mpopup.c
+mreg.c
+mscor.c
+mtime.c
+mtrafo.c
+mvisu.c
+opersco.c
+orna.c
+popup.c
+slidspri.c
+smpte.c
+timemap.c
+trafo.c
+vline.s
+
+tsslib.sub\tss_lib.prj
+
+pcfltlib.lib
+pcstdlib.lib
+pctoslib.lib
+pcgemlib.lib
+pclnalib.lib

@@ -1,0 +1,1 @@
+All the presto sources are copyright of G. Mazzola and the programmers mentioned in the source files (M. Waldvogel, Ch. Blum, S. Mueller, B. Wendling). The affine transformation processes in presto are covered by international patents. 

@@ -1,0 +1,1 @@
+The MysteryChild file contains a presto remake of the Kinderszene 1 "Kuriose Geschichte". Mystery Child is contained in the CD "Immaculate Concept" by J. Beran and G. Mazzola (see ToM's Bibliography). The piece was generad by reinstrumentation and deformation via presto's OrnaMagic.

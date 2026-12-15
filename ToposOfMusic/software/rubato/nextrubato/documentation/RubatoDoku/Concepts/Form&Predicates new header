@@ -1,0 +1,62 @@
+/* Forms&Predicates.h */
+
+
+/***************************** GenericForm ****************************/
+
+
+@interface GenericForm:Object <PredicateProtocol>
+{
+    id	myName;
+    id	myValue;
+    
+    int	myTag; /* additional user defined identification information */
+}
+/* abstract super class for simple and compund forms, and predicates. it
+ * incorporates all the methods of the PredicateProtocol
+
+
+
+/***************************** SimpleForm *******************************/
+
+@interface SimpleForm:GenericForm
+{
+@private
+    id	myType; /* the predicate type information, private to the Form */
+}
+/* Initializing and accessing of myValue is constructed
+ * to enable behaviour of simple predicates.
+ */
+
+
+
+
+/**************************** CompoundForm ******************************/
+
+@interface CompoundForm:GenericForm
+{
+@private
+    id	myType; /* the predicate type information, private to the Form */
+}
+/* Initializing and accessing of myValue is constructed
+ * to enable behaviour of compound predicates, which includes
+ * handling of value lists.
+ */
+
+
+
+
+/*************************** SimplePredicate *****************************/
+
+@interface SimplePredicate:SimpleForm
+{
+    id	myForm; /* the predicate Form */
+}
+
+
+
+/************************** CompoundPredicate ****************************/
+
+@interface CompoundPredicate:CompoundForm
+{
+    id	myForm; /* the predicate Form */
+}

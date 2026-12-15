@@ -1,0 +1,586 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh14020
+\margl120
+\margr0
+{\colortbl;\red0\green0\blue0;}
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0  Copyright 
+\f1 ã
+\f0 1995 by Oliver Zahorka and Guerino Mazzola. All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 SpaceProtocol \
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Adopted By:	
+\f0\b0 \
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	PerformanceScore.subproj/SpaceProtocol.h\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Protocol Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 The SpaceProtocol is normally adopted by classes which live or act in a certain kind of parameter space. Originally, the methods are designed for the musical space of [E, H, L, D, G, C], including any of its projection spaces, with the space's index ranging from 0 to MAX_SPACE_DIMENSION-1. The first coordinate of the space is encoded as the last bit in the spaceIndex bitfield. Accordingly, index 0 [E] equals spaceIndex value of 1 and index 5 [C] equals a spaceIndex value of 32.\
+
+\f2\b\fs16\li1360 \
+
+\f0\b0\fs28\li2100 The file 
+\i SpaceProtocolMethods.m
+\i0  may be imported by classes adopting the SpaceMethods protocol. It contains standard implementations for all methods declared in the SpaceMethods protocol. These implementations assume the class to declare a instance variable 
+\i mySpace
+\i0  of the type 
+\b spaceIndex
+\b0 .\
+\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Managing the 
+\i mySpace
+\i0  variable:	
+\f1 -
+\f0  setSpaceAt:to:\
+	
+\f1 -
+\f0  setSpaceTo:\
+	
+\f1 -
+\f0  space\
+	
+\f1 -
+\f0  spaceAt:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Dimension calculation methods:	
+\f1 -
+\f0  dimension\
+	
+\f1 -
+\f0  dimensionAtIndex:\
+	
+\f1 -
+\f0  dimensionOfIndex:\
+	
+\f1 -
+\f0  indexOfDimension:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Inclusion calculation methods:	
+\f1 -
+\f0  isSubspaceFor:\
+	
+\f1 -
+\f0  isSuperspaceFor:\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\pard\tx6140\tx9660\tx10180\fs28\fi-4040\li6140\fc0\cf0 Synonyms for space access	
+\f1 -
+\f0  direction\
+	
+\f1 -
+\f0  directionAt:\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 dimension\
+
+\f1\b0\fi-760\li3240 -
+\f0   (int)
+\b dimension
+\pard\tx2480\tx2860\tx3240\b0\fs16\li2100\fc0\cf0 \
+\
+
+\fs28 Returns the dimension of the receiver's space. A three dimensional space would be indicated by the integer 3.\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex, and considers MAX_SPACE_DIMENSION as the upper limit of the returned dimension.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b dimensionAtIndex:, 
+\f1\b0 -
+\f0\b  dimensionOfIndex:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 dimensionAtIndex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b dimensionAtIndex:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the dimension of the space conatining the coordinates smaller or equal to 
+\i index
+\i0 .\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex, and considers MAX_SPACE_DIMENSION as the upper limit of the returned dimension.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b dimension, 
+\f1\b0 - 
+\f0\b dimensionOfIndex:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 dimensionOfIndex:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b dimensionOfIndex:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns the dimension of the coordinate given by 
+\i index
+\i0 . If the coordinate referred to by 
+\i index
+\i0  isn't available, the method returns -1.\
+
+\fs16 \
+
+\fs28 Standard implementation uses 
+\f1 -
+ 
+\f0\b spaceAt
+:
+\b0  and 
+\f1 -
+ 
+\f0\b dimensionAtIndex
+:
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b dimension, 
+\f1\b0 -
+\f0  
+\b dimensionAtIndex:, 
+\f1\b0 -
+\f0\b  indexOfDimension:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 direction\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (spaceIndex)
+\b direction
+\pard\tx2480\tx2860\tx3240\b0\fs16\li2100\fc0\cf0 \
+\
+
+\fs28 Returns a 
+spaceIndex bitfield, indicating the direction.\
+
+\fs16 \
+
+\fs28 Standard implementation simply returns 
+\i mySpace
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0\fc1\cf1 -
+\f0\b  space
+\b0\fs16\fc0\cf0 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 directionAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b directionAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver's direction is set at 
+\i index
+\i0 .\
+
+\fs16 \
+
+\fs28 Standard implementation calls 
+\f1 -
+\f0\b spaceAt:
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0\fc1\cf1 -
+\f0\b  spaceAt:
+\b0\fs16\fc0\cf0 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 indexOfDimension:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (int)
+\b indexOfDimension:
+\b0 (int)
+\i dimension
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns index value which corresponds to 
+\i dimension
+\i0 . If the coordinate referred to by 
+\i dimension
+\i0  isn't available, the method returns -1.\
+
+\fs16 \
+
+\fs28 Standard implementation uses 
+\f1 - 
+\f0\b spaceAt:
+\b0  and considers MAX_SPACE_DIMENSION
+\f1 -
+\f0 1 as the upper limit of the returned index.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b dimensionOfIndex:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isSubspaceFor:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isSubspaceFor:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver's space is fully contained in 
+\i aSpace
+\i0 .\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+ 
+\f0\b isSuperspaceFor:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 isSuperspaceFor:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b isSuperspaceFor:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver's space fully contains 
+\i aSpace
+\i0 .\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f2\b  
+\f0 isSubspaceFor:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setSpaceAt:to:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setSpaceAt:
+\b0 (int)
+\i index
+\i0 \
+
+\b\fi0 to:
+\b0 (BOOL)
+\i flag
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's space at the coordinate 
+\i index
+\i0  to 
+\i flag
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex. Only 
+\i index
+\i0  values smaller than MAX_SPACE_DIMENSION are considered.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b space, 
+\f1\b0 -
+\f0  
+\b spaceAt:, 
+\f1\b0 -
+\f0  
+\b setSpaceTo:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 setSpaceTo:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b setSpaceTo:
+\b0 (spaceIndex)
+\i aSpace
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets the receiver's space to 
+\i aSpace
+\i0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b space, 
+\f1\b0 -
+\f0  
+\b spaceAt:, 
+\f1\b0 -
+\f0  
+\b setSpaceAt:to:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 space\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (spaceIndex)
+\b space
+\pard\tx2480\tx2860\tx3240\b0\fs16\li2100\fc0\cf0 \
+\
+
+\fs28 Returns a spaceIndex bitfield which defines the receiver's space.\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b spaceAt:, 
+\f1\b0 -
+\f0  
+\b setSpaceTo:, 
+\f1\b0 -
+\f0  
+\b setSpaceAt:to:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 spaceAt:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   (BOOL)
+\b spaceAt:
+\b0 (int)
+\i index
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Returns YES if the receiver's space has the coordinate referred to by 
+\i index
+\i0 .\
+
+\fs16 \
+
+\fs28 Standard implementation assumes an object to have a variable 
+\i mySpace
+\i0  of type spaceIndex. Only 
+\i index
+\i0  values smaller than MAX_SPACE_DIMENSION are considered.\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0  
+\b space, 
+\f1\b0 -
+\f0  
+\b setSpaceTo:, 
+\f1\b0 -
+\f0  
+\b setSpaceAt:to:
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

@@ -1,0 +1,357 @@
+{\rtf0\ansi{\fonttbl\f0\fnil Times-Roman;\f1\ftech Symbol;\f2\fswiss Helvetica;\f3\fmodern Ohlfs;}
+\paperw16220
+\paperh14980
+\margl120
+\margr0
+\f0\b0\i0\ulnone\ql\fs24\fi0\li0\gray0\fc0\cf0\up0\dn0 Release 1.0 Beta  Copyright 
+\f1 ã
+\f0 1995 by Oliver Zahorka  All Rights Reserved.\
+\
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 \
+
+\fs16 \
+
+\fs28 \
+
+\fs16 \
+
+\pard\f2\b\fs56\li2100\fc0\cf0 MetroWeightView\
+
+\pard\tx4880\f0\b0\fs16\fi-2780\li4880\fc0\cf0 \
+\
+\
+\
+\
+\
+
+\f2\b\fs28 Inherits From:	
+\f0\b0 View\
+
+\fs16 \
+
+\f2\b\fs28 Declared In:
+\f0\b0 	\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Class Description\
+
+\fs16 \
+
+\pard\tx2480\tx2860\tx3240\f0\b0\fs28\li2100\fc0\cf0 No Description.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+
+\fs36 Instance Variables\
+
+\fs16 \
+
+\pard\tx2860\f0\b0\fs28\li2100\fc0\cf0 weightList 
+\b theWeightList
+\b0 ;\
+grid 
+\b theGrid
+\b0 ;\
+id 
+\b myGridOriginField
+\b0 ;\
+id 
+\b myGridMeshField
+\b0 ;\
+id 
+\b myConverter
+\b0 ;\
+
+\pard\tx6140\tx9660\tx10180\fs16\fi-4040\li6140\fc0\cf0 \
+\
+\
+
+\fs28 theWeightList	the list of values to be drawn.\
+
+\fs16 \
+
+\fs28 theGrid	the View's display grid.\
+
+\fs16 \
+
+\fs28 myGridOriginField	TextField to edit the display grid's origin.\
+
+\fs16 \
+
+\fs28 myGridMeshField	TextField to edit the display grid's widht.\
+
+\fs16 \
+
+\fs28 myConverter	String object used for conversion purposes.\
+
+\fs16 \
+
+\pard\f2\b\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Method Types\
+
+\fs16 \
+
+\pard\tx6140\tx9660\tx10180\f0\b0\fs28\fi-4040\li6140\fc0\cf0 Initializing a new instance	
+\f1 -
+\f0  initFrame:\
+
+\f2\b\fs16\fi0\li1360 \
+
+\f0\b0\fs28\fi-4040\li6140 Freeing instances	
+\f1 -
+\f0  free\
+
+\f2\b\fs16\fi0\li1360 \
+
+\f0\b0\fs28\fi-4040\li6140 Displaying	
+\f1 -
+\f0  calcDrawSize\
+	
+\f1 -
+\f0  displayWeightList:\
+	
+\f1 -
+\f0  doWeightRedraw:\
+	
+\f1 -
+\f0  drawSelf::\
+
+\pard\f2\b\fs16\li1360\fc0\cf0 \
+\
+\
+\
+\
+
+\fs36 Instance Methods\
+
+\fs16 \
+
+\fs28\fi-380\li2480 calcDrawSize\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b calcDrawSize
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 If 
+\i length
+\i0  and 
+\i wP
+\i0  of 
+\i theWeightList
+\i0  are not 0 rep. 
+\b nil
+\b0 , it determines the height and width nedded to display the data of  
+\i theWeightList
+\i0 . Calls 
+\f1 -
+\f0\b setDrawSize
+\b0 :: with the new caclualted size and 
+\f1 -
+\f0\b setDrawOrigin::
+\b0  with 0.0, 0.0. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0\b setDrawSize:: (View)
+\b0 , 
+\f1 -
+\f0\b setDrawOrigin:: (View)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\pard\fs28\fi-380\li2480\fc0\cf0 displayWeightList:\
+
+\f1\b0\fi-760\li3240 -
+\f0   
+\b displayWeightList:
+\b0 (weightList)
+\i aWeightList
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Sets 
+\i theWeightList
+\i0  to 
+\i aWeightList
+\i0  and calls 
+\f1 -
+\f0\b display
+\b0 . Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b display (View), 
+\f1\b0 -
+\f0   
+\b drawSelf::
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 doWeightRedraw:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b doWeightRedraw:
+\b0\i sender
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Action method to force a redraw. Calls 
+\f1 -
+\f0\b display
+\b0  and returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 - 
+\f0\b display (View), 
+\f1\b0 -
+\f0   
+\b drawSelf::
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 drawSelf::\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b drawSelf:
+\b0 (const NXRect *)
+\i rects
+\i0 \
+
+\b\fi0 :
+\b0 (int)
+\i rectCount
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Enlarges the 
+\i bounds
+\i0  rectangle by 2.0 pixels on every side for NXDrawGrayBezel, shrinks the 
+\i bounds
+\i0  to the previous size, fills it with NX_WHITE and then draws 
+\i theWeightList
+\i0  as bar diagram in the views 
+\i bounds
+\i0  rectangle. Contains a lot of strange postscript code. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b drawSelf:: (View)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 free\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b free
+\b0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Frees 
+\i myConverter
+\i0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f0\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+\fs28 initFrame:\
+
+\pard\f1\b0\fi-760\li3240\fc0\cf0 -
+\f0   
+\b initFrame:
+\b0 (const NXRect *)
+\i frameRect
+\i0 \
+
+\pard\tx2480\tx2860\tx3240\fs16\li2100\fc0\cf0 \
+
+\fs28 Initializes a new allocated MetroWeightVoew object by calling the inherited 
+\f1 -
+\f0\b initFrame
+\b0 : method and allocates the 
+\i myConverter
+\i0  String object. Returns 
+\b self
+\b0 .\
+
+\fs16 \
+
+\f2\b\fs28 See also:  
+\f1\b0 -
+\f0   
+\b initFrame: (View)
+\b0\fs16 \
+
+\pard\tx7140\f2\b\fi-380\li2480\fc0\cf0 \
+\
+\
+\
+
+}

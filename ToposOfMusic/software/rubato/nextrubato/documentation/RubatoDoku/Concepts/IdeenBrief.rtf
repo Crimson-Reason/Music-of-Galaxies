@@ -1,0 +1,131 @@
+{\rtf0\ansi{\fonttbl\f0\fswiss Helvetica;\f1\ftech Symbol;\f2\fmodern Ohlfs;}
+\paperw13160
+\paperh14440
+\margl120
+\margr120
+\pard\tx520\tx1060\tx1600\tx2120\tx2660\tx3200\tx3720\tx4260\tx4800\tx5320\f0\b0\i0\ulnone\fs24\fc0\cf0 Lieber Guerino,\
+\
+Ich habe mal ein wenig öber die Definitionen von Form und Substanz im GLPII nachgedacht und mir eine Klassenhierarchie zusammengestellt. Interessanterweise ist durch diese Definition die NÙhe zwischen Form und Substanz för die Implementierung relevanter als die NÙhe von simple und compound Predicates/Forms. Weiter kann die Substanz durchaus als Spezialisierung der Form gesehen werden. D.h. dass es ausgehend von einer 
+\i GenericForm
+\i0  die Subklassen 
+\i SimpleForm
+\i0  und 
+\i CompoundForm
+\i0  gibt, welche wiederum die jeweiligen Predicate Subklassen 
+\i SimplePredicate
+\i0  und 
+\i CompoundPredicate
+\i0  hervorbringen. Simple haben ja immer 1 symbolischen Wert zu verwalten, wÙhrend compounds eine List von 
+\f1 ³
+\f0 1 Verweis auf weitere PrÙdikate/Formen zu verwalten haben.\
+\
+Eine mðgliche neue Strategie wÙre, die Anzahl der Klassen relativ klein zu halten, indem nicht jeder Typ als Klasse voranden ist, sondern Empty/Integer/Float/Boolean/String als eine Klasse (simple) und Synonym/Product/Coproduct/Powerset als eine zweite Klasse (compound) implementiert wird. Die compound Klasse muss nun das gesamte Verhalten för Synonym/Product/Coproduct/Powerset kennen. Dabei sind Product und Coproduct im Prinzip Listen mit speziellen ZugriffsbeschrÙnkungen, wÙhrend Synonym und Coproduct (bei der Substanz) Listen mit der festen LÙnge 1 sind.\
+\
+Spannend wird das ªRandverhaltenº der Formen. Ich meine damit die FÙlle, in denen eine Form nicht vollstÙndig definierte Value Parameter hat. Neben dem Verbot solcher invaliden Formen kðnnte auch Spezialverhalten davon abgeleitet werden. Allerdings muss dieses ªRandverhaltenº kanonisch sein, um nicht etwa die Wirkung eines losgelassenen Feuerwehrschlauchs zu erreichen. (Feuer brennt immer noch, daför ist alles nass plus einige tote FeuerwehrmÙnner!)\
+\
+
+\b\fs28 Synonym\
+
+\b0\fs24 Je genauer die Form des Wertes festgelegt ist, desto enger wird die Auswahl der Substanz, för die P als Synonym funktioniert. So kann z.B. eine Form Synonym(ªFarbeº; 
+\f1 ®
+\f0 ; (ªº; 
+\f1 Æ
+\f0 )) bestimmen, dass ªFarbeº nur als Synonym för Substanz vom Typ EMPTY in Frage kommt.\
+\
+
+\b\fs28 Coproduct\
+
+\b0\fs24 blubb¼Ein Coproduct macht eigentlich keinen Sinn, wenn nicht wenigstens zwei Values för die Auswahl zur Verfögung stehen. Sind #Werte
+\f1 £
+\f0 1 (in der Form), so verkömmert das Coprodukt zu einem Synonym. Ev. wÙre hier eine automtische Konversion angebracht. Ich fehldefiniere ein CP und schwubbbs, definiert es sich selbst um¼\
+\
+
+\b\fs28 Product\
+
+\b0\fs24 Im Normalfall hat ein Produkt eine feste Liste von Werten, wie Product(ªNoteº, 
+\f1 p
+\f0 , E, H, L, D). Dabei sind die E, H¼ als simple Forms mit einem Namen aber ohne symbolischen Value gegeben. Wird nun eine Product Form kreiert, die KEINE weiteren Formen enthÙlt, so kðnnte das als 
+\i offene
+\i0  Definition angesehen werden und die Bedeutung einer kommunen List erhalten, i.e. die Form der Werte 
+\i in der Substanz
+\i0  sind nicht weiter bekannt. Eine LoGeo Suche mösste an diesem Punkt dann wohl abbrechen.\
+\
+
+\b\fs28 Powerset\
+
+\b0\fs24 Das Powerset besteht aus einer Menge gleicher PrÙdikate. Die Gleichheit (
+\i IdentitÙtsgrad
+\i0 ) dieser PrÙdikate kann durch die Form beeinflusst werden. Ist in der Powerset Form keine Value Form eintahlten, so funktioniert dieses Powerset als Kollektor von irgendwelchen PrÙdikaten (hier kðnnte man wiederum EinschrÙnkungen geltend machen, sobald das erste PrÙdikat aufgenommen ist). Wird ein Value als Form ohne Namen eingesetzt, werden nur Substanz P dieser Form akzeptiert. Weiter wird die Akzeptanz eingeschrÙnkt, wenn der Name, oder sogar der symbolische Wert definiert ist. Ein Powerset (ªSammlerº; \{\}; (ªRaritÙtº; 
+\f1 p
+\f0 ; (ªGegenstandº, 
+\f1\fs28 a
+\f0\fs24 , ªº), (ªWertº, 
+\f1\fs28 a
+\f0\fs24 , ª5000º))) wörde beliebige RaritÙten im Wert von 5000 sFr. sammeln.\
+\
+Hier nun mal ein provisorischer Header in pseudeocode:\
+/* Forms&Predicates.h */\
+\
+\
+/***************************** GenericForm ****************************/\
+\
+\
+@interface GenericForm:Object <PredicateProtocol>\
+\{\
+    id	myName;\
+    id	myValue;\
+    \
+    int	myTag; /* additional user defined identification information */\
+\}\
+/* abstract super class for simple and compund forms, and predicates. it\
+ * incorporates all the methods of the PredicateProtocol\
+ */\
+\
+\
+\
+/***************************** SimpleForm *******************************/\
+\
+@interface SimpleForm:GenericForm\
+\{\
+@private\
+    id	myType; /* the predicate type information, private to the Form */\
+\}\
+/* Initializing and accessing of myValue is constructed\
+ * to enable behaviour of simple predicates.\
+ */\
+\
+\
+\
+\
+/**************************** CompoundForm ******************************/\
+\
+@interface CompoundForm:GenericForm\
+\{\
+@private\
+    id	myType; /* the predicate type information, private to the Form */\
+\}\
+/* Initializing and accessing of myValue is constructed\
+ * to enable behaviour of compound predicates, which includes\
+ * handling of value lists.\
+ */\
+\
+\
+\
+\
+/*************************** SimplePredicate *****************************/\
+\
+@interface SimplePredicate:SimpleForm\
+\{\
+    id	myForm; /* the predicate Form */\
+\}\
+\
+\
+\
+/************************** CompoundPredicate ****************************/\
+\
+@interface CompoundPredicate:CompoundForm\
+\{\
+    id	myForm; /* the predicate Form */\
+\}\
+
+}

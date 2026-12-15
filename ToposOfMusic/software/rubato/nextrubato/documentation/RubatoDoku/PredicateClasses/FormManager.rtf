@@ -1,0 +1,620 @@
+{\rtf0\ansi\paperw16228 \paperh18648 \margl-907 \margr0 \margt0 \margb0 {\fonttbl\f0\fswiss Helvetica;\f1\froman Times;\f2\fmodern Courier;\f3\ftech Symbol;}
+{\stylesheet
+{\s0 \li1360 \fi0 \ri1007 \ql   AdoptedProtocols;}
+{\s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250   Body;}
+{\s2 \li2494 \fi0 \ri1007 \ql \tx2872 \tx3250 \tx3642   BodyIndented;}
+{\s3 \li2494 \fi-378 \ri1007 \ql \tx2494 \tx2872 \tx3250   BulletLong;}
+{\s4 \li2494 \fi-378 \ri1007 \ql   BulletShort;}
+{\s5 \li1360 \fi0 \ri1007 \ql   ClassDescription;}
+{\s6 \li1360 \fi0 \ri1007 \ql   ClassMethods;}
+{\s7 \li2116 \fi0 \ri1007 \ql   ClassName;}
+{\s8 \li2494 \fi0 \ri1007 \ql   CodeExamp;}
+{\s9 \li2872 \fi0 \ri1007 \ql   CodeExamp2;}
+{\s10 \li4888 \fi-2771 \ri1007 \ql \tx4888   ConformsTo;}
+{\s11 \li4888 \fi-2771 \ri1007 \ql   DeclaredIn;}
+{\s12 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180   FirstVar/TypeLine1;}
+{\s13 \li0 \fi0 \ri0 \ql \tx-25 \tx8290 \tx9172   Footer;}
+{\s14 \li1360 \fi0 \ri1007 \ql   Heading;}
+{\s15 \li4888 \fi-2771 \ri1007 \ql \tx4888   InheritsFrom;}
+{\s16 \li1360 \fi0 \ri1007 \ql   InstanceMethods;}
+{\s17 \li2116 \fi0 \ri1007 \ql \tx2872   InstanceVar;}
+{\s18 \li1360 \fi0 \ri1007 \ql   InstanceVarHead;}
+{\s19 \li3250 \fi-756 \ri1007 \ql   MethodDesc;}
+{\s20 \li2494 \fi-378 \ri1007 \ql \tx7156   MethodHead;}
+{\s21 \li2494 \fi-378 \ri1007 \ql   MethodHeadFirst;}
+{\s22 \li1360 \fi0 \ri1007 \ql   MethodsImp...;}
+{\s23 \li1360 \fi0 \ri1007 \ql   MethodTypes;}
+{\s24 \li2116 \fi0 \ri1007 \ql   Note;}
+{\s25 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250   SeeAlso;}
+{\s26 \li2116 \fi0 \ri1007 \ql   SubHeading;}
+{\s27 \li2494 \fi0 \ri1007 \ql \tx6148 \tx10180   TableBody1;}
+{\s28 \li6148 \fi-3654 \ri1007 \ql \tx6148 \tx10432   TableBody2;}
+{\s29 \li2494 \fi0 \ri1007 \ql \tx6148 \tx10180   TableHead;}
+{\s30 \li6652 \fi-503 \ri1007 \ql \tx9676 \tx10180   Var/Type;}
+{\s31 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180   Var/TypeLine1;}
+{\s32 \li2116 \fi-2015 \ri1007 \ql \tx806 \tx2116   Warning;}
+}
+\li0 \fi0 \ri0 \ql \sb0 \f1 \fs24 
+Release 0.9 Beta.  Copyright \f3 \'e3\f1 1994 by Oliver Zahorka.  All Rights Reserved.\
+\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \f1 \fs28 \fs16 \
+\fs28 \
+\fs16 \
+\fs28 \fs16 \fs28 \
+\fs16 \
+\fs28 \pard \s7 \li2116 \fi0 \ri1007 \ql \f0 \b \fs56 FormManager\
+\pard \s15 \li4888 \fi-2771 \ri1007 \ql \tx4888 \f1 \b0 \fs28 \fs16 \
+\
+\
+\
+\
+\
+\fs28 \f0 \b \fs28 Inherits From:	\b0 \fs28 \f1 Object\
+\fs16 \
+\fs28 \s11 \fi-2771 \fs16 \fs28 \f0 \b \fs28 Declared In:\b0 \fs28 \f1	\
+\fs16 \
+\fs28 \pard \s5 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\fs36 Class Description\
+\fs16 \
+\fs36 \pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \f1 \b0 \fs28 \fs16 \fs28 No Description.\
+\fs16 \
+\fs28 \pard \s18 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\fs36 Instance Variables\
+\fs16 \
+\fs36 \pard \s17 \li2116 \fi0 \ri1007 \ql \tx2872 \f1 \b0 \fs28 id \b owner\b0 ;\
+id \b inspector\b0 ;\
+id \b browser\b0 ;\
+id \b browserWindow\b0 ;\
+id \b selectedCell\b0 ;\
+id \b manager\b0 ;\
+id \b X\b0 ;\
+id \b Y\b0 ;\
+id \b myFormList\b0 ;\
+id \b selected\b0 ;\
+BOOL \b browserIsValid\b0 ;\
+char*filename \b BOOL\b0 ;\
+\pard \s12 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180 \fs16 \
+\
+\
+\fs28 owner	No description.\
+\fs16 \
+\fs28 inspector	No description.\
+\fs16 \
+\fs28 browser	No description.\
+\fs16 \
+\fs28 browserWindow	No description.\
+\fs16 \
+\fs28 selectedCell	No description.\
+\fs16 \
+\fs28 manager	No description.\
+\fs16 \
+\fs28 X	No description.\
+\fs16 \
+\fs28 Y	No description.\
+\fs16 \
+\fs28 myFormList	No description.\
+\fs16 \
+\fs28 selected	No description.\
+\fs16 \
+\fs28 browserIsValid	No description.\
+\fs16 \
+\fs28 BOOL	No description.\
+\fs16 \
+\pard \s23 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\
+\fs36 Method Types\
+\fs16 \
+\fs36 \pard \s31 \li6148 \fi-4031 \ri1007 \ql \tx6148 \tx9676 \tx10180 \f1 \b0 \fs28 \fs16 \fs28 	{\f3 -} addForm:\
+	{\f3 -} addPredicate:\
+	{\f3 -} addPredicate:Before:\
+	{\f3 -} addPredicateForm:\
+	{\f3 -} after:\
+	{\f3 -} awakeFromNib\
+	{\f3 -} before:\
+	{\f3 -} browser:columnIsValid:\
+	{\f3 -} browser:getNumRowsInColumn:\
+	{\f3 -} browser:loadCell:atRow:inColumn:\
+	{\f3 -} browser:predicateAtRow:inColumn:\
+	{\f3 -} browser:selectCell:inColumn:\
+	{\f3 -} browser:selectedInColumn:\
+	{\f3 -} copy:\
+	{\f3 -} copyToPasteboard:\
+	{\f3 -} cut:\
+	{\f3 -} deleteForm:\
+	{\f3 -} deletePredicate:\
+	{\f3 -} deletePredicateAt:\
+	{\f3 -} free\
+	{\f3 -} init\
+	{\f3 -} invalidate\
+	{\f3 -} loadFile:\
+	{\f3 -} manager\
+	{\f3 -} newForm:\
+	{\f3 -} paste:\
+	{\f3 -} pasteboard:provideData:\
+	{\f3 -} removePredicate:\
+	{\f3 -} removePredicateAt:\
+	{\f3 -} revertToSaved:\
+	{\f3 -} row:andColumn:ofPredicate:\
+	{\f3 -} save:\
+	{\f3 -} saveAs:\
+	{\f3 -} selected\
+	{\f3 -} selectedCell\
+	{\f3 -} selectedInColumn:\
+	{\f3 -} setDocEdited:\
+	{\f3 -} setFilename:\
+	{\f3 -} setManager:\
+	{\f3 -} setSelected:\
+	{\f3 -} setSelectedCell:\
+	{\f3 -} setSelectedFrom:\
+	{\f3 -} signInManager:\
+	{\f3 -} signOutManager:\
+\pard \s6 \li1360 \fi0 \ri1007 \ql \f0 \b \fs36 \fs16 \
+\
+\
+\
+\
+\fs36 Instance Methods\
+\fs16 \
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 addForm:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b addForm:\b0\i aForm\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 addPredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b addPredicate:\b0\i  aPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 addPredicate:Before:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b addPredicate:\b0\i  aPredicate\i0\
+\fi0 \b Before:\b0\i  bPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 addPredicateForm:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b addPredicateForm:\b0\i aForm\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 after:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b after:\b0\i  aPredicate4\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 awakeFromNib\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b awakeFromNib\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 before:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b before:\b0\i  aPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 browser:columnIsValid:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  (BOOL)\b browser:\b0\i sender\i0\
+\fi0 \b columnIsValid:\b0(int)\i column\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 browser:getNumRowsInColumn:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  (int)\b browser:\b0\i sender\i0\
+\fi0 \b getNumRowsInColumn:\b0(int)\i column\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 browser:loadCell:atRow:inColumn:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b browser:\b0\i senderŒ§\i0\
+\fi0 \b loadCell:\b0\i cell\i0\
+\fi0 \b atRow:\b0(int)\i row\i0\
+\fi0 \b inColumn:\b0(int)\i column\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 browser:predicateAtRow:inColumn:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b browser:\b0\i sender\i0\
+\fi0 \b predicateAtRow:\b0(int)\i row\i0\
+\fi0 \b inColumn:\b0(int)\i column\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 browser:selectCell:inColumn:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  (BOOL)\b browser:\b0\i senderÀ\i0\
+\fi0 \b selectCell:\b0(const char *)\i title\i0\
+\fi0 \b inColumn:\b0(int)\i column\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 browser:selectedInColumn:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b browser:\b0\i sender\i0\
+\fi0 \b selectedInColumn:\b0(int)\i column\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 copy:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b copy:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 copyToPasteboard:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b copyToPasteboard:\b0\i pboard\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 cut:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b cut:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 deleteForm:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b deleteForm:\b0\i senderŒ@\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 deletePredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b deletePredicate:\b0\i  aPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 deletePredicateAt:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b deletePredicateAt:\b0(unsigned int)\i index\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 free\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b free\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 init\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b init\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 invalidate\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b invalidate\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 loadFile:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b loadFile:\b0(const char*)\i aFilename\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 manager\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b manager\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 newForm:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b newForm:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 paste:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b paste:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 pasteboard:provideData:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b pasteboard:\b0\i  sender\i0\
+\fi0 \b provideData:\b0(NXAtom)\i type\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 removePredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b removePredicate:\b0\i  aPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 removePredicateAt:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b removePredicateAt:\b0(unsigned int)\i index\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 revertToSaved:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b revertToSaved:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 row:andColumn:ofPredicate:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b row:\b0(int *)\i aRow\i0\
+\fi0 \b andColumn:\b0(int *)\i aCol\i0\
+\fi0 \b ofPredicate:\b0\i aPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 save:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b save:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 saveAs:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b saveAs:\b0\i sender«x\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 selected\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b selected\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 selectedCell\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b selectedCell\b0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 selectedInColumn:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b selectedInColumn:\b0(int)\i column\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setDocEdited:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setDocEdited:\b0(BOOL)\i flag\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setFilename:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setFilename:\b0(const char*)\i aFilename\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setManager:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setManager:\b0\i aManager\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setSelected:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setSelected:\b0\i  aPredicate\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setSelectedCell:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setSelectedCell:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 setSelectedFrom:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b setSelectedFrom:\b0\i sender\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 signInManager:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b signInManager:\b0\i aManager\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
+\fs36 \s21 \li2494 \fi-1134 \fi-378 \fs28 \fs16 \fs28 signOutManager:\
+\pard \s19 \li3250 \fi-756 \ri1007 \ql \f1 \b0 \fs28 {\f3 -}  \b signOutManager:\b0\i aManager\i0\
+\pard \s1 \li2116 \fi0 \ri1007 \ql \tx2494 \tx2872 \tx3250 \i0 \fs16 \
+\fs28 No description.\
+\fs16 \
+\fs28 \s25 \fs16 \fs28 \f0 \b \fs28 See also:  \b0 \fs28 \f1 \fs16 \
+\fs28 \pard \s20 \li2494 \fi-378 \ri1007 \ql \tx7156 \f0 \b \fs28 \fs16 \
+\
+\
+\
